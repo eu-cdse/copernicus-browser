@@ -1,18 +1,26 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Geometry } from 'geojson';
-import type { LatLng, LatLngBounds } from 'leaflet';
+import { boundsToJson, latLngToJson } from '../../utils/leafletBounds.utils';
+import type { BoundsLike, SerializedLatLng, SerializedLatLngBounds } from '../../utils/leafletBounds.utils';
 
 export interface PoiState {
-  position: LatLng | null;
+  position: SerializedLatLng | null;
   geometry: Geometry | null;
-  bounds: LatLngBounds | null;
+  bounds: SerializedLatLngBounds | null;
   lastEdited: string | null;
 }
 
 interface SetPoiPayload {
-  position: LatLng;
+  position: SerializedLatLng | null;
   geometry: Geometry;
-  bounds: LatLngBounds;
+  bounds: SerializedLatLngBounds | null;
+}
+
+// Callers pass the marker's L.LatLng and Leaflet bounds; `prepare` converts them to plain objects.
+interface SetPoiInput {
+  position: SerializedLatLng;
+  geometry: Geometry;
+  bounds: BoundsLike;
 }
 
 const initialState: PoiState = {
@@ -26,11 +34,22 @@ export const poiSlice = createSlice({
   name: 'poi',
   initialState,
   reducers: {
-    set: (state, action: PayloadAction<SetPoiPayload>) => {
-      state.position = action.payload.position;
-      state.geometry = action.payload.geometry;
-      state.bounds = action.payload.bounds;
-      state.lastEdited = new Date().toISOString();
+    set: {
+      reducer: (state, action: PayloadAction<SetPoiPayload>) => {
+        state.position = action.payload.position;
+        state.geometry = action.payload.geometry;
+        state.bounds = action.payload.bounds;
+        state.lastEdited = new Date().toISOString();
+      },
+      // latLngToJson copies the position: the marker's L.LatLng is Leaflet's live object, mutated in
+      // place while dragging, so storing it would let Immer freeze it and break the next drag.
+      prepare: (payload: SetPoiInput) => ({
+        payload: {
+          ...payload,
+          position: latLngToJson(payload.position),
+          bounds: boundsToJson(payload.bounds),
+        },
+      }),
     },
     reset: (state) => {
       state.position = null;

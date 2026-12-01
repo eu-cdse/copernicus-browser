@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { GeoJSON, Rectangle, Marker } from 'react-leaflet';
 import { isRectangle } from '../../utils/geojson.utils';
+import { toLeafletBoundsTuple } from '../../utils/leafletBounds.utils';
 import { aoiStyle, loiStyle } from '../const';
 
 const GeometryOverlays = ({
@@ -12,6 +13,9 @@ const GeometryOverlays = ({
   poiPosition,
   poiLastEdited,
 }) => {
+  // Memoized: react-leaflet's Rectangle compares `bounds` by reference and calls setBounds on change.
+  const aoiBoundsTuple = useMemo(() => toLeafletBoundsTuple(aoiBounds), [aoiBounds]);
+
   return (
     <>
       {aoiGeometry && !isRectangle(aoiGeometry) && (
@@ -19,7 +23,7 @@ const GeometryOverlays = ({
       )}
 
       {aoiGeometry && aoiBounds && isRectangle(aoiGeometry) && (
-        <Rectangle id="aoi-layer" bounds={aoiBounds} key={aoiLastEdited} {...aoiStyle} />
+        <Rectangle id="aoi-layer" bounds={aoiBoundsTuple} key={aoiLastEdited} {...aoiStyle} />
       )}
 
       {loiGeometry && (

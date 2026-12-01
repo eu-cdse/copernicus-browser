@@ -243,7 +243,6 @@ class Map extends React.Component {
         const latestDateWithAvailableData = await findLatestDateWithData({
           datasetId: S2_QUARTERLY_MOSAIC_DATASET_ID,
           bounds: this.props.mapBounds,
-          pixelBounds: this.props.pixelBounds,
         });
 
         if (latestDateWithAvailableData) {

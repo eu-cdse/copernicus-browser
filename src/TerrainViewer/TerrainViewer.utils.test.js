@@ -1,4 +1,5 @@
-import { getBackgroundTileUrl, getTileCoord } from './TerrainViewer.utils';
+import L from 'leaflet';
+import { getBackgroundTileUrl, getEyeHeightFromBounds, getTileCoord } from './TerrainViewer.utils';
 import { EQUATOR_LENGTH } from '../const';
 import { OSM_MAX_NATIVE_ZOOM } from '../Map/const';
 
@@ -38,5 +39,28 @@ describe('getBackgroundTileUrl', () => {
 
     expect(url).toContain('/EPSG3857/18/');
     expect(url).not.toContain('/EPSG3857/19/');
+  });
+});
+
+describe('getEyeHeightFromBounds', () => {
+  const [south, west, north, east] = [40, 10, 50, 20];
+  const leaflet = L.latLngBounds([south, west], [north, east]);
+  const plain = { south, west, north, east };
+  const legacy = {
+    _southWest: { lat: south, lng: west },
+    _northEast: { lat: north, lng: east },
+  };
+
+  test('returns the same positive eye height for Leaflet, plain and legacy bounds', () => {
+    const fromLeaflet = getEyeHeightFromBounds(leaflet);
+
+    expect(fromLeaflet).toBeGreaterThan(0);
+    expect(fromLeaflet).not.toBe(8000);
+    expect(getEyeHeightFromBounds(plain)).toBeCloseTo(fromLeaflet, 6);
+    expect(getEyeHeightFromBounds(legacy)).toBeCloseTo(fromLeaflet, 6);
+  });
+
+  test.each([[null], [undefined], [{}]])('returns the 8000 fallback for %p bounds', (bounds) => {
+    expect(getEyeHeightFromBounds(bounds)).toBe(8000);
   });
 });

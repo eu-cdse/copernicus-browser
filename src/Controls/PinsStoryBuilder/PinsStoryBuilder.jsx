@@ -39,6 +39,7 @@ import { constructDataFusionLayer } from '../../junk/EOBCommon/utils/dataFusion'
 import { isDataFusionEnabled } from '../../utils';
 import { constructEffectsFromPinOrHighlight, constructGetMapParamsEffects } from '../../utils/effectsUtils';
 import { reqConfigMemoryCache, reqConfigGetMap } from '../../const';
+import { requireBoundsJson } from '../../utils/leafletBounds.utils';
 
 import './PinsStoryBuilder.scss';
 
@@ -117,7 +118,8 @@ class PinsStoryBuilder extends React.Component {
     // that we make the preview smaller via CSS. So even though we distinguish between mapWidth/Height and
     // imageWidth/Height, their values are the same.
 
-    const bounds = [mapBounds.getWest(), mapBounds.getSouth(), mapBounds.getEast(), mapBounds.getNorth()];
+    const { west, south, east, north } = requireBoundsJson(mapBounds);
+    const bounds = [west, south, east, north];
     return {
       bounds: bounds,
       imageWidth: mapWidth,

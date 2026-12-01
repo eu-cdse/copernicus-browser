@@ -1,6 +1,6 @@
 import type { Geometry } from 'geojson';
 import type { Moment } from 'moment';
-import type { LatLngBounds } from 'leaflet';
+import type { BoundsLike } from '../../utils/leafletBounds.utils';
 import moment from 'moment';
 import { buildSearchGeometry } from '../../utils/geojson.utils';
 import {
@@ -599,9 +599,9 @@ export const createSTACSearchPayload = ({
       stacNodes.length > 0 && stacNodes.every(({ config }) => isGeometrylessNode(config));
     if (!allSelectedNodesGeometryless) {
       const { geometry } = buildSearchGeometry({
-        mapBounds: mapBounds as LatLngBounds | undefined,
-        aoiBounds: aoiBounds as LatLngBounds | undefined,
-        poiBounds: poiBounds as LatLngBounds | undefined,
+        mapBounds: mapBounds as BoundsLike | undefined,
+        aoiBounds: aoiBounds as BoundsLike | undefined,
+        poiBounds: poiBounds as BoundsLike | undefined,
       });
       const geometryFilters = createGeometryFilters(geometry);
       filterArgs.push(...geometryFilters);

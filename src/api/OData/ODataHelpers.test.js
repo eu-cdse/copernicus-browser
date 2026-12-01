@@ -241,6 +241,13 @@ describe('findProductTypeConfigById', () => {
     expect(productType.label).toBeDefined();
   });
 
+  test.each(['GIP_R2EQOG', 'GIP_VIEDIR'])('S2 aux %s', (id) => {
+    const productType = findProductTypeConfigById(id);
+    expect(productType.id).toEqual(id);
+    expect(productType.type).toEqual('productType');
+    expect(productType.label).toBeDefined();
+  });
+
   test('RAW', () => {
     const productType = findProductTypeConfigById('RAW');
     expect(productType.id).toEqual('RAW');
@@ -761,6 +768,18 @@ describe('createAdvancedSearchQuery - contains name', () => {
     expect(filter).not.toBeNull();
     expect(filter.value).toContain(`contains(Name,'L1C')`);
     expect(filter.value).not.toContain(`and not contains(Name,'undefined')`);
+  });
+
+  test.each(['GIP_VIEDIR', 'GIP_R2EQOG'])('S2 auxiliary product type %s filters on contains name', (id) => {
+    const collectionS2 = {
+      id: 'S2',
+      instruments: [{ id: 'S2AuxiliaryFiles', productTypes: [{ id, name: id, supportsGeometry: false }] }],
+    };
+    const oqb = oDataHelpers.createAdvancedSearchQuery({ ...params, collections: [collectionS2] });
+    const filter = oqb._findOption('filter');
+    expect(filter).not.toBeNull();
+    expect(filter.value).toContain(`contains(Name,'${id}')`);
+    expect(filter.value).not.toContain(`contains(Name,'undefined')`);
   });
 });
 

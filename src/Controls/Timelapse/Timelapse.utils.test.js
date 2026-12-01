@@ -44,6 +44,30 @@ describe('getTimelapseBounds', () => {
   it('should return aoi bounds when aoi bounds are passed', () => {
     expect(getTimelapseBounds(rectangularBounds, aoi)).toEqual(rectangularBounds);
   });
+
+  it('should return an L.LatLngBounds with matching coordinates when aoi bounds are plain', () => {
+    const plainAoi = { bounds: { south: 45.9, west: 14.3, north: 46.1, east: 14.6 } };
+    const result = getTimelapseBounds(rectangularBounds, plainAoi);
+
+    expect(result).toBeInstanceOf(LatLngBounds);
+    expect(result.getSouth()).toBe(45.9);
+    expect(result.getWest()).toBe(14.3);
+    expect(result.getNorth()).toBe(46.1);
+    expect(result.getEast()).toBe(14.6);
+  });
+
+  it('should return the center square as L.LatLngBounds when map bounds are plain and there is no aoi', () => {
+    const plainMapBounds = {
+      south: rectangularBounds.getSouth(),
+      west: rectangularBounds.getWest(),
+      north: rectangularBounds.getNorth(),
+      east: rectangularBounds.getEast(),
+    };
+    const result = getTimelapseBounds(plainMapBounds);
+
+    expect(result).toBeInstanceOf(LatLngBounds);
+    expect(result).toEqual(squareBounds);
+  });
 });
 
 describe('getMinMaxDates', () => {

@@ -1,10 +1,11 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Geometry } from 'geojson';
-import type { LatLngBounds } from 'leaflet';
+import { boundsToJson } from '../../utils/leafletBounds.utils';
+import type { BoundsLike, SerializedLatLngBounds } from '../../utils/leafletBounds.utils';
 
 export interface AoiState {
   geometry: Geometry | null;
-  bounds: LatLngBounds | null;
+  bounds: SerializedLatLngBounds | null;
   lastEdited: string | null;
   isPlacingVertex: boolean;
   isDrawing: boolean;
@@ -15,7 +16,14 @@ export interface AoiState {
 
 interface SetAoiPayload {
   geometry: Geometry | null;
-  bounds: LatLngBounds | null;
+  bounds: SerializedLatLngBounds | null;
+  isPlacingVertex?: boolean;
+}
+
+// Callers may still pass Leaflet bounds; `prepare` converts them to plain objects.
+interface SetAoiInput {
+  geometry: Geometry | null;
+  bounds: BoundsLike | null;
   isPlacingVertex?: boolean;
 }
 
@@ -40,11 +48,16 @@ export const aoiSlice = createSlice({
   name: 'aoi',
   initialState,
   reducers: {
-    set: (state, action: PayloadAction<SetAoiPayload>) => {
-      state.geometry = action.payload.geometry;
-      state.bounds = action.payload.bounds;
-      state.lastEdited = new Date().toISOString();
-      state.isPlacingVertex = action.payload.isPlacingVertex ?? false;
+    set: {
+      reducer: (state, action: PayloadAction<SetAoiPayload>) => {
+        state.geometry = action.payload.geometry;
+        state.bounds = action.payload.bounds;
+        state.lastEdited = new Date().toISOString();
+        state.isPlacingVertex = action.payload.isPlacingVertex ?? false;
+      },
+      prepare: (payload: SetAoiInput) => ({
+        payload: { ...payload, bounds: boundsToJson(payload.bounds) },
+      }),
     },
     setisPlacingVertex: (state, action: PayloadAction<boolean>) => {
       state.isPlacingVertex = action.payload;

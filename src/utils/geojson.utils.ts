@@ -9,7 +9,9 @@ import turfLength from '@turf/length';
 import union from '@turf/union';
 import booleanIntersects from '@turf/boolean-intersects';
 import booleanValid from '@turf/boolean-valid';
-import type { BBox, Feature, Geometry, Position } from 'geojson';
+import type { BBox, Feature, Geometry, Polygon, Position } from 'geojson';
+import { boundsToJson, requireBoundsJson } from './leafletBounds.utils';
+import type { BoundsLike, SerializedLatLngBounds } from './leafletBounds.utils';
 
 // Returns true when the geometry is valid per @turf/boolean-valid (closed rings, enough
 // unique nodes, no duplicate/degenerate vertices, holes inside the exterior, etc.).
@@ -107,31 +109,17 @@ export const getBboxFromCoords = (coords) => {
   return [actualCoords[0][0], actualCoords[0][1], actualCoords[1][0], actualCoords[2][1]];
 };
 
-export const convertLatLngBoundsToBBox = (bounds) => {
-  if (bounds) {
-    const sw = bounds.getSouthWest();
-    const ne = bounds.getNorthEast();
-
-    return [
-      sw.lng, // west
-      sw.lat, // south
-      ne.lng, // east
-      ne.lat, // north
-    ];
-  }
-  return null;
-};
-
-export const boundsToPolygon = (bounds) => {
+export const boundsToPolygon = (bounds: BoundsLike): Polygon => {
+  const { south, west, north, east } = requireBoundsJson(bounds);
   return {
     type: 'Polygon',
     coordinates: [
       [
-        [bounds._southWest.lng, bounds._southWest.lat],
-        [bounds._northEast.lng, bounds._southWest.lat],
-        [bounds._northEast.lng, bounds._northEast.lat],
-        [bounds._southWest.lng, bounds._northEast.lat],
-        [bounds._southWest.lng, bounds._southWest.lat],
+        [west, south],
+        [east, south],
+        [east, north],
+        [west, north],
+        [west, south],
       ],
     ],
   };
@@ -183,6 +171,30 @@ const getLeafletBoundsFromBBox = (bbox) => {
 export const getLeafletBoundsFromGeoJSON = (geometry) => {
   const bb = bbox(geometry);
   return getLeafletBoundsFromBBox(bb);
+};
+
+// Parses the AOI saved to sessionStorage before a login redirect. Bounds may be in the plain or
+// the legacy {_southWest, _northEast} shape; if they are missing or corrupt they are rebuilt from
+// the geometry, so the AOI is never restored half-way (geometry without bounds). Returns null when
+// nothing usable is stored, so the caller can discard the entry.
+export const parseSessionAoi = (
+  raw: string | null,
+): { geometry: Geometry; bounds: SerializedLatLngBounds } | null => {
+  if (!raw) {
+    return null;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  const geometry = parsed?.geometry;
+  if (!isValidGeometry(geometry)) {
+    return null;
+  }
+  const bounds = boundsToJson(parsed.bounds) ?? requireBoundsJson(getLeafletBoundsFromGeoJSON(geometry));
+  return { geometry, bounds };
 };
 
 /*
@@ -409,9 +421,9 @@ export const estimateWktLength = (geometry) => {
  * otherwise simplified to bbox), then combines AOI/POI bounds, then falls back to map bounds.
  *
  * @param {Object} options - Options object
- * @param {Object} options.mapBounds - Leaflet bounds from the map viewport
- * @param {Object} options.aoiBounds - Leaflet bounds from Area of Interest
- * @param {Object} options.poiBounds - Leaflet bounds from Point of Interest
+ * @param {BoundsLike} options.mapBounds - Bounds of the map viewport (Leaflet or plain {south, west, north, east})
+ * @param {BoundsLike} options.aoiBounds - Bounds of the Area of Interest (Leaflet or plain {south, west, north, east})
+ * @param {BoundsLike} options.poiBounds - Bounds of the Point of Interest (Leaflet or plain {south, west, north, east})
  * @param {Object} options.aoiGeometry - GeoJSON geometry from Area of Interest (can be complex polygon)
  * @param {number} options.maxGeometryChars - Maximum allowed characters for WKT representation.
  *   This should account for how many times the geometry will be repeated in the query.
@@ -429,9 +441,9 @@ export const buildSearchGeometry = ({
   aoiGeometry,
   maxGeometryChars = DEFAULT_MAX_GEOMETRY_CHARS,
 }: {
-  mapBounds?: L.LatLngBounds;
-  aoiBounds?: L.LatLngBounds;
-  poiBounds?: L.LatLngBounds;
+  mapBounds?: BoundsLike | null;
+  aoiBounds?: BoundsLike | null;
+  poiBounds?: BoundsLike | null;
   aoiGeometry?: Geometry;
   maxGeometryChars?: number;
 }) => {

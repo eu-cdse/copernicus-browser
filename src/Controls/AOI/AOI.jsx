@@ -15,9 +15,15 @@ import {
   datasetHasAnyFISLayer,
   getDatasetLabel,
 } from '../../Tools/SearchPanel/dataSourceHandlers/dataSourceHandlers';
-import { appendPolygon, boundsToPolygon, getLeafletBoundsFromGeoJSON } from '../../utils/geojson.utils';
+import {
+  appendPolygon,
+  boundsToPolygon,
+  getLeafletBoundsFromGeoJSON,
+  parseSessionAoi,
+} from '../../utils/geojson.utils';
 import { UPLOAD_GEOMETRY_TYPE } from '../../components/UploadGeoFile/UploadGeoFile.utils';
 import { aoiStyle } from '../../Map/const';
+import { boundsToJson } from '../../utils/leafletBounds.utils';
 
 class AOI extends Component {
   state = {
@@ -81,19 +87,19 @@ class AOI extends Component {
     window.addEventListener('beforeunload', this.handleBeforeUnload);
 
     const aoiBeforeLogin = sessionStorage.getItem('aoi');
+    const sessionAoi = parseSessionAoi(aoiBeforeLogin);
 
-    if (aoiBeforeLogin) {
-      const sessionAoi = JSON.parse(aoiBeforeLogin);
+    if (sessionAoi) {
       store.dispatch(
         aoiSlice.actions.set({
           geometry: sessionAoi.geometry,
-          bounds: L.latLngBounds(
-            L.latLng(sessionAoi.bounds._southWest.lat, sessionAoi.bounds._southWest.lng),
-            L.latLng(sessionAoi.bounds._northEast.lat, sessionAoi.bounds._northEast.lng),
-          ),
+          bounds: sessionAoi.bounds,
           isPlacingVertex: false,
         }),
       );
+    } else if (aoiBeforeLogin) {
+      // Corrupt entry: drop it rather than crash or restore a half-valid AOI.
+      sessionStorage.removeItem('aoi');
     }
   }
 
@@ -105,7 +111,7 @@ class AOI extends Component {
     const bounds = this.props.aoiBounds;
     const geometry = this.props.aoiGeometry;
     if (bounds && geometry) {
-      sessionStorage.setItem('aoi', JSON.stringify({ geometry: geometry, bounds: bounds }));
+      sessionStorage.setItem('aoi', JSON.stringify({ geometry: geometry, bounds: boundsToJson(bounds) }));
     } else {
       sessionStorage.removeItem('aoi');
     }

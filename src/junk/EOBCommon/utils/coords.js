@@ -1,8 +1,6 @@
 import L from 'leaflet';
 import geo_area from '@mapbox/geojson-area';
 
-import { MAX_SH_IMAGE_SIZE } from '../../../const';
-
 export function roundDegrees(deg, zoom) {
   if (!Number.isFinite(deg)) {
     return deg;
@@ -18,57 +16,6 @@ export function roundDegrees(deg, zoom) {
 export function wgs84ToMercator({ lat, lng }) {
   const projected = L.Projection.SphericalMercator.project({ lat, lng });
   return projected;
-}
-
-export function getPixelSize(mapBounds, aoiBounds, nativeRes = 10) {
-  const bounds = aoiBounds ? aoiBounds.bounds : mapBounds;
-  const NE = wgs84ToMercator(bounds['_northEast']);
-  const SW = wgs84ToMercator(bounds['_southWest']);
-  const polyW = NE.x - SW.x;
-  const polyH = NE.y - SW.y;
-  const maxWH = Math.max(polyW, polyH);
-  const idealRes = maxWH / MAX_SH_IMAGE_SIZE;
-
-  const logOutputRes = Math.max(0, Math.ceil(Math.log2(idealRes / nativeRes)));
-  const outputRes = nativeRes * Math.pow(2, logOutputRes);
-
-  const width = Math.round(polyW / outputRes);
-  const height = Math.round(polyH / outputRes);
-  return { width, height, res: outputRes };
-}
-
-export function calcBboxFromXY({
-  lat,
-  lng,
-  zoom,
-  width,
-  height,
-  factor,
-  wgs84,
-  mapBounds,
-  aoiBounds,
-  nativeRes = 10,
-}) {
-  const xy = wgs84ToMercator({ lat, lng });
-  const useExactRes = factor !== undefined;
-  const { res, width: boundW, height: boundH } = getPixelSize(mapBounds, aoiBounds, nativeRes); // res is max resolution available
-  const scale = useExactRes ? res * parseInt(factor, 10) : 40075016 / (512 * Math.pow(2, Number(zoom) - 1));
-  const mapDOMSize = getMapDOMSize();
-  const imgH = Math.round(useExactRes ? boundH / factor : height || mapDOMSize.height);
-  const imgW = Math.round(useExactRes ? boundW / factor : width || mapDOMSize.width);
-  const minX = Math.round(Number(xy.x) - 0.5 * imgW * scale);
-  const minY = Math.round(Number(xy.y) - 0.5 * imgH * scale);
-  const maxX = minX + imgW * scale;
-  const maxY = minY + imgH * scale;
-  let coords;
-  if (wgs84) {
-    const southWest = convertToWgs84([minX, minY]);
-    const northEast = convertToWgs84([maxX, maxY]);
-    coords = [southWest[0], southWest[1], northEast[0], northEast[1]];
-  } else {
-    coords = [minX, minY, maxX, maxY];
-  }
-  return coords;
 }
 
 export function convertToWgs84(xy) {

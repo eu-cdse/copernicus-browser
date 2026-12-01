@@ -1,5 +1,6 @@
 import SphericalMercator from '@mapbox/sphericalmercator';
 import axios from 'axios';
+import { requireBoundsJson } from '../../../utils/leafletBounds.utils';
 
 const TILE_CACHE_NAME = 'XYZ-tile-cache-v1';
 const TILE_CACHE_EXPIRATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -132,8 +133,9 @@ export async function getMapOverlayXYZ(
   const merc = new SphericalMercator({ size: tileSize });
 
   // bounds
-  const sw = [bounds._southWest.lng, bounds._southWest.lat];
-  const ne = [bounds._northEast.lng, bounds._northEast.lat];
+  const { south, west, north, east } = requireBoundsJson(bounds);
+  const sw = [west, south];
+  const ne = [east, north];
 
   let effectiveZoom = zoom;
   if (effectiveZoom === null) {

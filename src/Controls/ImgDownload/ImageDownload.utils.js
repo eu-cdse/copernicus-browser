@@ -49,6 +49,7 @@ import {
 import { loadEvalscriptParsers } from '../../utils/evalscriptParsers';
 import { WARNINGS } from './ImageDownloadWarningPanel';
 import { refetchWithDefaultToken } from '../../utils/fetching.utils';
+import { requireBoundsJson, toLatLngBounds } from '../../utils/leafletBounds.utils';
 import {
   reqConfigMemoryCache,
   MAX_SH_IMAGE_SIZE,
@@ -1266,7 +1267,8 @@ export async function getLayerFromParams(params, cancelToken, authToken) {
   return layer;
 }
 
-export function constructBBoxFromBounds(bounds, crs = CRS_EPSG4326.authId) {
+export function constructBBoxFromBounds(boundsLike, crs = CRS_EPSG4326.authId) {
+  const bounds = toLatLngBounds(boundsLike);
   if (crs === CRS_EPSG4326.authId) {
     return new BBox(CRS_EPSG4326, bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth());
   }
@@ -2371,10 +2373,7 @@ function getLegendTextWidth(txt, fontSize, fontFamily) {
 }
 
 function createGroundOverlay(bounds, imageFormat, index = undefined) {
-  const north = bounds.getNorthEast().lat;
-  const south = bounds.getSouthWest().lat;
-  const east = bounds.getNorthEast().lng;
-  const west = bounds.getSouthWest().lng;
+  const { north, south, east, west } = requireBoundsJson(bounds);
 
   const centerLatitude = (north + south) / 2;
   const centerLongitude = (east + west) / 2;
@@ -2470,11 +2469,8 @@ function calculateSplitWidths(minLng, maxLng, width) {
   return { westWidth, eastWidth };
 }
 
-function getSeparateBoundsAndPolygonsIfCrossingAntimeridian(bounds, width, geometry = null) {
-  const minLng = bounds.getWest();
-  const maxLng = bounds.getEast();
-  const minLat = bounds.getSouth();
-  const maxLat = bounds.getNorth();
+function getSeparateBoundsAndPolygonsIfCrossingAntimeridian(boundsLike, width, geometry = null) {
+  const { west: minLng, east: maxLng, south: minLat, north: maxLat } = requireBoundsJson(boundsLike);
 
   if ((maxLng > 180 && minLng > 180) || (maxLng < -180 && maxLng < -180)) {
     return [];
@@ -2599,13 +2595,13 @@ export async function mergeFetchedImages(blobArray) {
  */
 
 export const adjustClippingForAoi = (clipping, aoiBounds, mapBounds) => {
-  const { _southWest: aoiSW, _northEast: aoiNE } = aoiBounds;
-  const { _southWest: mapSW, _northEast: mapNE } = mapBounds;
+  const aoi = requireBoundsJson(aoiBounds);
+  const map = requireBoundsJson(mapBounds);
 
-  const mapWidth = mapNE.lng - mapSW.lng;
+  const mapWidth = map.east - map.west;
 
-  const aoiStartX = (aoiSW.lng - mapSW.lng) / mapWidth;
-  const aoiEndX = (aoiNE.lng - mapSW.lng) / mapWidth;
+  const aoiStartX = (aoi.west - map.west) / mapWidth;
+  const aoiEndX = (aoi.east - map.west) / mapWidth;
 
   const adjustedClipping = clipping.map(([start, end]) => {
     let startAdjustedX = (start - aoiStartX) / (aoiEndX - aoiStartX);

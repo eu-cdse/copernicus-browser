@@ -1,6 +1,7 @@
 import { hasDuplicateObjects } from './index';
 import L from 'leaflet';
 import { coordEach } from '@turf/meta';
+import { requireBoundsJson } from './leafletBounds.utils';
 
 export function splitPolygonOnAntimeridian(ring) {
   const westPolygon = [];
@@ -101,10 +102,9 @@ export function unNormalizeLongitude(lng, toWest) {
 }
 
 export function normalizeBoundingBox(bbox) {
-  const minLat = bbox._southWest.lat;
-  let minLng = bbox._southWest.lng;
-  const maxLat = bbox._northEast.lat;
-  let maxLng = bbox._northEast.lng;
+  const { south: minLat, west, north: maxLat, east } = requireBoundsJson(bbox);
+  let minLng = west;
+  let maxLng = east;
 
   if (minLng > 180) {
     minLng -= 360;

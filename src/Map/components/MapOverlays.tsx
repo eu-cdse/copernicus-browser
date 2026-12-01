@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Geometry } from 'geojson';
-import type { LatLngBounds } from 'leaflet';
 import type { LeafletMouseEvent } from 'leaflet';
 import { TABS } from '../../const';
 import GeometryOverlays from './GeometryOverlays';
@@ -9,6 +8,7 @@ import ElevationPointLayer from './ElevationPointLayer';
 import TimelapseAreaPreview from '../../Controls/Timelapse/TimelapseAreaPreview';
 import QuicklookOverlaysGroup from './QuicklookOverlaysGroup';
 import type { QuicklookOverlay as QuicklookOverlayData } from '../../store/slices/mainMapSlice';
+import type { SerializedLatLng, SerializedLatLngBounds } from '../../utils/leafletBounds.utils';
 
 type Tile = {
   id?: string;
@@ -20,11 +20,11 @@ type Tile = {
 type Props = {
   // geometry overlays
   aoiGeometry: Geometry | null;
-  aoiBounds: LatLngBounds | null;
+  aoiBounds: SerializedLatLngBounds | null;
   aoiLastEdited: boolean;
   loiGeometry: Geometry | null;
   loiLastEdited: boolean;
-  poiPosition: [number, number] | null;
+  poiPosition: SerializedLatLng | null;
   poiLastEdited: boolean;
 
   // search & RRD previews
@@ -43,7 +43,7 @@ type Props = {
   displayTimelapseAreaPreview: boolean;
   lat: number;
   lng: number;
-  mapBounds: LatLngBounds | null;
+  mapBounds: SerializedLatLngBounds | null;
 
   // quicklooks
   filteredQuicklookOverlays: QuicklookOverlayData[];

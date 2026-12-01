@@ -676,6 +676,50 @@ describe('recursiveCollections nesting - Sentinel-6 aux STAC config', () => {
   });
 });
 
+describe('recursiveCollections nesting - Sentinel-2 aux config', () => {
+  const s2 = () => recursiveCollections.find((c) => c.id === ODataCollections.S2.id);
+  const auxInstrument = () => s2().items.find((item) => item.id === 'S2AuxiliaryFiles');
+
+  test('the aux instrument has the expected product types in order', () => {
+    expect(auxInstrument().items.map((item) => item.id)).toEqual([
+      'AUX_GNSSRD',
+      'AUX_POEORB',
+      'AUX_PROQUA',
+      'AUX_UT1UTC',
+      'GIP_ATMSAD',
+      'GIP_CONVER',
+      'GIP_DATATI',
+      'GIP_G2PARA',
+      'GIP_INTDET',
+      'GIP_JP2KPA',
+      'GIP_OLQCPA',
+      'GIP_R2ABCA',
+      'GIP_R2DEPI',
+      'GIP_R2EQOG',
+      'GIP_R2NOMO',
+      'GIP_SPAMOD',
+      'GIP_VIEDIR',
+    ]);
+  });
+
+  test.each(['GIP_R2EQOG', 'GIP_VIEDIR'])('%s appears once and has no band-level entries', (id) => {
+    const ids = auxInstrument().items.map((item) => item.id);
+    expect(ids.filter((itemId) => itemId === id)).toHaveLength(1);
+    expect(ids.filter((itemId) => /_B(0[1-9]|1[0-2]|8A)$/.test(itemId))).toEqual([]);
+  });
+
+  test('every aux product type has no geometry support', () => {
+    auxInstrument().items.forEach((item) => {
+      expect(item.supportsGeometry).toBe(false);
+    });
+  });
+
+  test('the aux instrument has no collectionName and is not STAC-enabled', () => {
+    expect(auxInstrument().collectionName).toBeUndefined();
+    expect(auxInstrument().supportsStacSearch).toBeFalsy();
+  });
+});
+
 describe('recursiveCollections nesting - CCM Thermal STAC config', () => {
   const ccmThermal = () => recursiveCollections.find((c) => c.id === ODataCollections.CCM_THERMAL.id);
   const mr = () => ccmThermal().items.find((item) => item.id === 'MR');

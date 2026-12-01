@@ -16,11 +16,13 @@ import { getBoundsAndLatLng } from '../../utils/coords';
 import HelpTooltip from '../../Tools/SearchPanel/dataSourceHandlers/DatasourceRenderingComponents/HelpTooltip';
 import { REACT_MARKDOWN_REHYPE_PLUGINS } from '../../rehypeConfig';
 import { getUtmZoneLabel } from '../../utils/utm';
+import type { BoundsLike } from '../../utils/leafletBounds.utils';
+import { boundsToPolygon } from '../../utils/geojson.utils';
 
 type Props = {
   aoiGeometry: Geometry | null | undefined;
   aoiIsDrawing: boolean;
-  mapBounds: L.LatLngBounds | null | undefined;
+  mapBounds: BoundsLike | null | undefined;
 };
 
 export const AOISelection = ({ aoiGeometry, aoiIsDrawing, mapBounds }: Props) => {
@@ -40,20 +42,7 @@ export const AOISelection = ({ aoiGeometry, aoiIsDrawing, mapBounds }: Props) =>
 
   const setCurrentDisplayArea = () => {
     if (mapBounds) {
-      const sw = mapBounds.getSouthWest();
-      const ne = mapBounds.getNorthEast();
-      const geometry: Geometry = {
-        type: 'Polygon',
-        coordinates: [
-          [
-            [sw.lng, sw.lat],
-            [ne.lng, sw.lat],
-            [ne.lng, ne.lat],
-            [sw.lng, ne.lat],
-            [sw.lng, sw.lat],
-          ],
-        ],
-      };
+      const geometry = boundsToPolygon(mapBounds);
       store.dispatch(aoiSlice.actions.set({ geometry, bounds: mapBounds }));
     }
   };

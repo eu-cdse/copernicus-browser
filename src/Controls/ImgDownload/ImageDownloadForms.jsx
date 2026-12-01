@@ -11,6 +11,7 @@ import { RESOLUTION_OPTIONS, RESOLUTION_DIVISORS, AVAILABLE_CRS } from './consts
 import { constructBBoxFromBounds, getDimensionsInMeters, getImageDimensions } from './ImageDownload.utils';
 import store, { notificationSlice } from '../../store';
 import { getUtmCrsFromBbox } from '../../utils/utm';
+import { requireBoundsJson } from '../../utils/leafletBounds.utils';
 import ImageDownloadPreview from './ImageDownloadPreview';
 
 export const TABS = {
@@ -92,8 +93,9 @@ export function ImageDownloadForms(props) {
     const { defaultWidth, defaultHeight } = props;
     const resolutionDivisor = RESOLUTION_DIVISORS[selectedResolution].value;
     if (selectedCrs === CRS_EPSG4326.authId) {
-      const widthDegrees = bounds.getEast() - bounds.getWest();
-      const heightDegrees = bounds.getNorth() - bounds.getSouth();
+      const { west, south, east, north } = requireBoundsJson(bounds);
+      const widthDegrees = east - west;
+      const heightDegrees = north - south;
       const resLat = (heightDegrees * resolutionDivisor) / defaultHeight;
       const resLng = (widthDegrees * resolutionDivisor) / defaultWidth;
       const resLatInMinAndSec =

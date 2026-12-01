@@ -6,7 +6,7 @@ const defaultStore = {
     lat: 48.5,
     lng: 14.2,
     zoom: 10,
-    bounds: { _southWest: { lat: 48, lng: 14 }, _northEast: { lat: 49, lng: 15 } },
+    bounds: { south: 48, west: 14, north: 49, east: 15 },
     baseLayerId: 'osm',
     enabledOverlaysId: [] as string[],
     is3D: false,

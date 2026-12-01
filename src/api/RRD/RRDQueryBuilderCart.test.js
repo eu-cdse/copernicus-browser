@@ -271,8 +271,10 @@ describe('RRD Add to Cart Query builder', () => {
 
   let mainMap = {
     bounds: {
-      _southWest: { lat: 28.497660832963472, lng: -12.436523437500002 },
-      _northEast: { lat: 65.10914820386476, lng: 53.96484375000001 },
+      south: 28.497660832963472,
+      west: -12.436523437500002,
+      north: 65.10914820386476,
+      east: 53.96484375000001,
     },
   };
 

@@ -12,6 +12,7 @@ import { useLoi } from './useLoi';
 import LoiIcon from './loi-icon.svg?react';
 import { ModalId } from '../../const';
 import CopyToClipboardButton from '../../components/CopyToClipboardButton/CopyToClipboardButton';
+import { toLeafletBoundsTuple } from '../../utils/leafletBounds.utils';
 
 const LOIPanelWrapper = memo(({ className, children, title }) => {
   return (
@@ -81,7 +82,7 @@ const LOI = ({ className, map, loiBounds, loiGeometry }) => {
         <MenuItem
           iconClassName="fa fa-crosshairs"
           title={t`Center map on feature`}
-          onClick={() => map.fitBounds(loiBounds)}
+          onClick={() => map.fitBounds(toLeafletBoundsTuple(loiBounds))}
         />
       ),
     },

@@ -357,7 +357,6 @@ const CollectionSelection = ({
   comparedLayersCount,
   pinsCount,
   collectionPanelExpanded,
-  pixelBounds,
   maxCloudCover,
   user,
 }) => {
@@ -526,7 +525,6 @@ const CollectionSelection = ({
         await displayLatestDateOnSelect({
           datasetId: selectedDatasetId,
           bounds: bounds,
-          pixelBounds: pixelBounds,
           maxCloudCover: maxCloudCover,
           orbitDirection: orbitDirection,
         });
@@ -795,7 +793,6 @@ const mapStoreToProps = (store) => ({
   datasetId: store.visualization.datasetId,
   visualizationDate: store.visualization.toTime,
   bounds: store.mainMap.bounds,
-  pixelBounds: store.mainMap.pixelBounds,
   collectionPanelExpanded: store.collapsiblePanel.collectionPanelExpanded,
   maxCloudCover: store.visualization.cloudCoverage,
   user: store.auth.user,

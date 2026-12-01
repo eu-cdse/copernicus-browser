@@ -13,6 +13,8 @@ import {
 
 import { getServiceEndpoint } from '../../ExternalLayers/externalLayers.utils';
 import { DEFAULT_EXTERNAL_LAYER_MAX_ZOOM } from '../../Map/const';
+import { requireBoundsJson, toLatLngBounds } from '../../utils/leafletBounds.utils';
+import type { BoundsLike, SerializedLatLngBounds } from '../../utils/leafletBounds.utils';
 
 // NOTE: the canvas compositing and AOI geometry-tracing helpers below overlap with
 // `ImageDownload.utils.js` (they differ mainly in CRS handling). Additionally,
@@ -41,7 +43,7 @@ export const isMixedSourceCompare = (comparedLayers?: ComparedLayerLike[]): bool
 export function buildExternalWmsGetMapUrl(
   serverUrl: string,
   layerName: string,
-  bounds: L.LatLngBounds,
+  boundsLike: BoundsLike,
   width: number,
   height: number,
   time?: string, // ISO8601 value for the WMS TIME dimension; omitted when the layer has no time
@@ -49,6 +51,7 @@ export function buildExternalWmsGetMapUrl(
   useWebMercator = false, // request EPSG:3857 so the image aligns with the OSM base + map overlays
   mimeType: string = MimeTypes.PNG, // requested output format; falls back to PNG if not WMS-native
 ): string {
+  const bounds = toLatLngBounds(boundsLike);
   const layer = new WmsLayer({ baseUrl: getServiceEndpoint(serverUrl), layerId: layerName });
   let bbox: BBox;
   if (useWebMercator) {
@@ -116,7 +119,7 @@ function loadCrossOriginImage(url: string): Promise<HTMLImageElement | null> {
 // (the capabilities parser filters to that), so the standard slippy-map tile math applies.
 export async function compositeWmtsImage(
   tileUrl: string,
-  bounds: L.LatLngBounds,
+  boundsLike: BoundsLike,
   width: number,
   height: number,
   {
@@ -127,6 +130,7 @@ export async function compositeWmtsImage(
     maxNativeZoom = DEFAULT_EXTERNAL_LAYER_MAX_ZOOM,
   }: { tileSize?: number; maxNativeZoom?: number } = {},
 ): Promise<Blob> {
+  const bounds = toLatLngBounds(boundsLike);
   const west = bounds.getWest();
   let east = bounds.getEast();
   // A view crossing the antimeridian reports east < west; unwrap east past +180° so the
@@ -244,11 +248,9 @@ function mercatorLatY(lat: number): number {
 // Normalized (0..1) position of lng/lat within bounds. x is linear in lng for both EPSG:4326 and
 // web mercator; y is linear in lat for 4326, but uses the mercator projection when webMercator is
 // true so the geometry lines up with a 3857 image.
-function normalizedXY(lng: number, lat: number, bounds: L.LatLngBounds, webMercator: boolean) {
-  const west = bounds.getWest();
-  const east = bounds.getEast();
-  const north = bounds.getNorth();
-  const south = bounds.getSouth();
+// Takes plain edges (normalized once per ring by the callers) since it runs once per vertex.
+function normalizedXY(lng: number, lat: number, bounds: SerializedLatLngBounds, webMercator: boolean) {
+  const { west, east, north, south } = bounds;
   const nx = (lng - west) / (east - west);
   let ny;
   if (webMercator) {
@@ -264,13 +266,14 @@ function normalizedXY(lng: number, lat: number, bounds: L.LatLngBounds, webMerca
 function traceRing(
   ctx: CanvasRenderingContext2D,
   coords: GeoJSON.Position[],
-  bounds: L.LatLngBounds,
+  bounds: BoundsLike,
   w: number,
   h: number,
   webMercator = false,
 ) {
+  const edges = requireBoundsJson(bounds);
   coords.forEach(([lng, lat], i) => {
-    const { nx, ny } = normalizedXY(lng, lat, bounds, webMercator);
+    const { nx, ny } = normalizedXY(lng, lat, edges, webMercator);
     const x = nx * w;
     const y = ny * h;
     if (i === 0) {
@@ -285,7 +288,7 @@ function traceRing(
 function traceGeometry(
   ctx: CanvasRenderingContext2D,
   geometry: GeoJSON.Geometry,
-  bounds: L.LatLngBounds,
+  bounds: BoundsLike,
   w: number,
   h: number,
   webMercator = false,
@@ -336,7 +339,7 @@ export async function compositeOnWhite(
 export async function applyGeometryDraw(
   blob: Blob,
   geometry: GeoJSON.Geometry,
-  bounds: L.LatLngBounds,
+  bounds: BoundsLike,
   width: number,
   height: number,
   mimeType: string,
@@ -376,7 +379,7 @@ export async function applyGeometryDraw(
 export async function applyGeometryClip(
   blob: Blob,
   geometry: GeoJSON.Geometry,
-  bounds: L.LatLngBounds,
+  bounds: BoundsLike,
   width: number,
   height: number,
   mimeType: string,
@@ -410,14 +413,11 @@ export async function applyGeometryClip(
   });
 }
 
-function ringToClipPathPoints(
-  coords: GeoJSON.Position[],
-  bounds: L.LatLngBounds,
-  webMercator = false,
-): string {
+function ringToClipPathPoints(coords: GeoJSON.Position[], bounds: BoundsLike, webMercator = false): string {
+  const edges = requireBoundsJson(bounds);
   return coords
     .map(([lng, lat]) => {
-      const { nx, ny } = normalizedXY(lng, lat, bounds, webMercator);
+      const { nx, ny } = normalizedXY(lng, lat, edges, webMercator);
       return `${nx.toFixed(4)},${ny.toFixed(4)}`;
     })
     .join(' ');
@@ -442,9 +442,11 @@ export interface ExternalWmsLayerInfo {
 export function getExternalWmsCropDimensions(
   fullWidth: number,
   fullHeight: number,
-  mapBounds: L.LatLngBounds,
-  aoiBounds: L.LatLngBounds,
+  mapBoundsLike: BoundsLike,
+  aoiBoundsLike: BoundsLike,
 ): { width: number; height: number } {
+  const mapBounds = toLatLngBounds(mapBoundsLike);
+  const aoiBounds = toLatLngBounds(aoiBoundsLike);
   const mSW = L.CRS.EPSG3857.project(mapBounds.getSouthWest());
   const mNE = L.CRS.EPSG3857.project(mapBounds.getNorthEast());
   const aSW = L.CRS.EPSG3857.project(aoiBounds.getSouthWest());
@@ -464,7 +466,7 @@ export function getExternalWmsCropDimensions(
 // compare compositor and the Sentinel-Hub compositor's hybrid (external + SH) branch.
 export async function fetchExternalLayerBlob(
   ext: ExternalWmsLayerInfo,
-  bounds: L.LatLngBounds,
+  bounds: BoundsLike,
   width: number,
   height: number,
   useWebMercator = false,
@@ -502,7 +504,7 @@ export function SvgAoiClip({
   webMercator = false,
 }: {
   geometry: GeoJSON.Geometry;
-  bounds: L.LatLngBounds;
+  bounds: BoundsLike;
   clipId: string;
   webMercator?: boolean;
 }) {

@@ -42,9 +42,50 @@ const ODataProductFileExtension = {
   TAR: 'tar',
 };
 
+// Sentinel-2 auxiliary products stored as TGZ archives. GIP_R2EQOG and GIP_VIEDIR are searched as one entry,
+// but their results report band-level product types (e.g. GIP_VIEDIR_B05), so every band needs its own key.
+const S2_AUX_TGZ_PRODUCT_TYPES = [
+  'AUX_UT1UTC',
+  'GIP_ATMSAD',
+  'GIP_CONVER',
+  'GIP_DATATI',
+  'GIP_G2PARA',
+  'GIP_INTDET',
+  'GIP_JP2KPA',
+  'GIP_OLQCPA',
+  'GIP_R2ABCA',
+  'GIP_R2DEPI',
+  'GIP_R2NOMO',
+  'GIP_SPAMOD',
+];
+const S2_AUX_BAND_GROUPS = ['GIP_R2EQOG', 'GIP_VIEDIR'];
+const S2_AUX_BANDS = [
+  'B01',
+  'B02',
+  'B03',
+  'B04',
+  'B05',
+  'B06',
+  'B07',
+  'B08',
+  'B8A',
+  'B09',
+  'B10',
+  'B11',
+  'B12',
+];
+
+const S2AuxTgzProductTypeExtension = Object.fromEntries(
+  [
+    ...S2_AUX_TGZ_PRODUCT_TYPES,
+    ...S2_AUX_BAND_GROUPS.flatMap((group) => S2_AUX_BANDS.map((band) => `${group}_${band}`)),
+  ].map((productType) => [productType, ODataProductFileExtension.TGZ]),
+);
+
 // by default product can be downloaded as zip
 // but some product types are not stored as zip archives
 const ODataProductTypeExtension = {
+  ...S2AuxTgzProductTypeExtension,
   AMH_ERRMAT: ODataProductFileExtension.EOF,
   AMH_ERRMAT_PRIVATE: ODataProductFileExtension.EOF,
   AMV_ERRMAT: ODataProductFileExtension.EOF,

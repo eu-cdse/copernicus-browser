@@ -18,6 +18,7 @@ import {
 } from '../../Tools/SearchPanel/dataSourceHandlers/dataSourceHandlers';
 
 import copernicus from '../../junk/EOBCommon/assets/cdse-logo.png';
+import { toLatLngBounds } from '../../utils/leafletBounds.utils';
 import { convertToWgs84, wgs84ToMercator } from '../../junk/EOBCommon/utils/coords';
 import { TRANSITION } from '../../const';
 import { sanitizeFilenameSegment } from '../../utils/filename';
@@ -62,11 +63,13 @@ function getCopernicusLogo() {
   return copernicusLogoPromise;
 }
 
-export function getTimelapseBounds(mapBounds, aoi) {
+// Always returns an L.LatLngBounds, whatever shape the AOI or map bounds are stored in.
+export function getTimelapseBounds(mapBoundsLike, aoi) {
   if (aoi && aoi.bounds) {
-    return aoi.bounds;
+    return toLatLngBounds(aoi.bounds);
   }
 
+  const mapBounds = toLatLngBounds(mapBoundsLike);
   const rectMax = wgs84ToMercator(mapBounds.getNorthEast());
   const rectMin = wgs84ToMercator(mapBounds.getSouthWest());
 
@@ -230,6 +233,7 @@ export async function fetchTimelapseImage(params) {
   }
 
   const dsh = getDataSourceHandler(datasetId);
+  const leafletBounds = toLatLngBounds(bounds);
 
   const objectURL = URL.createObjectURL(blob);
   const objectURLWithLogos = await addLabelsAndLogos(
@@ -238,8 +242,8 @@ export async function fetchTimelapseImage(params) {
     width,
     height,
     L.CRS.EPSG3857.distance(
-      L.latLng(bounds.getSouth(), bounds.getWest()),
-      L.latLng(bounds.getSouth(), bounds.getEast()),
+      L.latLng(leafletBounds.getSouth(), leafletBounds.getWest()),
+      L.latLng(leafletBounds.getSouth(), leafletBounds.getEast()),
     ),
     dsh?.isCopernicus(),
     showLegend,

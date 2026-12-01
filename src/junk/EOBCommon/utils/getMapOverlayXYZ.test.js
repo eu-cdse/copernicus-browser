@@ -10,6 +10,7 @@ const BOUNDS = {
   _southWest: { lng: 0, lat: 0 },
   _northEast: { lng: 0.001, lat: 0.001 },
 };
+const PLAIN_BOUNDS = { south: 0, west: 0, north: 0.001, east: 0.001 };
 const TILE_URL = 'https://gisco-services.ec.europa.eu/maps/tiles/OSMCartoBackground/EPSG3857/{z}/{x}/{y}.png';
 
 const requestedZooms = (urls) =>
@@ -116,6 +117,18 @@ describe('getMapOverlayXYZ', () => {
   test('leaves an explicitly passed zoom below the cap untouched', async () => {
     await getMapOverlayXYZ(TILE_URL, BOUNDS, 12, 512, 512, { maxNativeZoom: OSM_MAX_NATIVE_ZOOM });
 
+    expect(requestedZooms(requestedUrls)).toEqual(new Set([12]));
+  });
+
+  test('plain {south, west, north, east} bounds request the same tiles as the private-field bounds', async () => {
+    await getMapOverlayXYZ(TILE_URL, BOUNDS, 12, 512, 512, { maxNativeZoom: OSM_MAX_NATIVE_ZOOM });
+    const legacyUrls = [...requestedUrls].sort();
+    requestedUrls.length = 0;
+
+    await getMapOverlayXYZ(TILE_URL, PLAIN_BOUNDS, 12, 512, 512, { maxNativeZoom: OSM_MAX_NATIVE_ZOOM });
+
+    expect(legacyUrls.length).toBeGreaterThan(0);
+    expect([...requestedUrls].sort()).toEqual(legacyUrls);
     expect(requestedZooms(requestedUrls)).toEqual(new Set([12]));
   });
 

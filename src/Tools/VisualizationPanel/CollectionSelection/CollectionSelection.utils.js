@@ -100,12 +100,11 @@ const createCollectionGroupsFromDataSourceHandlers = (filter, bounds) => {
   return mergedCollectionGroups;
 };
 
-async function displayLatestDateOnSelect({ datasetId, bounds, pixelBounds, maxCloudCover, orbitDirection }) {
+async function displayLatestDateOnSelect({ datasetId, bounds, maxCloudCover, orbitDirection }) {
   try {
     const latestDate = await findLatestDateWithData({
       datasetId: datasetId,
       bounds,
-      pixelBounds,
       maxCloudCover,
       orbitDirection,
     });

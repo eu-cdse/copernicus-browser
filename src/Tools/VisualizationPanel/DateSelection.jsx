@@ -19,7 +19,6 @@ import { reqConfigMemoryCache } from '../../const';
 function DateSelection({
   zoom,
   mapBounds,
-  pixelBounds,
   visualizationUrl,
   fromTime,
   toTime,
@@ -202,7 +201,6 @@ function DateSelection({
       datasetId: datasetId,
       layerId: layerId,
       bounds: mapBounds,
-      pixelBounds: pixelBounds,
       maxCloudCoverPercent: maxCloudCover,
       orbitDirection: orbitDirection,
     });
@@ -259,7 +257,6 @@ function DateSelection({
 export const mapStoreToProps = (store) => ({
   zoom: store.mainMap.zoom,
   mapBounds: store.mainMap.bounds,
-  pixelBounds: store.mainMap.pixelBounds,
   visualizationUrl: store.visualization.visualizationUrl,
   fromTime: store.visualization.fromTime,
   toTime: store.visualization.toTime,

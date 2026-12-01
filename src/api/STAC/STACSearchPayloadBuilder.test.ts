@@ -524,6 +524,22 @@ describe('createSTACSearchPayload', () => {
     });
   });
 
+  test('plain {south, west, north, east} aoiBounds produce the same geometry filter as the legacy shape', () => {
+    const collectionForm = { selectedCollections: { S2: { platform: 'sentinel-2a' } } };
+
+    const legacy = createSTACSearchPayload({
+      collectionForm,
+      aoiBounds: { _southWest: { lat: 1, lng: 1 }, _northEast: { lat: 2, lng: 2 } },
+    });
+    const plain = createSTACSearchPayload({
+      collectionForm,
+      aoiBounds: { south: 1, west: 1, north: 2, east: 2 },
+    });
+
+    expect(plain.filter).toBeDefined();
+    expect(plain.filter).toEqual(legacy.filter);
+  });
+
   test('combines platform, geometry, product type/instrument, additional and search filters with `and`', () => {
     const aoiBounds = {
       _southWest: { lat: 1, lng: 1 },

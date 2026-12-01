@@ -33,6 +33,7 @@ import {
 import processGraphBuilder from '../api/openEO/processGraphBuilder';
 import openEOApi from '../api/openEO/openEO.api';
 import { runEffectFunctions } from '../utils/effects/runEffectFuntions';
+import { requireBoundsJson } from '../utils/leafletBounds.utils';
 
 let mapTileRequestDelay = 1;
 const mapTileRequestList = [];
@@ -379,9 +380,9 @@ export function getPositionString(latitude, longitude, z) {
 
 export function getEyeHeightFromBounds(bounds) {
   try {
-    const { lat } = bounds.getCenter();
-    const minLng = bounds.getWest();
-    const maxLng = bounds.getEast();
+    // Converted inside the try, so null or malformed bounds still fall back to the 8000 m default.
+    const { south, west: minLng, north, east: maxLng } = requireBoundsJson(bounds);
+    const lat = (south + north) / 2; // same as L.LatLngBounds.getCenter().lat
     const width = getLngDistanceInMeters({ minLng, maxLng, lat });
     return width / 2;
   } catch (err) {

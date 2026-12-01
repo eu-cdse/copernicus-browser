@@ -9,6 +9,7 @@ import { connect } from 'react-redux';
 import { modalSlice } from '../../store';
 import { selectActiveExternalLayer } from '../../store/slices/externalLayersSlice';
 import { ModalId, DATASOURCES } from '../../const';
+import { boundsToJson } from '../../utils/leafletBounds.utils';
 import { getDataSourceHandler } from '../../Tools/SearchPanel/dataSourceHandlers/dataSourceHandlers';
 
 function EOBPOIPanelButton(props) {
@@ -99,9 +100,7 @@ function EOBPOIPanelButton(props) {
                 layerName: props.activeExternalLayer?.layerName,
                 layerTitle: props.activeExternalLayer?.layerTitle,
                 infoFormat: props.activeExternalLayer?.server?.infoFormat,
-                mapBounds: b
-                  ? { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() }
-                  : undefined,
+                mapBounds: boundsToJson(b) ?? undefined,
                 width: pb ? pb.max.x - pb.min.x : undefined,
                 height: pb ? pb.max.y - pb.min.y : undefined,
               },

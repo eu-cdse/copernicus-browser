@@ -8,7 +8,7 @@ jest.mock('../SearchPanel/dataSourceHandlers/dataSourceHandlers', () => ({
 }));
 
 const baseState = (auth, selectedThemeId = 'DEFAULT-THEME') => ({
-  mainMap: { zoom: 11, bounds: { _southWest: {}, _northEast: {} }, pixelBounds: null },
+  mainMap: { zoom: 11, bounds: { south: 48, west: 14, north: 49, east: 15 }, pixelBounds: null },
   visualization: {
     visualizationUrl: null,
     fromTime: null,

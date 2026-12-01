@@ -130,6 +130,30 @@ function TerrainViewer(props) {
     setBounds({ x, y, z, rotH, rotV });
   }, [setBounds, x, y, z, rotH, rotV]);
 
+  // Refs holding the latest values, so listeners and the unmount cleanup (which must keep a stable
+  // identity / empty deps) never read stale closures.
+  const onResizeRef = useRef(onResize);
+  const terrainViewerIdRef = useRef(terrainViewerId);
+  const timeoutIdRef = useRef(timeoutId);
+  useEffect(() => {
+    onResizeRef.current = onResize;
+    terrainViewerIdRef.current = terrainViewerId;
+    timeoutIdRef.current = timeoutId;
+  }, [onResize, terrainViewerId, timeoutId]);
+
+  // Single owner of the window resize listener: it lives as long as a viewer exists, and the same
+  // handler reference is added and removed, regardless of how often `onResize` changes identity.
+  useEffect(() => {
+    if (!terrainViewerId) {
+      return undefined;
+    }
+    const handleResize = () => onResizeRef.current();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [terrainViewerId]);
+
   useEffect(() => {
     if (props.is3D) {
       setDisabled(false);
@@ -259,13 +283,12 @@ function TerrainViewer(props) {
 
   const onClose = useCallback(() => {
     cancelTokenRef.current.cancel();
-    window.removeEventListener('resize', onResize);
     if (terrainViewerId) {
       window.close3DViewer(terrainViewerId);
     }
     store.dispatch(terrainViewerSlice.actions.resetTerrainViewerSettings());
     store.dispatch(terrainViewerSlice.actions.setTerrainViewerId(null));
-  }, [onResize, terrainViewerId]);
+  }, [terrainViewerId]);
 
   const set3DLocation = useCallback(
     (x, y, zoom) => {
@@ -606,6 +629,7 @@ function TerrainViewer(props) {
     props.visibleOnMap,
     props.processGraph,
     props.selectedProcessing,
+    props.mosaickingOrder,
   ]);
 
   useEffect(() => {
@@ -629,7 +653,6 @@ function TerrainViewer(props) {
 
   useEffect(() => {
     if (props.is3D && !terrainViewerId && terrainViewerContainer.current) {
-      const currentContainer = terrainViewerContainer.current;
       layerRequestIdRef.current += 1;
       const requestId = layerRequestIdRef.current;
 
@@ -646,8 +669,6 @@ function TerrainViewer(props) {
           }
 
           setLayer(null);
-
-          window.addEventListener('resize', onResize);
 
           window.set3DLocale(locale);
           cancelTokenRef.current = new CancelToken();
@@ -674,17 +695,10 @@ function TerrainViewer(props) {
           console.error('Error during 3D initialization:', error);
         }
       })();
-
-      return () => {
-        if (currentContainer) {
-          window.removeEventListener('resize', onResize);
-        }
-      };
     }
   }, [
     props.is3D,
     terrainViewerId,
-    onResize,
     locale,
     props.demSource3D,
     x,
@@ -702,16 +716,14 @@ function TerrainViewer(props) {
 
   useEffect(() => {
     return () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current);
       }
       cancelTokenRef.current.cancel();
-      window.removeEventListener('resize', onResize);
-      if (terrainViewerId) {
-        window.close3DViewer(terrainViewerId);
+      if (terrainViewerIdRef.current) {
+        window.close3DViewer(terrainViewerIdRef.current);
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -854,7 +866,6 @@ const mapStoreToProps = (store) => ({
   lng: store.mainMap.lng,
   zoom: store.mainMap.zoom,
   mapBounds: store.mainMap.bounds,
-  pixelBounds: store.mainMap.pixelBounds,
   is3D: store.mainMap.is3D,
   layerId: store.visualization.layerId,
   evalscript: store.visualization.evalscript,

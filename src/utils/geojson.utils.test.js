@@ -1,4 +1,5 @@
 import bboxPolygon from '@turf/bbox-polygon';
+import L from 'leaflet';
 import {
   buildSearchGeometry,
   countGeometryVertices,
@@ -8,6 +9,7 @@ import {
   isValidGeometry,
   getPolygonDefect,
   getFixedSizeBBoxBounds,
+  parseSessionAoi,
   DEFAULT_MAX_GEOMETRY_CHARS,
 } from './geojson.utils';
 
@@ -530,6 +532,54 @@ describe('boundsToPolygon', () => {
     expect(coords[3]).toEqual([10, 50]); // NW
     expect(coords[4]).toEqual([10, 40]); // Close ring (back to SW)
   });
+
+  describe('bounds shapes', () => {
+    const legacy = createMockBounds([40, 10], [50, 20]);
+    const plain = { south: 40, west: 10, north: 50, east: 20 };
+    const leaflet = L.latLngBounds(L.latLng(40, 10), L.latLng(50, 20));
+
+    test('plain, legacy and L.latLngBounds inputs give identical polygons', () => {
+      const expected = boundsToPolygon(legacy);
+
+      expect(boundsToPolygon(plain)).toEqual(expected);
+      expect(boundsToPolygon(leaflet)).toEqual(expected);
+      expect(expected.coordinates[0][0]).toEqual([10, 40]);
+      expect(expected.coordinates[0][2]).toEqual([20, 50]);
+    });
+  });
+});
+
+describe('buildSearchGeometry with different bounds shapes', () => {
+  const shapes = {
+    legacy: {
+      map: createMockBounds([40, 10], [50, 20]),
+      aoi: createMockBounds([41, 11], [49, 19]),
+      poi: createMockBounds([42, 12], [48, 18]),
+    },
+    plain: {
+      map: { south: 40, west: 10, north: 50, east: 20 },
+      aoi: { south: 41, west: 11, north: 49, east: 19 },
+      poi: { south: 42, west: 12, north: 48, east: 18 },
+    },
+    leaflet: {
+      map: L.latLngBounds(L.latLng(40, 10), L.latLng(50, 20)),
+      aoi: L.latLngBounds(L.latLng(41, 11), L.latLng(49, 19)),
+      poi: L.latLngBounds(L.latLng(42, 12), L.latLng(48, 18)),
+    },
+  };
+
+  test.each([
+    ['mapBounds', (s) => ({ mapBounds: s.map })],
+    ['aoiBounds', (s) => ({ aoiBounds: s.aoi })],
+    ['poiBounds', (s) => ({ poiBounds: s.poi })],
+    ['aoiBounds and poiBounds', (s) => ({ aoiBounds: s.aoi, poiBounds: s.poi })],
+  ])('%s: plain and L.latLngBounds match the legacy shape', (_label, args) => {
+    const expected = buildSearchGeometry(args(shapes.legacy));
+
+    expect(expected.geometry).not.toBeNull();
+    expect(buildSearchGeometry(args(shapes.plain))).toEqual(expected);
+    expect(buildSearchGeometry(args(shapes.leaflet))).toEqual(expected);
+  });
 });
 
 describe('getFixedSizeBBoxBounds', () => {
@@ -717,5 +767,66 @@ describe('getPolygonDefect', () => {
     expect(getPolygonDefect({ type: 'LineString', coordinates: cleanRing })).toBeNull();
     expect(getPolygonDefect(null)).toBeNull();
     expect(getPolygonDefect(undefined)).toBeNull();
+  });
+});
+
+describe('parseSessionAoi', () => {
+  const geometry = {
+    type: 'Polygon',
+    coordinates: [
+      [
+        [20, 10],
+        [40, 10],
+        [40, 30],
+        [20, 30],
+        [20, 10],
+      ],
+    ],
+  };
+  const expectedBounds = { south: 10, west: 20, north: 30, east: 40 };
+
+  test('restores the plain bounds shape', () => {
+    const raw = JSON.stringify({ geometry, bounds: expectedBounds });
+    expect(parseSessionAoi(raw)).toEqual({ geometry, bounds: expectedBounds });
+  });
+
+  test('restores the legacy {_southWest, _northEast} bounds shape', () => {
+    const raw = JSON.stringify({
+      geometry,
+      bounds: { _southWest: { lat: 10, lng: 20 }, _northEast: { lat: 30, lng: 40 } },
+    });
+    expect(parseSessionAoi(raw)).toEqual({ geometry, bounds: expectedBounds });
+  });
+
+  test.each([
+    ['missing', undefined],
+    ['corrupt', { foo: 'bar' }],
+  ])('rebuilds %s bounds from the geometry', (_label, bounds) => {
+    const raw = JSON.stringify({ geometry, bounds });
+    expect(parseSessionAoi(raw)).toEqual({ geometry, bounds: expectedBounds });
+  });
+
+  test.each([
+    ['null', null],
+    ['invalid JSON', '{not json'],
+    ['no geometry', JSON.stringify({ bounds: expectedBounds })],
+    [
+      'an unclosed polygon ring',
+      JSON.stringify({
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [20, 10],
+              [40, 10],
+              [40, 30],
+            ],
+          ],
+        },
+        bounds: expectedBounds,
+      }),
+    ],
+  ])('returns null for %s', (_label, raw) => {
+    expect(parseSessionAoi(raw)).toBeNull();
   });
 });

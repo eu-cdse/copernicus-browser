@@ -5,6 +5,7 @@ import geo_area from '@mapbox/geojson-area';
 import { reprojectGeometry } from './reproject';
 import { BBox, CRS_EPSG3857, CRS_EPSG4326 } from '@sentinel-hub/sentinelhub-js';
 import { BBOX_PADDING } from '../const';
+import { toLatLngBounds } from './leafletBounds.utils';
 import {
   unNormalizeMultiPolygonCoordinates,
   doCoordinatesCrossAntimeridian,
@@ -58,7 +59,8 @@ export function getRecommendedResolution(boundsGeojson, resolution, fisResolutio
 }
 
 //calculate zoom level for leaflet bounds
-export function getBoundsZoomLevel(bounds) {
+export function getBoundsZoomLevel(boundsLike) {
+  const bounds = toLatLngBounds(boundsLike);
   const WORLD_DIM = { height: 256, width: 256 };
   const ZOOM_MAX = 21;
 
@@ -142,7 +144,8 @@ export const getBoundsAndLatLng = (geometry) => {
   return { bounds: bounds, lat: lat, lng: lng, zoom: zoom };
 };
 
-export function generateAppropriateSearchBBox(bounds) {
+export function generateAppropriateSearchBBox(boundsLike) {
+  const bounds = toLatLngBounds(boundsLike);
   const minLng = bounds.getWest() + BBOX_PADDING * (bounds.getEast() - bounds.getWest());
   const maxLng = bounds.getEast() - BBOX_PADDING * (bounds.getEast() - bounds.getWest());
 

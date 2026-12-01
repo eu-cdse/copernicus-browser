@@ -31,6 +31,7 @@ import { areaAndTimeSectionSlice } from './store/slices/areaAndTimeSectionSlice'
 import { imageQualityAndProviderSectionSlice } from './store/slices/imageQualityAndProviderSectionSlice';
 import { advancedSectionSlice } from './store/slices/advancedSectionSlice';
 import { resultsSectionSlice } from './store/slices/resultsSectionSlice';
+import { serializableCheckOptions } from './store/serializableCheck';
 
 export { poiSlice };
 
@@ -134,7 +135,10 @@ const reducers = combineReducers({
 const store = configureStore({
   reducer: reducers,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(externalLayersPersistenceMiddleware.middleware),
-}); // Due to "A non-serializable value was detected in an action" => https://github.com/rt2zz/redux-persist/issues/988
+    // Known non-serializable state is listed (and explained) in store/serializableCheck.ts.
+    getDefaultMiddleware({ serializableCheck: serializableCheckOptions }).concat(
+      externalLayersPersistenceMiddleware.middleware,
+    ),
+});
 
 export default store;

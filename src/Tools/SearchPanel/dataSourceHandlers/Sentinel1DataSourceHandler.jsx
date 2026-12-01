@@ -29,6 +29,7 @@ import { constructV3Evalscript } from '../../../utils';
 import { filterLayers } from './filter';
 import { IMAGE_FORMATS } from '../../../Controls/ImgDownload/consts';
 import { DATASOURCES } from '../../../const';
+import { requireBoundsJson } from '../../../utils/leafletBounds.utils';
 
 export const S1_SUPPORTED_SPECKLE_FILTERS = [
   {
@@ -688,12 +689,7 @@ export default class Sentinel1DataSourceHandler extends DataSourceHandler {
   }
 
   getPreselectedDataset(bounds) {
-    const coords = bounds
-      ? {
-          north: bounds.getNorth(),
-          south: bounds.getSouth(),
-        }
-      : null;
+    const coords = bounds ? requireBoundsJson(bounds) : null;
 
     if ((coords && coords.south > 70) || (coords && coords.north < -55)) {
       //try to find dataset with EW acquisition mode
