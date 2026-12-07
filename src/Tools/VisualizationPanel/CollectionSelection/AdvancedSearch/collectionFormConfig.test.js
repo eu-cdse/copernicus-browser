@@ -13,6 +13,8 @@ import { ACCESS_ROLES, EXPERT_ROLES } from '../../../../api/OData/assets/accessR
 import { hasRole } from '../../../../Auth/authHelpers';
 import { STAC_COLLECTIONS } from '../../../../hooks/stacCollections';
 import {
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   S1_MONTHLY_MOSAIC_IW,
   S1_MONTHLY_MOSAIC_DH,
@@ -780,6 +782,107 @@ describe('recursiveCollections nesting - CCM Thermal STAC config', () => {
     expect(
       getCollectionFormConfig(recursiveCollections, {}).find((c) => c.id === ODataCollections.CCM_THERMAL.id),
     ).toBeUndefined();
+  });
+});
+
+describe('recursiveCollections nesting - CCM Hyperspectral STAC config', () => {
+  const ccmHyperspectral = () =>
+    recursiveCollections.find((c) => c.id === ODataCollections.CCM_HYPERSPECTRAL.id);
+  const hr = () => ccmHyperspectral().items.find((item) => item.id === 'HR');
+  const vhr = () => ccmHyperspectral().items.find((item) => item.id === 'VHR');
+  const findVisibleNode = (params) =>
+    getCollectionFormConfig(recursiveCollections, params).find(
+      (c) => c.id === ODataCollections.CCM_HYPERSPECTRAL.id,
+    );
+
+  afterEach(() => {
+    hasRole.mockReset();
+  });
+
+  test('the top-level CCM Hyperspectral node carries no collectionName', () => {
+    expect(ccmHyperspectral().collectionName).toBeUndefined();
+    expect(ccmHyperspectral().label).toBe('CCM Hyperspectral');
+  });
+
+  test('is a collection without cloud cover support', () => {
+    expect(ccmHyperspectral().type).toBe('collection');
+    expect(ccmHyperspectral().supportsCloudCover).toBe(false);
+  });
+
+  test('is listed right after CCM Thermal', () => {
+    const ids = recursiveCollections.map((c) => c.id);
+    expect(ids.indexOf(ODataCollections.CCM_HYPERSPECTRAL.id)).toBe(
+      ids.indexOf(ODataCollections.CCM_THERMAL.id) + 1,
+    );
+  });
+
+  test('the HR instrument is STAC-enabled and maps to the CCM Hyperspectral REF HR collection', () => {
+    expect(hr()).toBeDefined();
+    expect(hr().supportsStacSearch).toBe(true);
+    expect(hr().supportsInstrumentName).toBe(false);
+    expect(hr().collectionName).toBe(STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_HR);
+    // pin the literal too: it has to match the id of the collection in the STAC catalogue
+    expect(hr().collectionName).toBe('ccm-hyperspectral-ref-hr');
+  });
+
+  test('HR exposes HSI_SCA_L2 and HSI_SCA_L1, in that order', () => {
+    expect(hr().items.map((item) => item.id)).toEqual(['HSI_SCA_L2', 'HSI_SCA_L1']);
+  });
+
+  test('HR HSI_SCA_L2 is labelled L2A and linked to the HR Hyperspectral Hyperfield dataset', () => {
+    expect(hr().items[0].label).toBe('L2A');
+    expect(hr().items[0].datasetId).toBe(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
+  });
+
+  test('HR HSI_SCA_L1 is labelled L1C and visualized from the HR Hyperspectral Hyperfield dataset', () => {
+    expect(hr().items[1].label).toBe('L1C');
+    expect(hr().items[1].datasetId).toBe(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
+  });
+
+  test('lists the HR and VHR instruments, in that order', () => {
+    expect(ccmHyperspectral().items.map((item) => item.id)).toEqual(['HR', 'VHR']);
+  });
+
+  test('the VHR instrument is STAC-enabled and maps to the CCM Hyperspectral REF VHR collection', () => {
+    expect(vhr()).toBeDefined();
+    expect(vhr().label).toBe('VHR');
+    expect(vhr().supportsStacSearch).toBe(true);
+    expect(vhr().supportsInstrumentName).toBe(false);
+    expect(vhr().collectionName).toBe(STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_VHR);
+    // pin the literal too: it has to match the id of the collection in the STAC catalogue
+    expect(vhr().collectionName).toBe('ccm-hyperspectral-ref-vhr');
+  });
+
+  test('VHR exposes only HSI_SCA_L2, labelled L2, linked to the HR Hyperspectral Airborne dataset', () => {
+    expect(vhr().items.map((item) => item.id)).toEqual(['HSI_SCA_L2']);
+    expect(vhr().items[0].label).toBe('L2');
+    expect(vhr().items[0].datasetId).toBe(CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION);
+  });
+
+  test('is hidden without the kuvaspace-ccm role', () => {
+    hasRole.mockReturnValue(false);
+    expect(checkFormElementAccess(ccmHyperspectral(), { userToken: 'token' })).toBe(false);
+    expect(findVisibleNode({ userToken: 'token' })).toBeUndefined();
+  });
+
+  test('is visible with the kuvaspace-ccm role', () => {
+    hasRole.mockImplementation((_token, role) => role === ACCESS_ROLES.KUVASPACE_CCM);
+    expect(checkFormElementAccess(ccmHyperspectral(), { userToken: 'token' })).toBe(true);
+    expect(findVisibleNode({ userToken: 'token' })).toBeDefined();
+    expect(hasRole).toHaveBeenCalledWith('token', ACCESS_ROLES.KUVASPACE_CCM);
+    expect(ACCESS_ROLES.KUVASPACE_CCM).toBe('kuvaspace-ccm');
+  });
+
+  test('is not unlocked by the ororatech-ccm role', () => {
+    hasRole.mockImplementation((_token, role) => role === ACCESS_ROLES.ORORATECH_CCM);
+    expect(findVisibleNode({ userToken: 'token' })).toBeUndefined();
+  });
+
+  test('passes a missing userToken (anonymous user) to the role gate, which hides the node', () => {
+    hasRole.mockReturnValue(false);
+    expect(checkFormElementAccess(ccmHyperspectral(), {})).toBe(false);
+    expect(hasRole).toHaveBeenCalledWith(undefined, ACCESS_ROLES.KUVASPACE_CCM);
+    expect(findVisibleNode({})).toBeUndefined();
   });
 });
 

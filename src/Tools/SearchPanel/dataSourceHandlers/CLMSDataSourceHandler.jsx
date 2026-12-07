@@ -60,6 +60,7 @@ import {
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V1,
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V2,
   COPERNICUS_CLMS_SSM_1KM_DAILY_V1,
+  COPERNICUS_CLMS_SSM_1KM_DAILY_V2,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
   COPERNICUS_CLMS_LCC_100M_YEARLY_V3,
@@ -190,6 +191,7 @@ import {
   COPERNICUS_CLMS_VLCC_MAIN_CROP_EMERGENCE_EUROPE_10M_YEARLY_V1,
   COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1,
+  COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
   COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1_COLLECTION_IDS,
 } from './dataSourceConstants';
 import moment from 'moment';
@@ -250,6 +252,7 @@ import {
   getClmsGlobalNdvi300mV110dailyMarkdown,
   getClmsGlobalNdvi300mV210dailyMarkdown,
   getClmsGlobalSsm1kmV1DailyMarkdown,
+  getCopernicusClmsSsm1kmDailyV2Markdown,
   getClmsGlobalBa300mV3MonthlyMarkdown,
   getClmsGlobalBa300mV3DailyMarkdown,
   getClmsGlobalGpp300mV110dailyRt0Markdown,
@@ -372,6 +375,7 @@ import {
   getCopernicusClmsVlccMainCropHarvestEurope10mYearlyV1Markdown,
   getCopernicusClmsClcplusLulucfInstanceEurope100mYearlyV1Markdown,
   getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown,
+  getCopernicusClmsSwi1kmDailyV3Markdown,
 } from './DatasourceRenderingComponents/dataSourceTooltips/CLMSTooltip';
 
 import {
@@ -397,6 +401,7 @@ import {
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V1_BANDS,
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V2_BANDS,
   COPERNICUS_CLMS_SSM_1KM_DAILY_V1_BANDS,
+  COPERNICUS_CLMS_SSM_1KM_DAILY_V2_BANDS,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V1_BANDS,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V2_BANDS,
   COPERNICUS_CLMS_LCC_100M_YEARLY_V3_BANDS,
@@ -506,6 +511,7 @@ import {
   COPERNICUS_CLMS_VLCC_MAIN_CROP_HARVEST_EUROPE_10M_YEARLY_V1_BANDS,
   COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1_BANDS,
   COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1_BANDS,
+  COPERNICUS_CLMS_SWI_1KM_DAILY_V3_BANDS,
 } from './datasourceAssets/CLMSBands';
 import {
   COPERNICUS_CLMS_CPFLP_10M_YEARLY_V1_BANDS_BY_LAYER_ID,
@@ -916,6 +922,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V2]: t`NDVI 300m 10-daily V2`,
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V3]: t`NDVI 300m 10-daily V3`,
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: t`SSM 1km Daily V1`,
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: t`SSM 1km Daily V2`,
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: t`LSP 300m Yearly V1`,
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V2]: t`LSP 300m Yearly V2`,
     [COPERNICUS_CLMS_LCC_100M_YEARLY_V3]: t`LCC 100m Yearly V3`,
@@ -1036,6 +1043,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_VLCC_TREE_COVER_DENSITY_EUROPE_100M_YEARLY_V1]: t`TCD 100m Yearly (2018-present)`,
     [COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1]: t`CLCplus LULUCF Instance Europe 100m Yearly V1`,
     [COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1]: t`HRWL Europe 10m 3-yearly V1`,
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: t`SWI Global 1km Daily V3`,
   });
 
   urls = {
@@ -1102,6 +1110,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V2]: [],
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V3]: [],
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: [],
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: [],
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: [],
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V2]: [],
     [COPERNICUS_CLMS_LCC_100M_YEARLY_V3]: [],
@@ -1222,6 +1231,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_VLCC_TREE_COVER_DENSITY_EUROPE_100M_YEARLY_V1]: [],
     [COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1]: [],
     [COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1]: [],
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: [],
   };
   datasets = [];
   allLayers = [];
@@ -1446,6 +1456,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V2]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V3]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: { min: 2, max: 25 },
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V2]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_LCC_100M_YEARLY_V3]: { min: 2, max: 25 },
@@ -1740,6 +1751,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     },
     [COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1]: { min: 2, max: 25 },
     [COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1]: { min: 7, max: 25 },
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: { min: 2, max: 25 },
   };
 
   getLeafletZoomConfig(datasetId, layerId) {
@@ -1816,6 +1828,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V2]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_NDVI_300M_10DAILY_V3]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: LocationIdSHv3.cdse,
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V2]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_LCC_100M_YEARLY_V3]: LocationIdSHv3.cdse,
@@ -1936,6 +1949,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     [COPERNICUS_CLMS_VLCC_MAIN_CROP_EMERGENCE_EUROPE_10M_YEARLY_V1]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1]: LocationIdSHv3.cdse,
     [COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1]: LocationIdSHv3.cdse,
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: LocationIdSHv3.cdse,
   };
 
   MIN_MAX_DATES = {
@@ -2189,6 +2203,10 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     },
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: {
       minDate: moment.utc('2014-10-03'),
+      maxDate: moment.utc(),
+    },
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: {
+      minDate: moment.utc('2015-01-01'),
       maxDate: moment.utc(),
     },
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: {
@@ -2656,6 +2674,10 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
       minDate: moment.utc('2016-01-01'),
       maxDate: moment.utc(),
     },
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: {
+      minDate: moment.utc('2015-01-01'),
+      maxDate: moment.utc(),
+    },
   };
 
   TEMPORAL_RESOLUTION = {
@@ -2910,6 +2932,10 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
     },
     [COPERNICUS_CLMS_SSM_1KM_DAILY_V1]: {
       amount: 0,
+      unit: 'day',
+    },
+    [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: {
+      amount: 1,
       unit: 'day',
     },
     [COPERNICUS_CLMS_LSP_300M_YEARLY_V1]: {
@@ -3365,6 +3391,7 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
       amount: 3,
       unit: 'year',
     },
+    [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: { amount: 1, unit: 'day' },
   };
 
   getDescription = () => getCLMSCollectionMarkdown();
@@ -3459,6 +3486,8 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
         return COPERNICUS_CLMS_NDVI_300M_10DAILY_V3_BANDS;
       case COPERNICUS_CLMS_SSM_1KM_DAILY_V1:
         return COPERNICUS_CLMS_SSM_1KM_DAILY_V1_BANDS;
+      case COPERNICUS_CLMS_SSM_1KM_DAILY_V2:
+        return COPERNICUS_CLMS_SSM_1KM_DAILY_V2_BANDS;
       case COPERNICUS_CLMS_LSP_300M_YEARLY_V1:
         return COPERNICUS_CLMS_LSP_300M_YEARLY_V1_BANDS;
       case COPERNICUS_CLMS_LSP_300M_YEARLY_V2:
@@ -3685,6 +3714,8 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
         return COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1_BANDS;
       case COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1:
         return COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1_BANDS;
+      case COPERNICUS_CLMS_SWI_1KM_DAILY_V3:
+        return COPERNICUS_CLMS_SWI_1KM_DAILY_V3_BANDS;
       default:
         return null;
     }
@@ -3813,6 +3844,8 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
         return getClmsGlobalNdvi300mV310dailyMarkdown();
       case COPERNICUS_CLMS_SSM_1KM_DAILY_V1:
         return getClmsGlobalSsm1kmV1DailyMarkdown();
+      case COPERNICUS_CLMS_SSM_1KM_DAILY_V2:
+        return getCopernicusClmsSsm1kmDailyV2Markdown();
       case COPERNICUS_CLMS_LSP_300M_YEARLY_V1:
         return getClmsGlobalLsp300mV1YearlyMarkdown();
       case COPERNICUS_CLMS_LSP_300M_YEARLY_V2:
@@ -4047,6 +4080,8 @@ export default class CLMSDataSourceHandler extends AbstractBYOCDataSourceHandler
         return getCopernicusClmsClcplusLulucfInstanceEurope100mYearlyV1Markdown();
       case COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1:
         return getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown();
+      case COPERNICUS_CLMS_SWI_1KM_DAILY_V3:
+        return getCopernicusClmsSwi1kmDailyV3Markdown();
       default:
         return null;
     }

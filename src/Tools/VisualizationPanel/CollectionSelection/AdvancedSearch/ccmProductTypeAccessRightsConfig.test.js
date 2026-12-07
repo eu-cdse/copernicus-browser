@@ -1,5 +1,8 @@
 import {
+  doesUserHaveAccessToCCMHyperspectralVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
+  userHasAnyRole,
+  ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION,
   doesUserHaveAccessToCopDem30Visualization,
   doesUserHaveAccessToCCMVisualization,
   CCM_ROLES,
@@ -110,5 +113,86 @@ describe('doesUserHaveAccessToCCMThermalVisualization', () => {
     const token = makeToken([ACCESS_ROLES.ORORATECH_CCM]);
     expect(doesUserHaveAccessToCCMThermalVisualization(token)).toBe(true);
     expect(doesUserHaveAccessToCCMVisualization(token)).toBe(false);
+  });
+});
+
+describe('userHasAnyRole', () => {
+  test('returns false for null/undefined token', () => {
+    expect(userHasAnyRole(null, ['a'])).toBe(false);
+    expect(userHasAnyRole(undefined, ['a'])).toBe(false);
+  });
+
+  test('returns false for a token without realm roles', () => {
+    expect(userHasAnyRole(makeToken(undefined), ['a'])).toBe(false);
+  });
+
+  test('returns true when at least one of the roles matches', () => {
+    expect(userHasAnyRole(makeToken(['x', 'b']), ['a', 'b'])).toBe(true);
+  });
+
+  test('returns false when none of the roles match', () => {
+    expect(userHasAnyRole(makeToken(['x', 'y']), ['a', 'b'])).toBe(false);
+    expect(userHasAnyRole(makeToken([]), ['a'])).toBe(false);
+  });
+
+  test('returns false and logs instead of throwing for a malformed token', () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(userHasAnyRole('not-a-jwt', ['a'])).toBe(false);
+      expect(userHasAnyRole('', ['a'])).toBe(false);
+      expect(consoleError).toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  test('the role gates built on it return false for a malformed token', () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(doesUserHaveAccessToCCMVisualization('not-a-jwt')).toBe(false);
+      expect(doesUserHaveAccessToCCMThermalVisualization('not-a-jwt')).toBe(false);
+      expect(doesUserHaveAccessToCopDem30Visualization('not-a-jwt')).toBe(false);
+      expect(doesUserHaveAccessToCCMHyperspectralVisualization('not-a-jwt')).toBe(false);
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+});
+
+describe('doesUserHaveAccessToCCMHyperspectralVisualization', () => {
+  test('is gated solely by the kuvaspace-ccm role', () => {
+    expect(ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION).toEqual(['kuvaspace-ccm']);
+  });
+
+  test('returns false for null/undefined token', () => {
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(null)).toBe(false);
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(undefined)).toBe(false);
+  });
+
+  test('returns false for a token without realm roles', () => {
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken(undefined))).toBe(false);
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([]))).toBe(false);
+  });
+
+  test('grants access for the kuvaspace-ccm role', () => {
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([ACCESS_ROLES.KUVASPACE_CCM]))).toBe(
+      true,
+    );
+  });
+
+  test('does not grant access to users with other CCM roles only', () => {
+    expect(
+      doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([CCM_ROLES.COPERNICUS_SERVICES_CCM])),
+    ).toBe(false);
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([ACCESS_ROLES.ORORATECH_CCM]))).toBe(
+      false,
+    );
+  });
+
+  test('is independent from the CCM VHR and Thermal gates', () => {
+    const token = makeToken([ACCESS_ROLES.KUVASPACE_CCM]);
+    expect(doesUserHaveAccessToCCMHyperspectralVisualization(token)).toBe(true);
+    expect(doesUserHaveAccessToCCMVisualization(token)).toBe(false);
+    expect(doesUserHaveAccessToCCMThermalVisualization(token)).toBe(false);
   });
 });

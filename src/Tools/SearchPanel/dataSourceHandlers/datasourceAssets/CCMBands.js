@@ -116,3 +116,51 @@ export const CCM_MR_THERMAL_LST_BANDS = [
     color: '',
   },
 ];
+
+// Kuva Space airborne (HySpex) band names carry the original sensor band number and the band
+// centre wavelength, e.g. `B90_669nm` is sensor band 90 at 669 nm.
+const CCM_HR_HYPERSPECTRAL_AIRBORNE_BAND_NAMES = [
+  'B1_411nm',
+  'B17_457nm',
+  'B21_469nm',
+  'B33_504nm',
+  'B46_541nm',
+  'B49_550nm',
+  'B66_600nm',
+  'B82_646nm',
+  'B90_669nm',
+  'B98_693nm',
+  'B114_739nm',
+  'B130_786nm',
+  'B146_832nm',
+  'B162_879nm',
+  'B178_925nm',
+  'B194_1045nm',
+  'B210_1209nm',
+  'B227_1475nm',
+  'B243_1639nm',
+  'B259_1802nm',
+  'B275_2120nm',
+  'B291_2283nm',
+  'B307_2447nm',
+];
+
+export const CCM_HR_HYPERSPECTRAL_AIRBORNE_BANDS = CCM_HR_HYPERSPECTRAL_AIRBORNE_BAND_NAMES.map((name) => {
+  const [, bandNumber, wavelength] = name.match(/^B(\d+)_(\d+)nm$/);
+  return {
+    name,
+    sampleType: 'INT16',
+    getDescription: () => t`Band ${bandNumber} (${wavelength} nm)`,
+    color: '',
+  };
+});
+
+export const CCM_HR_HYPERSPECTRAL_HYPERFIELD_BANDS = Array.from({ length: 22 }, (_, i) => {
+  const bandNumber = i + 1;
+  return {
+    name: `B${String(bandNumber).padStart(2, '0')}`,
+    sampleType: 'FLOAT32',
+    getDescription: () => t`Band ${bandNumber}`,
+    color: '',
+  };
+});

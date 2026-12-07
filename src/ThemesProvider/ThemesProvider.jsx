@@ -27,10 +27,13 @@ import './ThemesProvider.scss';
 import { RRD_GROUP } from '../api/RRD/assets/rrd.utils';
 import { RRD_THEMES } from '../assets/cache/rrdThemes';
 import {
+  doesUserHaveAccessToCCMHyperspectralVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
   doesUserHaveAccessToCCMVisualization,
 } from '../Tools/VisualizationPanel/CollectionSelection/AdvancedSearch/ccmProductTypeAccessRightsConfig';
 import {
+  CCM_HYPERSPECTRAL_COLLECTIONS,
+  CCM_HYPERSPECTRAL_THEME_NAMES,
   CCM_THERMAL_COLLECTIONS,
   CCM_THERMAL_THEME_NAMES,
   CCM_VHR_COLLECTIONS,
@@ -121,6 +124,15 @@ class ThemesProvider extends React.Component {
     if (
       CCM_THERMAL_COLLECTIONS.includes(this.props.datasetId) &&
       !doesUserHaveAccessToCCMThermalVisualization(this.props.user?.access_token)
+    ) {
+      await this.showCCMAccessDeniedModal();
+      return;
+    }
+
+    // Hyperspectral CCM collections are gated by the separate `kuvaspace-ccm` role.
+    if (
+      CCM_HYPERSPECTRAL_COLLECTIONS.includes(this.props.datasetId) &&
+      !doesUserHaveAccessToCCMHyperspectralVisualization(this.props.user?.access_token)
     ) {
       await this.showCCMAccessDeniedModal();
       return;
@@ -527,6 +539,15 @@ class ThemesProvider extends React.Component {
       selectedTheme = {
         ...selectedTheme,
         content: selectedTheme.content.filter((t) => !CCM_THERMAL_THEME_NAMES.includes(t.name)),
+      };
+    }
+    const hasAccessToCCMHyperspectralVisualization = doesUserHaveAccessToCCMHyperspectralVisualization(
+      user.access_token,
+    );
+    if (!hasAccessToCCMHyperspectralVisualization && selectedTheme.id === DEFAULT_THEME_ID) {
+      selectedTheme = {
+        ...selectedTheme,
+        content: selectedTheme.content.filter((t) => !CCM_HYPERSPECTRAL_THEME_NAMES.includes(t.name)),
       };
     }
     const failedThemeParts = await prepareDataSourceHandlers(selectedTheme);

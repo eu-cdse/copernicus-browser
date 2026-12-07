@@ -165,6 +165,9 @@ const getClmsGlobalNdvi300mV310dailyMarkdown = () => t`
 const getClmsGlobalSsm1kmV1DailyMarkdown = () => t`
   Provides information on the relative water content of the top few centimeters soil, describing how wet or dry the soil is in its topmost layer, expressed in percent saturation. Daily observations are available for the continental Europe in the spatial resolution of 1 km and with the temporal extent from October 2014 to present. More information [here](https://land.copernicus.eu/en/products/soil-moisture/daily-surface-soil-moisture-v1.0).`;
 
+const getCopernicusClmsSsm1kmDailyV2Markdown = () => t`
+  Surface Soil Moisture estimates are provided daily at global scale, at a spatial resolution of ~1 km, derived from Sentinel-1 C-SAR. More information [here](https://land.copernicus.eu/en/products/soil-moisture/daily-surface-soil-moisture-v2.0).`;
+
 const getClmsGlobalBa300mV3MonthlyMarkdown = () => t`
   Maps burn scars, surfaces which have been sufficiently affected by fire to display significant changes in the vegetation cover (destruction of dry material, reduction or loss of green material) and in the ground surface (temporarily darker because of ash). Monthly datasets are available at global scale, in the spatial resolution of 300 m, and with a time lag of two months. They cover the period from 2019 to 2025. More information [here](https://land.copernicus.eu/en/products/vegetation/burnt-area-v3-1-monthly-300m).`;
 
@@ -716,6 +719,9 @@ const getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown
   
   More information [here](https://land.copernicus.eu/en/products/water-bodies/high-resolution-water-layer).`;
 
+const getCopernicusClmsSwi1kmDailyV3Markdown = () => t`
+  Soil Water Index is provided daily at global scale, at a spatial resolution of ~1 km, with different T-values representing different soil depth integration times. More information [here](https://land.copernicus.eu/en/products/soil-moisture/daily-soil-water-index-global-1km-v3).`;
+
 export {
   getCLMSCollectionMarkdown,
   getClmsGlobalLcc100mV3YearlyMarkdown,
@@ -895,4 +901,6 @@ export {
   getCopernicusClmsWsiWaterCoverDurationEuropeUtm10mYearlyV1Markdown,
   getCopernicusClmsClcplusLulucfInstanceEurope100mYearlyV1Markdown,
   getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown,
+  getCopernicusClmsSsm1kmDailyV2Markdown,
+  getCopernicusClmsSwi1kmDailyV3Markdown,
 };

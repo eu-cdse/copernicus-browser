@@ -743,6 +743,13 @@ export const COPERNICUS_CLMS_SSM_1KM_DAILY_V1_BANDS = [
     getDescription: () => ``,
   },
 ];
+export const COPERNICUS_CLMS_SSM_1KM_DAILY_V2_BANDS = [
+  {
+    name: 'SSM',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+];
 export const COPERNICUS_CLMS_LSP_300M_YEARLY_V1_BANDS = [
   {
     name: 'AMPL_S1',
@@ -3425,6 +3432,48 @@ export const COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YE
   },
   {
     name: 'WCL',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+];
+export const COPERNICUS_CLMS_SWI_1KM_DAILY_V3_BANDS = [
+  {
+    name: 'SWI002',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI005',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI010',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI015',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI020',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI040',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI060',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+  {
+    name: 'SWI100',
     sampleType: 'UINT8',
     getDescription: () => ``,
   },

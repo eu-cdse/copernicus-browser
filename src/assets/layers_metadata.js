@@ -33,6 +33,8 @@ import {
   S3OLCIL2_WATER,
   S3OLCIL2_LAND,
   S3SLSTRL2_CDAS,
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2018_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
@@ -98,6 +100,7 @@ import {
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V1,
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V2,
   COPERNICUS_CLMS_SSM_1KM_DAILY_V1,
+  COPERNICUS_CLMS_SSM_1KM_DAILY_V2,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
   COPERNICUS_CLMS_LCC_100M_YEARLY_V3,
@@ -227,6 +230,7 @@ import {
   COPERNICUS_CLMS_WSI_SNOW_PHENOLOGY_S1_S2_EUROPE_UTM_60M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_WATER_COVER_DURATION_EUROPE_UTM_10M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1,
+  COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
   COPERNICUS_CLMS_WSI_ICE_COVER_DURATION_EUROPE_UTM_20M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_WATER_ICE_COVER_S1_EUROPE_UTM_60M_DAILY_V1,
   COPERNICUS_CLMS_WSI_WATER_ICE_COVER_S2_EUROPE_UTM_20M_DAILY_V1,
@@ -948,6 +952,65 @@ export const PREDEFINED_LAYERS_METADATA = [
     ],
     description: () =>
       t`# Short wave infrared composite (SWIR)\n\nShort wave infrared (SWIR) measurements can help scientists estimate how much water is present in plants and soil, as water absorbs SWIR wavelengths. Short wave infrared bands (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands) are also useful for distinguishing between cloud types (water clouds versus ice clouds), snow and ice, all of which appear white in visible light. In this composite vegetation appears in shades of green, soils and built-up areas are in various shades of brown, and water appears black. Newly burned land reflects strongly in SWIR bands, making them valuable for mapping fire damages. Each rock type reflects shortwave infrared light differently, making it possible to map out geology by comparing reflected SWIR light.\n\n\n\nMore info [here.](https://custom-scripts.sentinel-hub.com/sentinel-2/swir-rgb/)`,
+  },
+  // Kuva Space (CCM Hyperspectral) copies of the shared descriptions, without the external links.
+  {
+    match: [
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'NDVI' },
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, layerId: 'NDVI' },
+    ],
+    legend: NDVI_LEGEND,
+    description: () =>
+      t`# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1).`,
+  },
+  {
+    match: [
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'NDWI' },
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, layerId: 'NDWI' },
+    ],
+    legend: {
+      type: 'continuous',
+      minPosition: -0.8,
+      maxPosition: 0.8,
+      gradients: [
+        { position: -0.8, color: 'rgb(0%,100%,0%)', label: '< -0.8' },
+        { position: 0, color: 'rgb(100%,100%,100%)', label: '0' },
+        { position: 0.8, color: 'rgb(0%,0%,100%)', label: '0.8' },
+      ],
+    },
+    description: () =>
+      t`# Normalized Difference Water Index (NDWI)\n\nThe normalized difference water index is most appropriate for water body mapping. Values of water bodies are larger than 0.5. Vegetation has smaller values. Built-up features have positive values between zero and 0.2.`,
+  },
+  {
+    match: [
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'FALSE-COLOR' },
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, layerId: 'FALSE-COLOR' },
+    ],
+    description: () =>
+      t`# False color composite\n\nA false color composite uses at least one non-visible wavelength to image Earth. The false color composite using near infrared, red and green bands is very popular (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands). The false colour composite is most commonly used to assess plant density and health, since plants reflect near infrared and green light, while they absorb red. Cities and exposed ground are grey or tan, and water appears blue or black.`,
+  },
+  {
+    match: [
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'TRUE-COLOR' },
+      { datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, layerId: 'TRUE-COLOR' },
+    ],
+    description: () =>
+      t`# True color optimized\n\nThis optimized True color script uses the visible light bands red, green and blue in the corresponding red, green and blue color channels, resulting in a product with natural colours that represents the Earth as humans would naturally see it. The visualisation uses highlight compression and improves the contrast and color vividness through minor contrast and saturation enhancement.`,
+  },
+  {
+    match: [{ datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'SWIR' }],
+    description: () =>
+      t`# Short wave infrared composite (SWIR)\n\nShort wave infrared (SWIR) measurements can help scientists estimate how much water is present in plants and soil, as water absorbs SWIR wavelengths. Short wave infrared bands (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands) are also useful for distinguishing between cloud types (water clouds versus ice clouds), snow and ice, all of which appear white in visible light. In this composite vegetation appears in shades of green, soils and built-up areas are in various shades of brown, and water appears black. Newly burned land reflects strongly in SWIR bands, making them valuable for mapping fire damages. Each rock type reflects shortwave infrared light differently, making it possible to map out geology by comparing reflected SWIR light.`,
+  },
+  {
+    match: [{ datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'NDCI' }],
+    description: () =>
+      t`# Normalized Difference Chlorophyll Index (NDCI)\n\nNormalized Difference Chlorophyll Index (NDCI) estimates chlorophyll-a levels in water using red and red-edge reflectance. Higher values generally indicate more chlorophyll and potentially greater algal activity.`,
+  },
+  {
+    match: [{ datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'MNDWI' }],
+    description: () =>
+      t`# Modified Normalized Difference Water Index (MNDWI)\n\nModified Normalized Difference Water Index (MNDWI) highlights open water using green and shortwave infrared (SWIR) reflectance. Positive values generally indicate water, while negative values typically represent land, vegetation, or built-up areas.`,
   },
   {
     match: [
@@ -5739,5 +5802,50 @@ temperatures of atmospheric window channels within the infrared range. LST descr
     legend: NDVI_LEGEND,
     description: () =>
       t`# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1 to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1). The Sentinel-3 SYNERGY V10 product provides a 10-day synthesis of Top of Canopy (TOC) surface reflectance at 1 km resolution, with NDVI derived from the NIR channel B3 (~835 nm) and red channel B2 (~645 nm) using maximum NDVI compositing.\n\n\n\nMore info [here](https://sentiwiki.copernicus.eu/web/synergy-products#SYNERGYProducts-L2VG1andV10ProductsS3-Synergy-Products-L2-VG1-and-V10-Products).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SSM_1KM_DAILY_V2, layerId: 'ssm' }],
+    description: () =>
+      t`Surface Soil Moisture of the top 5 cm of soil, expressed as a degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '0_SWI-T2' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=2 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '1_SWI-T5' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=5 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '2_SWI-T10' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=10 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '3_SWI-T15' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=15 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '4_SWI-T20' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=20 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '5_SWI-T40' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=40 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '6_SWI-T60' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=60 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '7_SWI-T100' }],
+    description: () =>
+      t`Soil Water Index with characteristic time length T=100 days, expressed as degree of saturation (%).`,
   },
 ];

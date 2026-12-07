@@ -2371,6 +2371,94 @@
             }
         }
     ],
+    "0e8234-YOUR-INSTANCEID-HERE": [
+        {
+            "id": "ssm",
+            "title": "SSM",
+            "description": "Surface Soil Moisture (%)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SSM\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SSM;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 241, 242, 243, 251, 252, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SSM",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "0e8234-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T15:43:50.394619Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-870b5a-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "datasourceDefaults": {
+                "temporal": false,
+                "collectionId": "870b5a-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        }
+    ],
     "0e9c96-YOUR-INSTANCEID-HERE": [
         {
             "id": "GPP",
@@ -17653,6 +17741,460 @@
             "datasourceDefaults": {
                 "temporal": false,
                 "collectionId": "78d22a-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        }
+    ],
+    "34429e-YOUR-INSTANCEID-HERE": [
+        {
+            "id": "FALSE-COLOR",
+            "title": "False color",
+            "description": "Based on bands B146, B90, B46",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nfunction setup(){\n  return{\n    input: [\"B146_832nm\", \"B90_669nm\", \"B46_541nm\", \"dataMask\"],\n    output: {bands: 4},\n    mosaicking: Mosaicking.TILE\n  }\n}\n\nfunction colorize(sample) {\n  const scaleFactor = 10000;\n  const gain = 4;\n\n  const nir = sample.B146_832nm / scaleFactor;\n  const red = sample.B90_669nm / scaleFactor;\n  const green = sample.B46_541nm / scaleFactor;\n\n  return [\n    gain * nir,\n    gain * red,\n    gain * green,\n    sample.dataMask\n  ];\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0,0];\n}"
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:28:30.357179Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "MNDWI",
+            "title": "MNDWI",
+            "description": "Based on a combination of bands (B46 - B243)/(B46 + B243)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nfunction setup() {\n   return {\n      input: [\"B46_541nm\", \"B243_1639nm\", \"dataMask\"],\n      output: { bands: 4 },\n      mosaicking: Mosaicking.TILE\n   };\n}\n\nconst ramp = [\n  [-1.0, 0x8c510a], // Brown\n  [-0.5, 0xd8b365], // Tan\n  [-0.1, 0xf6e8c3], // Light tan\n  [ 0.0, 0xf5f5f5], // Neutral\n  [ 0.1, 0xc7eae5], // Pale blue-green\n  [ 0.3, 0x5ab4ac], // Teal\n  [ 0.5, 0x2680b9], // Blue\n  [ 1.0, 0x08306b]  // Dark blue\n];\n\nconst visualizer = new ColorRampVisualizer(ramp);\n\nfunction colorize(sample) {\n  let mndwi = index(sample.B46_541nm, sample.B243_1639nm);\n  let imgVals = visualizer.process(mndwi);\n  return imgVals.concat(sample.dataMask)\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0];\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(140,81,10)",
+                                "label": "-1.0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(216,179,101)",
+                                "label": "-0.5",
+                                "position": 0.25
+                            },
+                            {
+                                "color": "rgb(245,245,245)",
+                                "label": "0.0",
+                                "position": 0.5
+                            },
+                            {
+                                "color": "rgb(38,128,185)",
+                                "label": "0.5",
+                                "position": 0.75
+                            },
+                            {
+                                "color": "rgb(8,48,107)",
+                                "label": "1.0",
+                                "position": 1
+                            }
+                        ],
+                        "maxPosition": 1,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:35:29.199671Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "NDCI",
+            "title": "NDCI",
+            "description": "Based on a combination of bands (B114 - B90)/(B114 + B90)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nfunction setup() {\n   return {\n      input: [\"B90_669nm\", \"B114_739nm\", \"dataMask\"],\n      output: { bands: 4 },\n      mosaicking: Mosaicking.TILE\n   };\n}\n\nconst ramp = [\n   [-0.2, 0x313695],\n   [0, 0xe0f3f8],\n   [0.2, 0xfdae61],\n   [0.4, 0xa50026],\n];\n\nconst visualizer = new ColorRampVisualizer(ramp);\n\nfunction colorize(sample) {\n  let ndci = index(sample.B114_739nm, sample.B90_669nm);\n  let imgVals = visualizer.process(ndci);\n  return imgVals.concat(sample.dataMask)\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0];\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(49,54,149)",
+                                "label": "-0.2",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(224,243,248)",
+                                "label": "0.0",
+                                "position": 0.333333
+                            },
+                            {
+                                "color": "rgb(253,174,97)",
+                                "label": "0.2",
+                                "position": 0.666667
+                            },
+                            {
+                                "color": "rgb(165,0,38)",
+                                "label": "0.4",
+                                "position": 1
+                            }
+                        ],
+                        "maxPosition": 1,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:36:28.839526Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "NDVI",
+            "title": "NDVI",
+            "description": "Based on a combination of bands (B146 - B90)/(B146 + B90)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nconst ramp = [\n   [-0.5, 0x0c0c0c],\n   [-0.2, 0xbfbfbf],\n   [-0.1, 0xdbdbdb],\n   [0, 0xeaeaea],\n   [0.025, 0xfff9cc],\n   [0.05, 0xede8b5],\n   [0.075, 0xddd89b],\n   [0.1, 0xccc682],\n   [0.125, 0xbcb76b],\n   [0.15, 0xafc160],\n   [0.175, 0xa3cc59],\n   [0.2, 0x91bf51],\n   [0.25, 0x7fb247],\n   [0.3, 0x70a33f],\n   [0.35, 0x609635],\n   [0.4, 0x4f892d],\n   [0.45, 0x3f7c23],\n   [0.5, 0x306d1c],\n   [0.55, 0x216011],\n   [0.6, 0x0f540a],\n   [1, 0x004400],\n];\n\nconst visualizer = new ColorRampVisualizer(ramp);\n\nfunction setup(){\n  return{\n    input: [\"B146_832nm\", \"B90_669nm\", \"dataMask\"],\n    output: {bands: 4},\n    mosaicking: Mosaicking.TILE\n  }\n}\n\nfunction colorize(sample) {\n  let ndvi = index(sample.B146_832nm, sample.B90_669nm);\n  let imgVals = visualizer.process(ndvi);\n  return imgVals.concat(sample.dataMask)\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0];\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(0%,0%,0%)",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(0%,0%,0%)",
+                                "label": "- 1.0",
+                                "position": 0.05
+                            },
+                            {
+                                "color": "rgb(75%,75%,75%)",
+                                "position": 0.050001
+                            },
+                            {
+                                "color": "rgb(75%,75%,75%)",
+                                "position": 0.1
+                            },
+                            {
+                                "color": "rgb(86%,86%,86%)",
+                                "position": 0.10001
+                            },
+                            {
+                                "color": "rgb(86%,86%,86%)",
+                                "position": 0.15
+                            },
+                            {
+                                "color": "rgb(100%,100%,88%)",
+                                "position": 0.150001
+                            },
+                            {
+                                "color": "rgb(100%,100%,88%)",
+                                "label": "0.0",
+                                "position": 0.2
+                            },
+                            {
+                                "color": "rgb(100%,98%,80%)",
+                                "position": 0.20001
+                            },
+                            {
+                                "color": "rgb(100%,98%,80%)",
+                                "position": 0.25
+                            },
+                            {
+                                "color": "rgb(93%,91%,71%)",
+                                "position": 0.250001
+                            },
+                            {
+                                "color": "rgb(93%,91%,71%)",
+                                "position": 0.3
+                            },
+                            {
+                                "color": "rgb(87%,85%,61%)",
+                                "position": 0.30001
+                            },
+                            {
+                                "color": "rgb(87%,85%,61%)",
+                                "position": 0.35
+                            },
+                            {
+                                "color": "rgb(80%,78%,51%)",
+                                "position": 0.350001
+                            },
+                            {
+                                "color": "rgb(80%,78%,51%)",
+                                "position": 0.4
+                            },
+                            {
+                                "color": "rgb(74%,72%,42%)",
+                                "position": 0.40001
+                            },
+                            {
+                                "color": "rgb(74%,72%,42%)",
+                                "position": 0.45
+                            },
+                            {
+                                "color": "rgb(69%,76%,38%)",
+                                "position": 0.450001
+                            },
+                            {
+                                "color": "rgb(69%,76%,38%)",
+                                "position": 0.5
+                            },
+                            {
+                                "color": "rgb(64%,80%,35%)",
+                                "position": 0.50001
+                            },
+                            {
+                                "color": "rgb(64%,80%,35%)",
+                                "position": 0.55
+                            },
+                            {
+                                "color": "rgb(57%,75%,32%)",
+                                "position": 0.550001
+                            },
+                            {
+                                "color": "rgb(57%,75%,32%)",
+                                "label": "0.2",
+                                "position": 0.6
+                            },
+                            {
+                                "color": "rgb(50%,70%,28%)",
+                                "position": 0.60001
+                            },
+                            {
+                                "color": "rgb(50%,70%,28%)",
+                                "position": 0.65
+                            },
+                            {
+                                "color": "rgb(44%,64%,25%)",
+                                "position": 0.650001
+                            },
+                            {
+                                "color": "rgb(44%,64%,25%)",
+                                "position": 0.7
+                            },
+                            {
+                                "color": "rgb(38%,59%,21%)",
+                                "position": 0.70001
+                            },
+                            {
+                                "color": "rgb(38%,59%,21%)",
+                                "position": 0.75
+                            },
+                            {
+                                "color": "rgb(31%,54%,18%)",
+                                "position": 0.750001
+                            },
+                            {
+                                "color": "rgb(31%,54%,18%)",
+                                "position": 0.8
+                            },
+                            {
+                                "color": "rgb(25%,49%,14%)",
+                                "position": 0.80001
+                            },
+                            {
+                                "color": "rgb(25%,49%,14%)",
+                                "position": 0.85
+                            },
+                            {
+                                "color": "rgb(19%,43%,11%)",
+                                "position": 0.850001
+                            },
+                            {
+                                "color": "rgb(19%,43%,11%)",
+                                "position": 0.9
+                            },
+                            {
+                                "color": "rgb(13%,38%,7%)",
+                                "position": 0.90001
+                            },
+                            {
+                                "color": "rgb(13%,38%,7%)",
+                                "position": 0.95
+                            },
+                            {
+                                "color": "rgb(6%,33%,4%)",
+                                "position": 0.950001
+                            },
+                            {
+                                "color": "rgb(6%,33%,4%)",
+                                "position": 0.990001
+                            },
+                            {
+                                "color": "rgb(0%,27%,0%)",
+                                "label": "0.6",
+                                "position": 1
+                            },
+                            {
+                                "color": "rgb(0%,27%,0%)",
+                                "position": 1.05
+                            }
+                        ],
+                        "maxPosition": 1.05,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:34:51.173041Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "NDWI",
+            "title": "NDWI",
+            "description": "Based on a combination of bands (B46 - B146)/(B46 + B146)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nconst ramp = [\n  [-0.8, 0x008000],\n  [0, 0xFFFFFF],\n  [0.8, 0x0000CC]\n];\n\nconst visualizer = new ColorRampVisualizer(ramp);\n\nfunction setup(){\n  return{\n    input: [\"B46_541nm\", \"B146_832nm\", \"dataMask\"],\n    output: {bands: 4},\n    mosaicking: Mosaicking.TILE\n  }\n}\n\nfunction colorize(sample) {\n  let ndvi = index(sample.B46_541nm, sample.B146_832nm);\n  let imgVals = visualizer.process(ndvi);\n  return imgVals.concat(sample.dataMask)\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0];\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(0%,95%,10%)",
+                                "label": "< -0.8",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(20%,100%,25%)",
+                                "position": 0.15
+                            },
+                            {
+                                "color": "rgb(55%,100%,55%)",
+                                "position": 0.3
+                            },
+                            {
+                                "color": "rgb(100%,100%,100%)",
+                                "label": "0",
+                                "position": 0.5
+                            },
+                            {
+                                "color": "rgb(75%,75%,100%)",
+                                "position": 0.7
+                            },
+                            {
+                                "color": "rgb(38%,32%,100%)",
+                                "position": 0.85
+                            },
+                            {
+                                "color": "rgb(5%,5%,85%)",
+                                "label": "0.8",
+                                "position": 1
+                            }
+                        ],
+                        "maxPosition": 1,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:39:55.597174Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "SWIR",
+            "title": "SWIR",
+            "description": "Based on bands B275, B146, B90",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nfunction setup(){\n  return{\n    input: [\"B275_2120nm\", \"B146_832nm\", \"B90_669nm\", \"dataMask\"],\n    output: {bands: 4},\n    mosaicking: Mosaicking.TILE\n  }\n}\n\nfunction colorize(sample) {\n  const scaleFactor = 10000;\n  const gain = 4;\n\n  const red = sample.B275_2120nm/ scaleFactor;\n  const green = sample.B146_832nm/ scaleFactor;\n  const blue = sample.B90_669nm/ scaleFactor;\n\n  return [\n    gain * red,\n    gain * green,\n    gain * blue,\n    sample.dataMask\n  ];\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0,0];\n}"
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:33:17.599264Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "TRUE-COLOR",
+            "title": "True color",
+            "description": "Based on bands B90, B46, B21",
+            "styles": [
+                {
+                    "name": "NORMALIZED",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\n\nfunction setup(){\n  return{\n    input: [\"B90_669nm\", \"B46_541nm\", \"B21_469nm\", \"dataMask\"],\n    output: {bands: 4},\n    mosaicking: Mosaicking.TILE\n  }\n}\n\nfunction colorize(sample) {\n  const scaleFactor = 10000;\n  const gain = 4;\n\n  const red = sample.B90_669nm/ scaleFactor;\n  const green = sample.B46_541nm/ scaleFactor;\n  const blue = sample.B21_469nm/ scaleFactor;\n\n  return [\n    gain * red,\n    gain * green,\n    gain * blue,\n    sample.dataMask\n  ];\n}\n\nfunction evaluatePixel(samples, scenes) {\n  for (let i = 0; i < samples.length; i++) {\n    let sample = samples[i];\n    if (sample.dataMask == 1) {\n      return colorize(sample);\n    }\n  }\n  return [0,0,0,0];\n}"
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "34429e-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-03T12:30:07.159201Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-661165-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "upsampling": "BICUBIC",
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "661165-YOUR-INSTANCEID-HERE",
                 "type": "CUSTOM"
             }
         }
@@ -99873,6 +100415,712 @@
             }
         }
     ],
+    "dc1d0a-YOUR-INSTANCEID-HERE": [
+        {
+            "id": "0_SWI-T2",
+            "title": "SWI T=2",
+            "description": "Soil Water Index (T=2 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI002\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI002;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:01.467927Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "1_SWI-T5",
+            "title": "SWI T=5",
+            "description": "Soil Water Index (T=5 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI005\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI005;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:07.934441Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "2_SWI-T10",
+            "title": "SWI T=10",
+            "description": "Soil Water Index (T=10 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI010\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI010;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:10.567775Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "3_SWI-T15",
+            "title": "SWI T=15",
+            "description": "Soil Water Index (T=15 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI015\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI015;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:16.809033Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "4_SWI-T20",
+            "title": "SWI T=20",
+            "description": "Soil Water Index (T=20 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI020\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI020;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:20.596179Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "5_SWI-T40",
+            "title": "SWI T=40",
+            "description": "Soil Water Index (T=40 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI040\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI040;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:24.415318Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "6_SWI-T60",
+            "title": "SWI T=60",
+            "description": "Soil Water Index (T=60 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI060\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI060;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:27.108157Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "7_SWI-T100",
+            "title": "SWI T=100",
+            "description": "Soil Water Index (T=100 days)",
+            "styles": [
+                {
+                    "name": "default",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nconst factor = 0.5;\nconst offset = 0;\nfunction setup() {\n    return {\n        input: [\"SWI100\", \"dataMask\"],\n        output: [\n            { id: \"default\", bands: 4, sampleType: \"UINT8\" },\n            { id: \"index\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"browserStats\", bands: 1, sampleType: \"FLOAT32\" },\n            { id: \"dataMask\", bands: 1 },\n        ],\n    };\n}\n\nfunction evaluatePixel(samples) {\n    const originalValue = samples.SWI100;\n    const val = originalValue * factor + offset;\n    const dataMask = samples.dataMask;\n\n    const EXCLUDED_VALUES = [201, 253, 255];\n    const isExcluded =\n        dataMask === 0 || EXCLUDED_VALUES.includes(originalValue);\n\n    if (isExcluded) {\n        return {\n            default: [0, 0, 0, 0],\n            index: [NaN],\n            browserStats: [val],\n            dataMask: [dataMask],\n        };\n    }\n\n    const imgVals = visualizer.process(val);\n    return {\n        default: imgVals.concat(dataMask * 255),\n        index: [val],\n        browserStats: [val],\n        dataMask: [dataMask],\n    };\n}\n\nconst ColorBar = [\n    [0, [148, 80, 23]],\n    [10, [172, 118, 47]],\n    [20, [196, 156, 71]],\n    [30, [220, 194, 96]],\n    [40, [245, 233, 121]],\n    [50, [183, 209, 173]],\n    [60, [121, 185, 225]],\n    [70, [97, 152, 203]],\n    [80, [74, 120, 182]],\n    [90, [50, 87, 160]],\n    [100, [27, 55, 139]],\n];\nconst visualizer = new ColorRampVisualizer(ColorBar);\n",
+                    "legend": {
+                        "type": "continuous",
+                        "title": "SWI",
+                        "gradients": [
+                            {
+                                "color": "rgb(58%,31%,9%)",
+                                "label": "0",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(67%,46%,18%)",
+                                "label": "10",
+                                "position": 20
+                            },
+                            {
+                                "color": "rgb(77%,61%,28%)",
+                                "label": "20",
+                                "position": 40
+                            },
+                            {
+                                "color": "rgb(86%,76%,38%)",
+                                "label": "30",
+                                "position": 60
+                            },
+                            {
+                                "color": "rgb(96%,91%,47%)",
+                                "label": "40",
+                                "position": 80
+                            },
+                            {
+                                "color": "rgb(72%,82%,68%)",
+                                "label": "50",
+                                "position": 100
+                            },
+                            {
+                                "color": "rgb(47%,73%,88%)",
+                                "label": "60",
+                                "position": 120
+                            },
+                            {
+                                "color": "rgb(38%,60%,80%)",
+                                "label": "70",
+                                "position": 140
+                            },
+                            {
+                                "color": "rgb(29%,47%,71%)",
+                                "label": "80",
+                                "position": 160
+                            },
+                            {
+                                "color": "rgb(20%,34%,63%)",
+                                "label": "90",
+                                "position": 180
+                            },
+                            {
+                                "color": "rgb(11%,22%,55%)",
+                                "label": "100",
+                                "position": 200
+                            }
+                        ],
+                        "maxPosition": 200,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "dc1d0a-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-11-19T14:51:29.828673Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-988e0d-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "988e0d-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        }
+    ],
     "dd16e0-YOUR-INSTANCEID-HERE": [
         {
             "id": "1_TRUE_COLOR",
@@ -118656,6 +119904,326 @@
                 "temporal": false,
                 "maxCloudCoverage": 100,
                 "type": "S3SLSTRL2"
+            }
+        }
+    ],
+    "ffcae3-YOUR-INSTANCEID-HERE": [
+        {
+            "id": "FALSE-COLOR",
+            "title": "False color",
+            "description": "Based on bands B19, B10, B05",
+            "styles": [
+                {
+                    "name": "false_color",
+                    "description": "",
+                    "evalScript": "//VERSION=3\nfunction setup(){\n  return{\n    input: [\"B19\", \"B10\", \"B05\", \"dataMask\"],\n    output: {bands: 4}\n  }\n}\n\nfunction evaluatePixel(sample){\n  let gain = 4;\n  return [sample.B19 * gain, sample.B10 * gain, sample.B05 * gain, sample.dataMask];\n}"
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "ffcae3-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-10-28T12:45:23.154606Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-f0fc70-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "f0fc70-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "NDVI",
+            "title": "NDVI",
+            "description": "Based on a combination of bands (B19 - B10)/(B19 + B10)",
+            "styles": [
+                {
+                    "name": "ndvi",
+                    "description": "",
+                    "evalScript": "//VERSION=3\nfunction setup() {\n   return {\n      input: [\"B19\", \"B10\", \"dataMask\"],\n      output: { bands: 4 }\n   };\n}\n\nconst ramp = [\n   [-0.5, 0x0c0c0c],\n   [-0.2, 0xbfbfbf],\n   [-0.1, 0xdbdbdb],\n   [0, 0xeaeaea],\n   [0.025, 0xfff9cc],\n   [0.05, 0xede8b5],\n   [0.075, 0xddd89b],\n   [0.1, 0xccc682],\n   [0.125, 0xbcb76b],\n   [0.15, 0xafc160],\n   [0.175, 0xa3cc59],\n   [0.2, 0x91bf51],\n   [0.25, 0x7fb247],\n   [0.3, 0x70a33f],\n   [0.35, 0x609635],\n   [0.4, 0x4f892d],\n   [0.45, 0x3f7c23],\n   [0.5, 0x306d1c],\n   [0.55, 0x216011],\n   [0.6, 0x0f540a],\n   [1, 0x004400],\n];\n\nconst visualizer = new ColorRampVisualizer(ramp);\n\nfunction evaluatePixel(samples) {\n   let ndvi = index(samples.B19, samples.B10);\n   let imgVals = visualizer.process(ndvi);\n   return imgVals.concat(samples.dataMask)\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(0%,0%,0%)",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(0%,0%,0%)",
+                                "label": "- 1.0",
+                                "position": 0.05
+                            },
+                            {
+                                "color": "rgb(75%,75%,75%)",
+                                "position": 0.050001
+                            },
+                            {
+                                "color": "rgb(75%,75%,75%)",
+                                "position": 0.1
+                            },
+                            {
+                                "color": "rgb(86%,86%,86%)",
+                                "position": 0.10001
+                            },
+                            {
+                                "color": "rgb(86%,86%,86%)",
+                                "position": 0.15
+                            },
+                            {
+                                "color": "rgb(100%,100%,88%)",
+                                "position": 0.150001
+                            },
+                            {
+                                "color": "rgb(100%,100%,88%)",
+                                "label": "0.0",
+                                "position": 0.2
+                            },
+                            {
+                                "color": "rgb(100%,98%,80%)",
+                                "position": 0.20001
+                            },
+                            {
+                                "color": "rgb(100%,98%,80%)",
+                                "position": 0.25
+                            },
+                            {
+                                "color": "rgb(93%,91%,71%)",
+                                "position": 0.250001
+                            },
+                            {
+                                "color": "rgb(93%,91%,71%)",
+                                "position": 0.3
+                            },
+                            {
+                                "color": "rgb(87%,85%,61%)",
+                                "position": 0.30001
+                            },
+                            {
+                                "color": "rgb(87%,85%,61%)",
+                                "position": 0.35
+                            },
+                            {
+                                "color": "rgb(80%,78%,51%)",
+                                "position": 0.350001
+                            },
+                            {
+                                "color": "rgb(80%,78%,51%)",
+                                "position": 0.4
+                            },
+                            {
+                                "color": "rgb(74%,72%,42%)",
+                                "position": 0.40001
+                            },
+                            {
+                                "color": "rgb(74%,72%,42%)",
+                                "position": 0.45
+                            },
+                            {
+                                "color": "rgb(69%,76%,38%)",
+                                "position": 0.450001
+                            },
+                            {
+                                "color": "rgb(69%,76%,38%)",
+                                "position": 0.5
+                            },
+                            {
+                                "color": "rgb(64%,80%,35%)",
+                                "position": 0.50001
+                            },
+                            {
+                                "color": "rgb(64%,80%,35%)",
+                                "position": 0.55
+                            },
+                            {
+                                "color": "rgb(57%,75%,32%)",
+                                "position": 0.550001
+                            },
+                            {
+                                "color": "rgb(57%,75%,32%)",
+                                "label": "0.2",
+                                "position": 0.6
+                            },
+                            {
+                                "color": "rgb(50%,70%,28%)",
+                                "position": 0.60001
+                            },
+                            {
+                                "color": "rgb(50%,70%,28%)",
+                                "position": 0.65
+                            },
+                            {
+                                "color": "rgb(44%,64%,25%)",
+                                "position": 0.650001
+                            },
+                            {
+                                "color": "rgb(44%,64%,25%)",
+                                "position": 0.7
+                            },
+                            {
+                                "color": "rgb(38%,59%,21%)",
+                                "position": 0.70001
+                            },
+                            {
+                                "color": "rgb(38%,59%,21%)",
+                                "position": 0.75
+                            },
+                            {
+                                "color": "rgb(31%,54%,18%)",
+                                "position": 0.750001
+                            },
+                            {
+                                "color": "rgb(31%,54%,18%)",
+                                "position": 0.8
+                            },
+                            {
+                                "color": "rgb(25%,49%,14%)",
+                                "position": 0.80001
+                            },
+                            {
+                                "color": "rgb(25%,49%,14%)",
+                                "position": 0.85
+                            },
+                            {
+                                "color": "rgb(19%,43%,11%)",
+                                "position": 0.850001
+                            },
+                            {
+                                "color": "rgb(19%,43%,11%)",
+                                "position": 0.9
+                            },
+                            {
+                                "color": "rgb(13%,38%,7%)",
+                                "position": 0.90001
+                            },
+                            {
+                                "color": "rgb(13%,38%,7%)",
+                                "position": 0.95
+                            },
+                            {
+                                "color": "rgb(6%,33%,4%)",
+                                "position": 0.950001
+                            },
+                            {
+                                "color": "rgb(6%,33%,4%)",
+                                "position": 0.990001
+                            },
+                            {
+                                "color": "rgb(0%,27%,0%)",
+                                "label": "0.6",
+                                "position": 1
+                            },
+                            {
+                                "color": "rgb(0%,27%,0%)",
+                                "position": 1.05
+                            }
+                        ],
+                        "maxPosition": 1.05,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "ffcae3-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-10-28T12:44:23.695630Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-f0fc70-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "f0fc70-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "NDWI",
+            "title": "NDWI",
+            "description": "Based on a combination of bands (B05 - B19)/(B05 + B19)",
+            "styles": [
+                {
+                    "name": "ndwi",
+                    "description": "",
+                    "evalScript": "//VERSION=3\nfunction setup() {\n  return {\n    input: [\"B05\", \"B19\", \"dataMask\"],\n    output: { bands: 4 }\n  }\n}\n\nconst ramp = [\n  [-0.8, 0x008000],\n  [0, 0xFFFFFF],\n  [0.8, 0x0000CC]\n];\n\nlet viz = new ColorRampVisualizer(ramp);\n\nfunction evaluatePixel(samples) {\n  const val = index(samples.B05, samples.B19);\n  let imgVals = viz.process(val);\n  return imgVals.concat(samples.dataMask);\n}",
+                    "legend": {
+                        "type": "continuous",
+                        "gradients": [
+                            {
+                                "color": "rgb(0%,95%,10%)",
+                                "label": "< -0.8",
+                                "position": 0
+                            },
+                            {
+                                "color": "rgb(20%,100%,25%)",
+                                "position": 0.15
+                            },
+                            {
+                                "color": "rgb(55%,100%,55%)",
+                                "position": 0.3
+                            },
+                            {
+                                "color": "rgb(100%,100%,100%)",
+                                "label": "0",
+                                "position": 0.5
+                            },
+                            {
+                                "color": "rgb(75%,75%,100%)",
+                                "position": 0.7
+                            },
+                            {
+                                "color": "rgb(38%,32%,100%)",
+                                "position": 0.85
+                            },
+                            {
+                                "color": "rgb(5%,5%,85%)",
+                                "label": "0.8",
+                                "position": 1
+                            }
+                        ],
+                        "maxPosition": 1,
+                        "minPosition": 0
+                    }
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "ffcae3-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-10-28T12:45:02.075116Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-f0fc70-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "f0fc70-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
+            }
+        },
+        {
+            "id": "TRUE-COLOR",
+            "title": "True color",
+            "description": "Based on bands B10, B05, B01",
+            "styles": [
+                {
+                    "name": "NORMALIZED",
+                    "description": "Default layer style",
+                    "evalScript": "//VERSION=3\nfunction setup(){\n  return{\n    input: [\"B10\", \"B05\", \"B01\", \"dataMask\"],\n    output: {bands: 4}\n  }\n}\n\nfunction evaluatePixel(sample){\n  let gain = 4;\n  return [sample.B10 * gain, sample.B05 * gain, sample.B01 * gain, sample.dataMask];\n}"
+                }
+            ],
+            "orderHint": 0,
+            "instanceId": "ffcae3-YOUR-INSTANCEID-HERE",
+            "lastUpdated": "2026-10-28T12:42:50.311859Z",
+            "collectionType": "CUSTOM",
+            "collectionId": "byoc-f0fc70-YOUR-INSTANCEID-HERE",
+            "datasetSourceId": 10,
+            "defaultStyleName": "default",
+            "datasourceDefaults": {
+                "upsampling": "BICUBIC",
+                "mosaickingOrder": "mostRecent",
+                "temporal": false,
+                "collectionId": "f0fc70-YOUR-INSTANCEID-HERE",
+                "type": "CUSTOM"
             }
         }
     ]

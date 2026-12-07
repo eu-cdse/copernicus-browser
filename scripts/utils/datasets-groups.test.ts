@@ -169,6 +169,8 @@ describe('groupForSection / assignGroups', () => {
     ['DEM_COPERNICUS_30_CDAS', 'DEM COPERNICUS_30', 'dem'],
     ['CCM_VHR_IMAGE_2024', 'VHR Image 2024', 'ccm'],
     ['CCM_MR_THERMAL_LST', 'MR Thermal LST', 'ccm'],
+    ['CCM_HR_HYPERSPECTRAL_AIRBORNE', 'HR Hyperspectral Airborne', 'ccm'],
+    ['CCM_HR_HYPERSPECTRAL_HYPERFIELD', 'HR Hyperspectral Hyperfield', 'ccm'],
   ])('%s goes to %s', (datasetId, label, group) => {
     expect(groupForSection(section(datasetId, label), clms)).toBe(group);
   });

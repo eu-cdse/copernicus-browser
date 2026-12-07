@@ -190,6 +190,8 @@ export const STAC_COLLECTIONS = {
   CCM_OPTICAL: 'ccm-optical',
   CCM_SAR: 'ccm-sar',
   CCM_THERMAL_LST_MR: 'ccm-thermal-lst-mr',
+  CCM_HYPERSPECTRAL_REF_HR: 'ccm-hyperspectral-ref-hr',
+  CCM_HYPERSPECTRAL_REF_VHR: 'ccm-hyperspectral-ref-vhr',
 
   // CLMS
   CLMS_URBAN_ATLAS_LAND_COVER_USE: 'clms_urban-atlas_land-cover-use_europe_V025ha_vector_static_v01',

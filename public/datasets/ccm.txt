@@ -10,7 +10,38 @@ Some CLMS products exist in several consolidation stages (_RT0, _RT1, _RT2, ...)
 
 ## Datasets
 
-5 datasets.
+7 datasets.
+
+### CCM_HR_HYPERSPECTRAL_AIRBORNE
+
+Name: CCM HR Hyperspectral Airborne
+
+Layers:
+- `FALSE-COLOR`: False color
+- `MNDWI`: MNDWI
+- `NDCI`: NDCI
+- `NDVI`: NDVI
+- `NDWI`: NDWI
+- `SWIR`: SWIR
+- `TRUE-COLOR`: True color
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_HYPERSPECTRAL_AIRBORNE&layerId=FALSE-COLOR&date=latest
+
+### CCM_HR_HYPERSPECTRAL_HYPERFIELD
+
+Name: CCM HR Hyperspectral Hyperfield
+
+Layers:
+- `FALSE-COLOR`: False color
+- `NDVI`: NDVI
+- `NDWI`: NDWI
+- `TRUE-COLOR`: True color
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_HYPERSPECTRAL_HYPERFIELD&layerId=FALSE-COLOR&date=latest
 
 ### CCM_MR_THERMAL_LST
 

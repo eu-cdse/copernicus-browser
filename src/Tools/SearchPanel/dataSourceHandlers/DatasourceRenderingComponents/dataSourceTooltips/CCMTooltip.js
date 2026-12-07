@@ -29,6 +29,18 @@ Daytime and night-time acquisitions from complementary orbits make the collectio
 studying the daily temperature cycle, urban heat islands, drought and surface water stress.
 `;
 
+const getCCMHRHyperspectralAirborneMarkdown = () => t`
+Very-high-resolution airborne hyperspectral imagery acquired with the HySpex Mjolnir VS-620 over Finland’s Lake Enäjärvi and Lake Vesijärvi in August 2025.
+The collection includes 22 imaging strips - 8 over Enäjärvi and 14 over Vesijärvi - at approximately 0.2 m GSD, with 307 spectral bands covering 400-2500 nm.
+Level-2 surface-reflectance data are provided as Cloud Optimised GeoTIFFs, supported by complementary in-situ water-quality and field spectral measurements for selected acquisitions.
+`;
+
+const getCCMHRHyperspectralHyperfieldMarkdown = () => t`
+This collection contains hyperspectral top-of-atmosphere and bottom-of-atmosphere reflectance data acquired by the Kuva Space Hyperfield-1 mission,
+which comprises the Hyperfield-1A and Hyperfield-1B satellites. The Level-1C and Level-2A products are provided as raster imagery in cloud-optimised
+GeoTIFF format, with 22 visible and near-infrared bands spanning approximately 496–870 nm at a ground sampling distance of 25 m.
+`;
+
 const getCCMVHRImageMosaic2024Markdown = () => t`
 This mosaic dataset, directly processed and delivered by the data provider, comprises one cloud-free Very High Resolution optical coverage of 39 European States (EEA-39) including all islands of those countries plus
 the French Overseas Departments of French Guiana, Martinique, Guadeloupe, Mayotte and Réunion but excluding French Overseas Territories. The area of
@@ -49,4 +61,6 @@ export {
   getCCMVHRImage2024Markdown,
   getCCMVHRImageMosaic2024Markdown,
   getCCMMRThermalLSTMarkdown,
+  getCCMHRHyperspectralAirborneMarkdown,
+  getCCMHRHyperspectralHyperfieldMarkdown,
 };

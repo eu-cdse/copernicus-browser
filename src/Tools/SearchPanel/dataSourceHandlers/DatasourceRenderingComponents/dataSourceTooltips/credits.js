@@ -1,6 +1,8 @@
 import { DATASOURCES } from '../../../../../const';
 import { S3OLCIL2_WATER } from '../../dataSourceConstants';
 import {
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2018_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
@@ -66,6 +68,7 @@ import {
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V1,
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V2,
   COPERNICUS_CLMS_SSM_1KM_DAILY_V1,
+  COPERNICUS_CLMS_SSM_1KM_DAILY_V2,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
   COPERNICUS_CLMS_LCC_100M_YEARLY_V3,
@@ -195,6 +198,7 @@ import {
   COPERNICUS_CLMS_VLCC_MAIN_CROP_EMERGENCE_EUROPE_10M_YEARLY_V1,
   COPERNICUS_CLMS_CLCPLUS_LULUCF_INSTANCE_EUROPE_100M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1,
+  COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
 } from '../../dataSourceConstants';
 import logoCopernicus from './images/logo-tooltips-copernicus.png';
 
@@ -566,6 +570,18 @@ export const credits = {
     },
   ],
   [CDSE_CCM_MR_THERMAL_LST_COLLECTION]: [
+    {
+      ...copernicus,
+      link: 'https://www.copernicus.eu/en/contributing-missions',
+    },
+  ],
+  [CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION]: [
+    {
+      ...copernicus,
+      link: 'https://www.copernicus.eu/en/contributing-missions',
+    },
+  ],
+  [CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION]: [
     {
       ...copernicus,
       link: 'https://www.copernicus.eu/en/contributing-missions',
@@ -1389,6 +1405,18 @@ export const credits = {
     },
   ],
   [COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1]: [
+    {
+      ...copernicus,
+      link: 'https://land.copernicus.eu/en',
+    },
+  ],
+  [COPERNICUS_CLMS_SSM_1KM_DAILY_V2]: [
+    {
+      ...copernicus,
+      link: 'https://land.copernicus.eu/en',
+    },
+  ],
+  [COPERNICUS_CLMS_SWI_1KM_DAILY_V3]: [
     {
       ...copernicus,
       link: 'https://land.copernicus.eu/en',

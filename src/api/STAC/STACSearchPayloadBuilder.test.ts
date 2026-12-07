@@ -1217,6 +1217,60 @@ describe('createSTACSearchPayload - CCM Thermal', () => {
   });
 });
 
+describe('createSTACSearchPayload - CCM Hyperspectral', () => {
+  const ccmHyperspectralConfig = [
+    {
+      id: 'CCM_HYPERSPECTRAL',
+      type: 'collection',
+      supportsCloudCover: false,
+      items: [
+        {
+          id: 'HR',
+          type: 'instrument',
+          supportsStacSearch: true,
+          collectionName: 'ccm-hyperspectral-ref-hr',
+          supportsInstrumentName: false,
+          items: [{ id: 'HSI_SCA_L2', type: 'productType' }],
+        },
+      ],
+    },
+  ];
+
+  const expectedFilter = { op: '=', args: [{ property: 'product:type' }, 'HSI_SCA_L2'] };
+
+  test('scopes the search to the CCM Hyperspectral STAC collection and the selected product type', () => {
+    const payload = createSTACSearchPayload({
+      collectionForm: {
+        selectedCollections: {
+          CCM_HYPERSPECTRAL: {
+            type: 'collection',
+            HR: { type: 'instrument', HSI_SCA_L2: { type: 'productType' } },
+          },
+        },
+      },
+      collectionFormConfig: ccmHyperspectralConfig,
+    });
+
+    expect(payload.collections).toEqual(['ccm-hyperspectral-ref-hr']);
+    expect(payload.filter).toEqual(expectedFilter);
+    expect(JSON.stringify(payload.filter)).not.toContain('instruments');
+  });
+
+  test('expands to the configured product type when only the HR instrument is selected', () => {
+    const payload = createSTACSearchPayload({
+      collectionForm: {
+        selectedCollections: {
+          CCM_HYPERSPECTRAL: { type: 'collection', HR: { type: 'instrument' } },
+        },
+      },
+      collectionFormConfig: ccmHyperspectralConfig,
+    });
+
+    expect(payload.collections).toEqual(['ccm-hyperspectral-ref-hr']);
+    expect(payload.filter).toEqual(expectedFilter);
+  });
+});
+
 describe('STAC sortby', () => {
   test('DEFAULT_STAC_SORTBY sorts newest first on properties.datetime', () => {
     expect(DEFAULT_STAC_SORTBY).toEqual([{ field: 'properties.datetime', direction: 'desc' }]);

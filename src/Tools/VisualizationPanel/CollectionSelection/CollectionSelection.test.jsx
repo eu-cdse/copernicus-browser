@@ -10,6 +10,8 @@ import { externalLayersSlice } from '../../../store/slices/externalLayersSlice';
 import { panelSlice } from '../../../store/slices/panelSlice';
 import { getDataSourceHandler } from '../../SearchPanel/dataSourceHandlers/dataSourceHandlers';
 import {
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2024_COLLECTION,
   DEM_COPERNICUS_30_CDAS,
@@ -41,6 +43,7 @@ const makeRolesToken = (roles) =>
   ].join('.');
 const CCM_VHR_ROLE_ACCESS_TOKEN = makeRolesToken(['copernicus-services-ccm']);
 const ORORATECH_ROLE_ACCESS_TOKEN = makeRolesToken(['ororatech-ccm']);
+const KUVASPACE_ROLE_ACCESS_TOKEN = makeRolesToken(['kuvaspace-ccm']);
 const NO_CCM_ROLE_ACCESS_TOKEN = [
   Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url'),
   Buffer.from(JSON.stringify({ realm_access: { roles: [] } })).toString('base64url'),
@@ -113,6 +116,18 @@ const mockCcmCollectionGroups = [
       {
         dataset: CDSE_CCM_MR_THERMAL_LST_COLLECTION,
         title: 'MR Thermal LST',
+        datasource: DATASOURCES.CCM,
+        getDescription: () => '',
+      },
+      {
+        dataset: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+        title: 'HR Hyperspectral Airborne',
+        datasource: DATASOURCES.CCM,
+        getDescription: () => '',
+      },
+      {
+        dataset: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+        title: 'HR Hyperspectral Hyperfield',
         datasource: DATASOURCES.CCM,
         getDescription: () => '',
       },
@@ -411,6 +426,8 @@ describe('CollectionSelection', () => {
 
       expect(screen.getByText('VHR Europe 2024')).toBeInTheDocument();
       expect(screen.queryByText('MR Thermal LST')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Airborne')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Hyperfield')).not.toBeInTheDocument();
     });
 
     it('shows only MR Thermal LST to a user with only the ororatech-ccm role', () => {
@@ -418,6 +435,29 @@ describe('CollectionSelection', () => {
 
       expect(screen.getByText('MR Thermal LST')).toBeInTheDocument();
       expect(screen.queryByText('VHR Europe 2024')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Airborne')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Hyperfield')).not.toBeInTheDocument();
+    });
+
+    it('shows only the hyperspectral datasets to a user with only the kuvaspace-ccm role', () => {
+      renderExpanded(KUVASPACE_ROLE_ACCESS_TOKEN, CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
+
+      expect(screen.getByText('HR Hyperspectral Airborne')).toBeInTheDocument();
+      expect(screen.getByText('HR Hyperspectral Hyperfield')).toBeInTheDocument();
+      expect(screen.queryByText('VHR Europe 2024')).not.toBeInTheDocument();
+      expect(screen.queryByText('MR Thermal LST')).not.toBeInTheDocument();
+    });
+
+    it('shows every CCM dataset to a user with all three CCM gates', () => {
+      renderExpanded(
+        makeRolesToken(['copernicus-services-ccm', 'ororatech-ccm', 'kuvaspace-ccm']),
+        CDSE_CCM_VHR_IMAGE_2024_COLLECTION,
+      );
+
+      expect(screen.getByText('VHR Europe 2024')).toBeInTheDocument();
+      expect(screen.getByText('MR Thermal LST')).toBeInTheDocument();
+      expect(screen.getByText('HR Hyperspectral Airborne')).toBeInTheDocument();
+      expect(screen.getByText('HR Hyperspectral Hyperfield')).toBeInTheDocument();
     });
 
     it('hides the whole CCM group from a user with neither role', () => {
@@ -425,6 +465,8 @@ describe('CollectionSelection', () => {
 
       expect(screen.queryByText('VHR Europe 2024')).not.toBeInTheDocument();
       expect(screen.queryByText('MR Thermal LST')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Airborne')).not.toBeInTheDocument();
+      expect(screen.queryByText('HR Hyperspectral Hyperfield')).not.toBeInTheDocument();
       expect(screen.queryByText('Copernicus Contributing Missions')).not.toBeInTheDocument();
     });
   });

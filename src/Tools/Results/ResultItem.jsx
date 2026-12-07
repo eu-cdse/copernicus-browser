@@ -19,6 +19,7 @@ import {
   S1_CDAS_IW_VVVH,
   S1_CDAS_IW_HH,
   S1_CDAS_IW_HHHV,
+  CCM_HYPERSPECTRAL_COLLECTIONS,
   CCM_THERMAL_COLLECTIONS,
   CCM_VHR_COLLECTIONS,
   DEM_COPERNICUS_30_CDAS,
@@ -38,6 +39,7 @@ import {
 } from '../VisualizationPanel/CollectionSelection/CLMSCollectionSelection.utils';
 import CustomCheckbox from '../../components/CustomCheckbox/CustomCheckbox';
 import {
+  doesUserHaveAccessToCCMHyperspectralVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
   doesUserHaveAccessToCCMVisualization,
   doesUserHaveAccessToCopDem30Visualization,
@@ -174,6 +176,13 @@ const visualizationButtonDisabled = (tile, user) => {
   if (
     CCM_THERMAL_COLLECTIONS.includes(datasetId) &&
     !doesUserHaveAccessToCCMThermalVisualization(user.access_token)
+  ) {
+    return ErrorMessage.CCMAccessRoleNotEligible();
+  }
+
+  if (
+    CCM_HYPERSPECTRAL_COLLECTIONS.includes(datasetId) &&
+    !doesUserHaveAccessToCCMHyperspectralVisualization(user.access_token)
   ) {
     return ErrorMessage.CCMAccessRoleNotEligible();
   }

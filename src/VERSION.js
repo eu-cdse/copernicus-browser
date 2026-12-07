@@ -1,1 +1,1 @@
-export const VERSION_INFO = { tag: 'v1.66.0', branch: 'v1.66.0', commit: 'be5a2d15aad692666f1eec4084bf7e52edc83b90' }
+export const VERSION_INFO = { tag: 'v1.67.0', branch: 'v1.67.0', commit: '83007fcc5187569a14837129e7a861ddee1c5513' }

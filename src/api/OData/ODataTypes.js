@@ -124,6 +124,8 @@ const ODataCollections = {
   // STAC-only (OroraTech): deliberately no OData `collection`, so it stays out of the OData-based CCM paths
   // (see CCM_COLLECTION_IDS in hooks/stac.utils.js). Its STAC collection is set on the MR instrument.
   CCM_THERMAL: { id: 'CCM_THERMAL', label: 'CCM Thermal' },
+  // STAC-only (Kuva Space): same as CCM_THERMAL, no OData `collection`. Its STAC collection is set on the HR instrument.
+  CCM_HYPERSPECTRAL: { id: 'CCM_HYPERSPECTRAL', label: 'CCM Hyperspectral' },
   CLMS_BIOGEOPHYSICAL_PARAMETERS: {
     id: 'CLMS_BIOGEOPHYSICAL_PARAMETERS',
     label: 'CLMS Bio-geophysical Parameters',

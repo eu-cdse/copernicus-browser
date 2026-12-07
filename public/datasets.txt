@@ -25,7 +25,7 @@ These ids look plausible but do not exist.
 
 ## Datasets
 
-164 datasets.
+168 datasets.
 
 ### 3c662330-108b-4378-8899-525fd5a225cb
 
@@ -93,6 +93,37 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=8bd33a42-dce4-4554-9a1f-1bb248b4183d&layerId=TCD10&date=latest
+
+### CCM_HR_HYPERSPECTRAL_AIRBORNE
+
+Name: CCM HR Hyperspectral Airborne
+
+Layers:
+- `FALSE-COLOR`: False color
+- `MNDWI`: MNDWI
+- `NDCI`: NDCI
+- `NDVI`: NDVI
+- `NDWI`: NDWI
+- `SWIR`: SWIR
+- `TRUE-COLOR`: True color
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_HYPERSPECTRAL_AIRBORNE&layerId=FALSE-COLOR&date=latest
+
+### CCM_HR_HYPERSPECTRAL_HYPERFIELD
+
+Name: CCM HR Hyperspectral Hyperfield
+
+Layers:
+- `FALSE-COLOR`: False color
+- `NDVI`: NDVI
+- `NDWI`: NDWI
+- `TRUE-COLOR`: True color
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_HYPERSPECTRAL_HYPERFIELD&layerId=FALSE-COLOR&date=latest
 
 ### CCM_MR_THERMAL_LST
 
@@ -1102,6 +1133,18 @@ Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SSM_1KM_DAILY_V1&layerId=SSM&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V1&clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V1
 
+### COPERNICUS_CLMS_SSM_1KM_DAILY_V2
+
+Name: ssm_global_1km_daily_v2
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V2` and `clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V2`
+
+Layers:
+- `ssm`: SSM
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SSM_1KM_DAILY_V2&layerId=ssm&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V2&clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V2
+
 ### COPERNICUS_CLMS_SWE_5KM_DAILY_V1
 
 Name: clms_global_swe_5km_v1_daily_geotiff
@@ -1243,6 +1286,25 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SWI_1KM_DAILY_V2&layerId=SWI002&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V2&clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V2
+
+### COPERNICUS_CLMS_SWI_1KM_DAILY_V3
+
+Name: swi_global_1km_daily_v3
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V3` and `clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V3`
+
+Layers:
+- `0_SWI-T2`: SWI T=2
+- `1_SWI-T5`: SWI T=5
+- `2_SWI-T10`: SWI T=10
+- `3_SWI-T15`: SWI T=15
+- `4_SWI-T20`: SWI T=20
+- `5_SWI-T40`: SWI T=40
+- `6_SWI-T60`: SWI T=60
+- `7_SWI-T100`: SWI T=100
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SWI_1KM_DAILY_V3&layerId=0_SWI-T2&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V3&clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V3
 
 ### COPERNICUS_CLMS_UA_BUILDING-HEIGHT_EUROPE_10M_3YEARLY_V1_2021
 

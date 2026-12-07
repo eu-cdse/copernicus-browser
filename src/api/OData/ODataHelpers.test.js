@@ -26,6 +26,8 @@ import {
 } from '../../Tools/VisualizationPanel/CollectionSelection/AdvancedSearch/filters/AdditionalFilters.utils';
 import { ODataCollections } from './ODataTypes';
 import {
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   COPERNICUS_CLMS_VLCC_CROP_TYPES_EUROPE_10M_YEARLY_V1,
   COPERNICUS_CLMS_UA_LCU_2018_VECTOR,
@@ -2745,6 +2747,50 @@ describe('CCM thermal product type <-> dataset mapping', () => {
   it('maps the MR Thermal LST dataset to the CCM Thermal MR IR1_LST_L2 search config', () => {
     expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_MR_THERMAL_LST_COLLECTION, {})).toEqual([
       { id: ODataCollections.CCM_THERMAL.id, instrument: 'MR', productType: 'IR1_LST_L2' },
+    ]);
+  });
+});
+
+describe('CCM hyperspectral product type <-> dataset mapping', () => {
+  it('maps HSI_SCA_L2 to the HR Hyperspectral Hyperfield dataset', () => {
+    expect(getDatasetIdFromProductType('HSI_SCA_L2', [])).toBe(
+      CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+    );
+  });
+
+  it('maps HSI_SCA_L1 (Hyperfield L1C) to the HR Hyperspectral Hyperfield dataset', () => {
+    expect(
+      getDatasetIdFromProductType('HSI_SCA_L1', [
+        { Name: 'collectionName', Value: 'ccm-hyperspectral-ref-hr' },
+      ]),
+    ).toBe(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
+  });
+
+  it('maps the HR Hyperspectral Hyperfield dataset to the CCM Hyperspectral HR HSI_SCA_L2 search config', () => {
+    expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, {})).toEqual([
+      { id: ODataCollections.CCM_HYPERSPECTRAL.id, instrument: 'HR', productType: 'HSI_SCA_L2' },
+    ]);
+  });
+
+  it('maps HSI_SCA_L2 from the VHR STAC collection to the HR Hyperspectral Airborne dataset', () => {
+    expect(
+      getDatasetIdFromProductType('HSI_SCA_L2', [
+        { Name: 'collectionName', Value: 'ccm-hyperspectral-ref-vhr' },
+      ]),
+    ).toBe(CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION);
+  });
+
+  it('maps HSI_SCA_L2 from the HR STAC collection to the HR Hyperspectral Hyperfield dataset', () => {
+    expect(
+      getDatasetIdFromProductType('HSI_SCA_L2', [
+        { Name: 'collectionName', Value: 'ccm-hyperspectral-ref-hr' },
+      ]),
+    ).toBe(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
+  });
+
+  it('maps the HR Hyperspectral Airborne dataset to the CCM Hyperspectral VHR HSI_SCA_L2 search config', () => {
+    expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, {})).toEqual([
+      { id: ODataCollections.CCM_HYPERSPECTRAL.id, instrument: 'VHR', productType: 'HSI_SCA_L2' },
     ]);
   });
 });

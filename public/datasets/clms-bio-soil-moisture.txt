@@ -10,7 +10,7 @@ Some CLMS products exist in several consolidation stages (_RT0, _RT1, _RT2, ...)
 
 ## Datasets
 
-7 datasets.
+9 datasets.
 
 ### COPERNICUS_CLMS_SSM_1KM_DAILY_V1
 
@@ -23,6 +23,18 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SSM_1KM_DAILY_V1&layerId=SSM&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V1&clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V1
+
+### COPERNICUS_CLMS_SSM_1KM_DAILY_V2
+
+Name: ssm_global_1km_daily_v2
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V2` and `clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V2`
+
+Layers:
+- `ssm`: SSM
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SSM_1KM_DAILY_V2&layerId=ssm&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SSM_1KM_DAILY_V2&clmsSelectedCollection=COPERNICUS_CLMS_SSM_1KM_DAILY_V2
 
 ### COPERNICUS_CLMS_SWI_12_5KM_10DAILY
 
@@ -141,4 +153,23 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SWI_1KM_DAILY_V2&layerId=SWI002&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V2&clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V2
+
+### COPERNICUS_CLMS_SWI_1KM_DAILY_V3
+
+Name: swi_global_1km_daily_v3
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V3` and `clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V3`
+
+Layers:
+- `0_SWI-T2`: SWI T=2
+- `1_SWI-T5`: SWI T=5
+- `2_SWI-T10`: SWI T=10
+- `3_SWI-T15`: SWI T=15
+- `4_SWI-T20`: SWI T=20
+- `5_SWI-T40`: SWI T=40
+- `6_SWI-T60`: SWI T=60
+- `7_SWI-T100`: SWI T=100
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_SWI_1KM_DAILY_V3&layerId=0_SWI-T2&date=latest&clmsSelectedPath=COPERNICUS_CLMS_SWI_1KM_DAILY_V3&clmsSelectedCollection=COPERNICUS_CLMS_SWI_1KM_DAILY_V3
 

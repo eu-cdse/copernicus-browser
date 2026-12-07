@@ -321,6 +321,19 @@
         ],
         "datasets": []
     },
+    "0e8234-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | ssm_global_1km_daily_v2",
+        "layers": [
+            {
+                "id": "ssm",
+                "name": "SSM",
+                "description": "Surface Soil Moisture (%)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/0e8234-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=ssm&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "0e9c96-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] CLMS | gpp_global_300m_10daily_v2_RT6",
         "layers": [
@@ -1490,6 +1503,61 @@
                 "description": "Confidence of bare soil before season",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/3373b5-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=Bare+Soil+Before+Confidence+Layer&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "34429e-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] Kuva Space Airborne",
+        "layers": [
+            {
+                "id": "FALSE-COLOR",
+                "name": "False color",
+                "description": "Based on bands B146, B90, B46",
+                "dataset": "CUSTOM",
+                "legendUrl": null
+            },
+            {
+                "id": "MNDWI",
+                "name": "MNDWI",
+                "description": "Based on a combination of bands (B46 - B243)/(B46 + B243)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/34429e-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=MNDWI&style=default"
+            },
+            {
+                "id": "NDCI",
+                "name": "NDCI",
+                "description": "Based on a combination of bands (B114 - B90)/(B114 + B90)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/34429e-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDCI&style=default"
+            },
+            {
+                "id": "NDVI",
+                "name": "NDVI",
+                "description": "Based on a combination of bands (B146 - B90)/(B146 + B90)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/34429e-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDVI&style=default"
+            },
+            {
+                "id": "NDWI",
+                "name": "NDWI",
+                "description": "Based on a combination of bands (B46 - B146)/(B46 + B146)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/34429e-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDWI&style=default"
+            },
+            {
+                "id": "SWIR",
+                "name": "SWIR",
+                "description": "Based on bands B275, B146, B90",
+                "dataset": "CUSTOM",
+                "legendUrl": null
+            },
+            {
+                "id": "TRUE-COLOR",
+                "name": "True color",
+                "description": "Based on bands B90, B46, B21",
+                "dataset": "CUSTOM",
+                "legendUrl": null
             }
         ],
         "datasets": []
@@ -7641,6 +7709,68 @@
         ],
         "datasets": []
     },
+    "dc1d0a-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | swi_global_1km_daily_v3",
+        "layers": [
+            {
+                "id": "0_SWI-T2",
+                "name": "SWI T=2",
+                "description": "Soil Water Index (T=2 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=0_SWI-T2&style=default"
+            },
+            {
+                "id": "1_SWI-T5",
+                "name": "SWI T=5",
+                "description": "Soil Water Index (T=5 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=1_SWI-T5&style=default"
+            },
+            {
+                "id": "2_SWI-T10",
+                "name": "SWI T=10",
+                "description": "Soil Water Index (T=10 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=2_SWI-T10&style=default"
+            },
+            {
+                "id": "3_SWI-T15",
+                "name": "SWI T=15",
+                "description": "Soil Water Index (T=15 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=3_SWI-T15&style=default"
+            },
+            {
+                "id": "4_SWI-T20",
+                "name": "SWI T=20",
+                "description": "Soil Water Index (T=20 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=4_SWI-T20&style=default"
+            },
+            {
+                "id": "5_SWI-T40",
+                "name": "SWI T=40",
+                "description": "Soil Water Index (T=40 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=5_SWI-T40&style=default"
+            },
+            {
+                "id": "6_SWI-T60",
+                "name": "SWI T=60",
+                "description": "Soil Water Index (T=60 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=6_SWI-T60&style=default"
+            },
+            {
+                "id": "7_SWI-T100",
+                "name": "SWI T=100",
+                "description": "Soil Water Index (T=100 days)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=7_SWI-T100&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "dd16e0-YOUR-INSTANCEID-HERE": {
         "title": "Copernicus Historical (S2L1C) API",
         "layers": [
@@ -8936,6 +9066,40 @@
                 "description": "",
                 "dataset": "S3SLSTRL2",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/fd0f28-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDVI&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "ffcae3-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] Kuva Space Hyperfield",
+        "layers": [
+            {
+                "id": "FALSE-COLOR",
+                "name": "False color",
+                "description": "Based on bands B19, B10, B05",
+                "dataset": "CUSTOM",
+                "legendUrl": null
+            },
+            {
+                "id": "NDVI",
+                "name": "NDVI",
+                "description": "Based on a combination of bands (B19 - B10)/(B19 + B10)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/ffcae3-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDVI&style=ndvi"
+            },
+            {
+                "id": "NDWI",
+                "name": "NDWI",
+                "description": "Based on a combination of bands (B05 - B19)/(B05 + B19)",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/ffcae3-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=NDWI&style=ndwi"
+            },
+            {
+                "id": "TRUE-COLOR",
+                "name": "True color",
+                "description": "Based on bands B10, B05, B01",
+                "dataset": "CUSTOM",
+                "legendUrl": null
             }
         ],
         "datasets": []

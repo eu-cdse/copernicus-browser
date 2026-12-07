@@ -14,4 +14,5 @@ export const ACCESS_ROLES = {
   COPERNICUS_SERVICES: 'copernicus-service',
   MODIS_ACCESS: 'modis-access',
   ORORATECH_CCM: 'ororatech-ccm',
+  KUVASPACE_CCM: 'kuvaspace-ccm',
 };

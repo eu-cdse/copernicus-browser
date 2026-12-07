@@ -4,6 +4,29 @@ import { ACCESS_ROLES } from '../../../../api/OData/assets/accessRoles';
 
 export const COPERNICUS_CONTRIBUTING_MISSIONS = 'CCM';
 
+// Returns true if the access token's realm roles include at least one of `roles`. Returns false
+// for a missing token, a token without realm roles, or a token that cannot be decoded: these gates
+// run while rendering (e.g. CollectionSelection), so a malformed token must hide the gated
+// collections, not throw. Same handling as hasDownloadAccessForConfig in ProductInfo.utils.jsx.
+export const userHasAnyRole = (accessToken, roles) => {
+  if (accessToken === null || accessToken === undefined) {
+    return false;
+  }
+
+  try {
+    const userRoles = jwtDecode(accessToken).realm_access?.roles;
+
+    if (userRoles === undefined) {
+      return false;
+    }
+
+    return userRoles.some((role) => roles.includes(role));
+  } catch (error) {
+    console.error('Error decoding JWT token:', error);
+    return false;
+  }
+};
+
 export const CCM_ROLES = {
   COPERNICUS_SERVICES_CCM: 'copernicus-services-ccm',
   UNION_INST_CCM: 'union-inst-ccm',
@@ -29,17 +52,7 @@ export const ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION = [
 ];
 
 export const doesUserHaveAccessToCCMVisualization = (accessToken) => {
-  if (accessToken === null || accessToken === undefined) {
-    return false;
-  }
-
-  const userRoles = jwtDecode(accessToken).realm_access?.roles;
-
-  if (userRoles === undefined) {
-    return false;
-  }
-
-  return userRoles.some((role) => ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION.includes(role));
+  return userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION);
 };
 
 // OroraTech thermal collections (MR Thermal LST) are gated solely by the `ororatech-ccm` role,
@@ -50,18 +63,18 @@ export const doesUserHaveAccessToCCMVisualization = (accessToken) => {
 export const ROLES_WITH_ACCESS_TO_CCM_THERMAL_VISUALIZATION = [ACCESS_ROLES.ORORATECH_CCM];
 
 export const doesUserHaveAccessToCCMThermalVisualization = (accessToken) => {
-  if (accessToken === null || accessToken === undefined) {
-    return false;
-  }
-
-  const userRoles = jwtDecode(accessToken).realm_access?.roles;
-
-  if (userRoles === undefined) {
-    return false;
-  }
-
-  return userRoles.some((role) => ROLES_WITH_ACCESS_TO_CCM_THERMAL_VISUALIZATION.includes(role));
+  return userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_THERMAL_VISUALIZATION);
 };
+
+// Kuva Space hyperspectral collections (HR Hyperspectral Airborne and Hyperfield) are gated solely
+// by the `kuvaspace-ccm` role, independently of ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION. Also
+// consumed by scripts/sync-private-collection-access.ts (the CCM Hyperspectral ACL-sync group,
+// issue #1339) so the role allowed to see the collections in the browser and the role synced to
+// their private collection ACLs can never drift apart.
+export const ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION = [ACCESS_ROLES.KUVASPACE_CCM];
+
+export const doesUserHaveAccessToCCMHyperspectralVisualization = (accessToken) =>
+  userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION);
 
 // Also consumed by scripts/sync-private-collection-access.ts (the COP DEM 30 ACL-sync group,
 // issue #1251) so the roles allowed to see the COP DEM 30m visualization in the browser and the
@@ -77,17 +90,7 @@ export const ROLES_WITH_ACCESS_TO_COP_DEM_30_VISUALIZATION = Object.values(CCM_R
 // Distinct from doesUserHaveAccessToCCMVisualization, whose allow-list deliberately excludes those
 // two roles.
 export const doesUserHaveAccessToCopDem30Visualization = (accessToken) => {
-  if (accessToken === null || accessToken === undefined) {
-    return false;
-  }
-
-  const userRoles = jwtDecode(accessToken).realm_access?.roles;
-
-  if (userRoles === undefined) {
-    return false;
-  }
-
-  return userRoles.some((role) => ROLES_WITH_ACCESS_TO_COP_DEM_30_VISUALIZATION.includes(role));
+  return userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_COP_DEM_30_VISUALIZATION);
 };
 
 const VHR_COMMON_ACCESS_RIGHTS = {

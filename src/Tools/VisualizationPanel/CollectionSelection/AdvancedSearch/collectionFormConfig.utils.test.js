@@ -4,6 +4,8 @@ import { ODataCollections } from '../../../../api/OData/ODataTypes';
 import { STAC_COLLECTIONS } from '../../../../hooks/stacCollections';
 import {
   CDAS_LANDSAT_MOSAIC,
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   S1_MONTHLY_MOSAIC_IW,
   S1_MONTHLY_MOSAIC_DH,
@@ -52,6 +54,30 @@ describe('getSTACConfigForDatasetId', () => {
         collectionId: ODataCollections.CCM_THERMAL.id,
         instrumentId: 'MR',
         productTypeId: 'IR1_LST_L2',
+      });
+    });
+  });
+
+  describe('CCM hyperspectral (collection -> instrument -> productType)', () => {
+    test('resolves HR Hyperspectral Hyperfield to the STAC collection, instrument and product type', () => {
+      expect(
+        getSTACConfigForDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, recursiveCollections),
+      ).toStrictEqual({
+        collectionNames: [STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_HR],
+        collectionId: ODataCollections.CCM_HYPERSPECTRAL.id,
+        instrumentId: 'HR',
+        productTypeId: 'HSI_SCA_L2',
+      });
+    });
+
+    test('resolves HR Hyperspectral Airborne to the VHR STAC collection, instrument and product type', () => {
+      expect(
+        getSTACConfigForDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, recursiveCollections),
+      ).toStrictEqual({
+        collectionNames: [STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_VHR],
+        collectionId: ODataCollections.CCM_HYPERSPECTRAL.id,
+        instrumentId: 'VHR',
+        productTypeId: 'HSI_SCA_L2',
       });
     });
   });

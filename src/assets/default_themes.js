@@ -272,6 +272,18 @@ export const DEFAULT_THEMES = [
         }/ogc/wms/63be0c-YOUR-INSTANCEID-HERE`,
       },
       {
+        name: 'CCM HR Hyperspectral Airborne',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/34429e-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'CCM HR Hyperspectral Hyperfield',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/ffcae3-YOUR-INSTANCEID-HERE`,
+      },
+      {
         name: 'CLMS Vegetation indices NDVI',
         url: `${
           global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
@@ -637,6 +649,12 @@ export const DEFAULT_THEMES = [
         url: `${
           global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
         }/ogc/wms/fc0140-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'ssm_global_1km_daily_v2',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/0e8234-YOUR-INSTANCEID-HERE`,
       },
       {
         name: 'clms_global_lsp_300m_v1_yearly_geotiff',
@@ -1376,6 +1394,12 @@ export const DEFAULT_THEMES = [
         url: `${
           global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
         }/ogc/wms/74e385-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'swi_global_1km_daily_v3',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE`,
       },
     ],
   },

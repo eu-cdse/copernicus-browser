@@ -35,6 +35,8 @@ import { NumericInput } from './filters/NumericInput';
 import { AcrossTrackIncidenceAngleTag } from './filters/CustomTags';
 import {
   CDAS_LANDSAT_MOSAIC,
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   S1_MONTHLY_MOSAIC_IW,
   S1_MONTHLY_MOSAIC_DH,
@@ -1120,6 +1122,54 @@ export const collections = [
     ],
   },
   {
+    id: ODataCollections.CCM_HYPERSPECTRAL.id,
+    label: ODataCollections.CCM_HYPERSPECTRAL.label,
+    type: 'collection',
+    supportsCloudCover: false,
+    hasAccess: ({ userToken }) => hasRole(userToken, ACCESS_ROLES.KUVASPACE_CCM),
+    instruments: [
+      {
+        id: 'HR',
+        label: 'HR',
+        supportsInstrumentName: false,
+        supportsStacSearch: true,
+        collectionName: STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_HR,
+        productTypes: [
+          {
+            id: 'HSI_SCA_L2',
+            name: 'HSI_SCA_L2',
+            label: 'L2A',
+            datasetId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+          },
+          {
+            // No L1C visualization collection: L1C scenes are visualized from the L2A (Hyperfield)
+            // collection. L2A stays first, so dataset -> product type lookups resolve to it.
+            id: 'HSI_SCA_L1',
+            name: 'HSI_SCA_L1',
+            label: 'L1C',
+            datasetId: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+          },
+        ],
+      },
+      {
+        // Airborne (HySpex) data. Same product type as HR, but its own STAC collection.
+        id: 'VHR',
+        label: 'VHR',
+        supportsInstrumentName: false,
+        supportsStacSearch: true,
+        collectionName: STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_VHR,
+        productTypes: [
+          {
+            id: 'HSI_SCA_L2',
+            name: 'HSI_SCA_L2',
+            label: 'L2',
+            datasetId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: ODataCollections.DEM.id,
     label: ODataCollections.DEM.label,
     collectionName: ODataCollections.DEM.collection,
@@ -2006,6 +2056,16 @@ export const recursiveCollectionCLMS = [
                 )})`,
               },
               {
+                id: 'swi_global_1km_daily_v3',
+                label: 'Global, Daily, 1km, (2015–present), V3',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'swi_global_1km_daily_v3',
+                )})`,
+              },
+              {
                 id: 'swi_global_12.5km_daily_v3',
                 label: 'Global, Daily, 12.5km, (2007–2025), V3',
                 type: 'productType',
@@ -2103,6 +2163,16 @@ export const recursiveCollectionCLMS = [
                   ODataAttributes.datasetIdentifier,
                   ODataFilterOperator.eq,
                   'ssm_europe_1km_daily_v1',
+                )})`,
+              },
+              {
+                id: 'ssm_global_1km_daily_v2',
+                label: 'Global, Daily, 1km, (2015–present), V2',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'ssm_global_1km_daily_v2',
                 )})`,
               },
             ],

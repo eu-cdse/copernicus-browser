@@ -42,6 +42,8 @@ import {
   S3SYNERGY_L2_V10,
   S3SYNERGY_L2_SYN,
   S3SYNERGY_L2_VG1,
+  CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
+  CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2018_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
@@ -112,6 +114,7 @@ import {
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V1,
   COPERNICUS_CLMS_NDVI_300M_10DAILY_V2,
   COPERNICUS_CLMS_SSM_1KM_DAILY_V1,
+  COPERNICUS_CLMS_SSM_1KM_DAILY_V2,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
   COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
   COPERNICUS_CLMS_LCC_100M_YEARLY_V3,
@@ -150,6 +153,7 @@ import {
   COPERNICUS_CLMS_LIE_500M_DAILY_V2,
   COPERNICUS_CLMS_SWI_12_5KM_DAILY_V4,
   COPERNICUS_CLMS_SWI_1KM_DAILY_V2,
+  COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
   COPERNICUS_CLMS_SWI_12_5KM_10DAILY_V4,
   COPERNICUS_CLMS_BURNT_AREA_DAILY_V4,
   COPERNICUS_CLMS_BURNT_AREA_MONTHLY_V4,
@@ -256,6 +260,7 @@ import { formatSearchResults, formatAttributesNames } from './searchResults.util
 import moment from 'moment';
 import { isFunction } from '../../utils';
 import { findConfigNodesByType, findConfigNodesByTypeInScope } from '../../utils/collectionConfigTree';
+import { STAC_COLLECTIONS } from '../../hooks/stacCollections';
 import {
   COPERNICUS_CLMS_CPFLP_10M_YEARLY_V1_DATASET_IDENTIFIERS,
   COPERNICUS_CLMS_CPFLP_10M_YEARLY_V1_LAYER_IDS,
@@ -341,6 +346,7 @@ const PRODUCT_TYPE_TO_DATASETID = {
   VHR_IMAGE_2021: CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
   VHR_IMAGE_2024: CDSE_CCM_VHR_IMAGE_2024_COLLECTION,
   IR1_LST_L2: CDSE_CCM_MR_THERMAL_LST_COLLECTION,
+  HSI_SCA_L2: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
   ndvi_global_1km_10daily_v3: COPERNICUS_CLMS_VEGETATION_INDICES_NDVI_GLOBAL,
   dmp_global_1km_10daily_v2: COPERNICUS_CLMS_DMP_1KM_10DAILY,
   lai_global_1km_10daily_v2: COPERNICUS_CLMS_LAI_1KM_10DAILY,
@@ -369,6 +375,7 @@ const PRODUCT_TYPE_TO_DATASETID = {
   ndvi_global_300m_10daily_v2: COPERNICUS_CLMS_NDVI_300M_10DAILY_V2,
   ndvi_global_300m_10daily_v3: COPERNICUS_CLMS_NDVI_300M_10DAILY_V3,
   ssm_europe_1km_daily_v1: COPERNICUS_CLMS_SSM_1KM_DAILY_V1,
+  ssm_global_1km_daily_v2: COPERNICUS_CLMS_SSM_1KM_DAILY_V2,
   lsp_global_300m_yearly_v1: COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
   lsp_global_300m_yearly_v2: COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
   lc_global_100m_yearly_v3: COPERNICUS_CLMS_LCC_100M_YEARLY_V3,
@@ -401,6 +408,7 @@ const PRODUCT_TYPE_TO_DATASETID = {
   tcd_pantropical_10m_yearly_v1: COPERNICUS_CLMS_TCD_10M_YEARLY_V1,
   'swi_global_12.5km_daily_v4': COPERNICUS_CLMS_SWI_12_5KM_DAILY_V4,
   swi_europe_1km_daily_v2: COPERNICUS_CLMS_SWI_1KM_DAILY_V2,
+  swi_global_1km_daily_v3: COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
   'swi_global_12.5km_10daily_v4': COPERNICUS_CLMS_SWI_12_5KM_10DAILY_V4,
   lie_baltic_250m_daily_v1: COPERNICUS_CLMS_LIE_BALTIC_250M_DAILY_V1,
   eta_global_300m_10daily_v1: COPERNICUS_CLMS_ETA_GLOBAL_300M_10DAILY_V1,
@@ -1168,6 +1176,21 @@ export const getDatasetIdFromProductType = (productType, attributes) => {
     return CDAS_LANDSAT_MOSAIC;
   }
 
+  // HR Hyperfield and VHR Airborne share HSI_SCA_L2, so the STAC collection decides the dataset.
+  if (
+    productType === 'HSI_SCA_L2' &&
+    attributesObject.collectionName === STAC_COLLECTIONS.CCM_HYPERSPECTRAL_REF_VHR
+  ) {
+    return CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION;
+  }
+
+  // Hyperfield L1C has no visualization collection of its own: every L1C scene has an L2A twin with
+  // the same sensing time, so it is visualized from the Hyperfield (L2A) collection. Kept out of
+  // PRODUCT_TYPE_TO_DATASETID so the reverse lookup for that dataset still resolves to HSI_SCA_L2.
+  if (productType === 'HSI_SCA_L1') {
+    return CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION;
+  }
+
   return PRODUCT_TYPE_TO_DATASETID[productType];
 };
 
@@ -1693,7 +1716,7 @@ export const getODataCollectionInfoFromDatasetId = (datasetId, { orbitDirection,
     ];
   }
 
-  if ([COPERNICUS_CLMS_SSM_1KM_DAILY_V1].includes(datasetId)) {
+  if ([COPERNICUS_CLMS_SSM_1KM_DAILY_V1, COPERNICUS_CLMS_SSM_1KM_DAILY_V2].includes(datasetId)) {
     return [
       {
         id: ODataCollections.CLMS_BIOGEOPHYSICAL_PARAMETERS.id,
@@ -1729,6 +1752,7 @@ export const getODataCollectionInfoFromDatasetId = (datasetId, { orbitDirection,
       COPERNICUS_CLMS_SWI_1KM_DAILY,
       COPERNICUS_CLMS_SWI_12_5KM_DAILY_V4,
       COPERNICUS_CLMS_SWI_1KM_DAILY_V2,
+      COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
       COPERNICUS_CLMS_SWI_12_5KM_10DAILY_V4,
     ].includes(datasetId)
   ) {
@@ -2176,6 +2200,28 @@ export const getODataCollectionInfoFromDatasetId = (datasetId, { orbitDirection,
         id: ODataCollections.CCM_THERMAL.id,
         instrument: 'MR',
         productType: getProductTypeFromDatasetId(datasetId),
+      },
+    ];
+  }
+
+  if (datasetId === CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION) {
+    return [
+      {
+        id: ODataCollections.CCM_HYPERSPECTRAL.id,
+        instrument: 'HR',
+        productType: getProductTypeFromDatasetId(datasetId),
+      },
+    ];
+  }
+
+  // Airborne shares HSI_SCA_L2 with Hyperfield (which owns it in PRODUCT_TYPE_TO_DATASETID), so the
+  // product type is set explicitly rather than via the reverse lookup.
+  if (datasetId === CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION) {
+    return [
+      {
+        id: ODataCollections.CCM_HYPERSPECTRAL.id,
+        instrument: 'VHR',
+        productType: 'HSI_SCA_L2',
       },
     ];
   }
