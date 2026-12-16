@@ -27,13 +27,13 @@ import './ThemesProvider.scss';
 import { RRD_GROUP } from '../api/RRD/assets/rrd.utils';
 import { RRD_THEMES } from '../assets/cache/rrdThemes';
 import {
-  doesUserHaveAccessToCCMHyperspectralVisualization,
+  doesUserHaveAccessToCCMKuvaSpaceVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
   doesUserHaveAccessToCCMVisualization,
 } from '../Tools/VisualizationPanel/CollectionSelection/AdvancedSearch/ccmProductTypeAccessRightsConfig';
 import {
-  CCM_HYPERSPECTRAL_COLLECTIONS,
-  CCM_HYPERSPECTRAL_THEME_NAMES,
+  CCM_KUVASPACE_COLLECTIONS,
+  CCM_KUVASPACE_THEME_NAMES,
   CCM_THERMAL_COLLECTIONS,
   CCM_THERMAL_THEME_NAMES,
   CCM_VHR_COLLECTIONS,
@@ -129,10 +129,10 @@ class ThemesProvider extends React.Component {
       return;
     }
 
-    // Hyperspectral CCM collections are gated by the separate `kuvaspace-ccm` role.
+    // Kuva Space CCM collections are gated by the separate `kuvaspace-ccm` role.
     if (
-      CCM_HYPERSPECTRAL_COLLECTIONS.includes(this.props.datasetId) &&
-      !doesUserHaveAccessToCCMHyperspectralVisualization(this.props.user?.access_token)
+      CCM_KUVASPACE_COLLECTIONS.includes(this.props.datasetId) &&
+      !doesUserHaveAccessToCCMKuvaSpaceVisualization(this.props.user?.access_token)
     ) {
       await this.showCCMAccessDeniedModal();
       return;
@@ -541,13 +541,13 @@ class ThemesProvider extends React.Component {
         content: selectedTheme.content.filter((t) => !CCM_THERMAL_THEME_NAMES.includes(t.name)),
       };
     }
-    const hasAccessToCCMHyperspectralVisualization = doesUserHaveAccessToCCMHyperspectralVisualization(
+    const hasAccessToCCMKuvaSpaceVisualization = doesUserHaveAccessToCCMKuvaSpaceVisualization(
       user.access_token,
     );
-    if (!hasAccessToCCMHyperspectralVisualization && selectedTheme.id === DEFAULT_THEME_ID) {
+    if (!hasAccessToCCMKuvaSpaceVisualization && selectedTheme.id === DEFAULT_THEME_ID) {
       selectedTheme = {
         ...selectedTheme,
-        content: selectedTheme.content.filter((t) => !CCM_HYPERSPECTRAL_THEME_NAMES.includes(t.name)),
+        content: selectedTheme.content.filter((t) => !CCM_KUVASPACE_THEME_NAMES.includes(t.name)),
       };
     }
     const failedThemeParts = await prepareDataSourceHandlers(selectedTheme);

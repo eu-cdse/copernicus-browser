@@ -35,6 +35,7 @@ import {
   S3SLSTRL2_CDAS,
   CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
   CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+  CDSE_CCM_HR_LANDCOVER_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2018_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
@@ -231,6 +232,21 @@ import {
   COPERNICUS_CLMS_WSI_WATER_COVER_DURATION_EUROPE_UTM_10M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_HIGH_RESOLUTION_WATER_LAYER_EUROPE_LAEA_10M_3YEARLY_V1,
   COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
+  COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+  COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_ICE_COVER_DURATION_EUROPE_UTM_20M_YEARLY_V1,
   COPERNICUS_CLMS_WSI_WATER_ICE_COVER_S1_EUROPE_UTM_60M_DAILY_V1,
   COPERNICUS_CLMS_WSI_WATER_ICE_COVER_S2_EUROPE_UTM_20M_DAILY_V1,
@@ -1006,6 +1022,13 @@ export const PREDEFINED_LAYERS_METADATA = [
     match: [{ datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'NDCI' }],
     description: () =>
       t`# Normalized Difference Chlorophyll Index (NDCI)\n\nNormalized Difference Chlorophyll Index (NDCI) estimates chlorophyll-a levels in water using red and red-edge reflectance. Higher values generally indicate more chlorophyll and potentially greater algal activity.`,
+  },
+  // Kuva Space Landcover: no `legend` here on purpose, so the legend comes from the configuration
+  // (eaf203c5-..., layer LAND-COVER, Advanced settings) and follows any change Kuva Space makes there.
+  {
+    match: [{ datasourceId: CDSE_CCM_HR_LANDCOVER_COLLECTION, layerId: 'LAND-COVER' }],
+    description: () =>
+      t`# Land cover\n\nLand cover classification map provided by Kuva Space. Each pixel is assigned to one land cover class, as listed in the legend. Pixels covered by clouds are shown separately.`,
   },
   {
     match: [{ datasourceId: CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, layerId: 'MNDWI' }],
@@ -5847,5 +5870,221 @@ temperatures of atmospheric window channels within the infrared range. LST descr
     match: [{ datasourceId: COPERNICUS_CLMS_SWI_1KM_DAILY_V3, layerId: '7_SWI-T100' }],
     description: () =>
       t`Soil Water Index with characteristic time length T=100 days, expressed as degree of saturation (%).`,
+  },
+  {
+    match: [
+      {
+        datasourceId: COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+        layerId: 'ppi_seasonal_trajectories',
+      },
+    ],
+    description: () =>
+      t`Provides a filtered time series of Plant Phenology Index, with regular 10-day time step. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      {
+        datasourceId: COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+        layerId: 'seasonal_trajectories_qflag',
+      },
+    ],
+    description: () =>
+      t`Indicates the quality of the Plant Phenology Index seasonal trajectory computation, in the form of a confidence level. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_ampl' },
+    ],
+    description: () =>
+      t`Provides the difference between the maximum and minimum Plant Phenology Index values reached during the season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_ampl' },
+    ],
+    description: () =>
+      t`Provides the difference between the maximum and minimum Plant Phenology Index values reached during the season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'eosd_season_1' },
+    ],
+    description: () =>
+      t`Provides the date when the vegetation growing season ends in the time profile of the Plant Phenology Index. The end-of-season occurs, by definition, when the Plant Phenology Index value reaches 15% of the season amplitude during the green-down period. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'eosd_season_2' },
+    ],
+    description: () =>
+      t`Provides the date when the vegetation growing season ends in the time profile of the Plant Phenology Index. The end-of-season occurs, by definition, when the Plant Phenology Index value reaches 15% of the season amplitude during the green-down period. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_eosv' },
+    ],
+    description: () =>
+      t`Provides the value of the Plant Phenology Index at the end of the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_eosv' },
+    ],
+    description: () =>
+      t`Provides the value of the Plant Phenology Index at the end of the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_sl' },
+    ],
+    description: () =>
+      t`Provides the number of days between the start and end dates of the vegetation growing season in the time profile of the Plant Phenology Index. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_sl' },
+    ],
+    description: () =>
+      t`Provides the number of days between the start and end dates of the vegetation growing season in the time profile of the Plant Phenology Index. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_lslope' },
+    ],
+    description: () =>
+      t`Provides the rate of change in the values of the Plant Phenology Index at the day when the vegetation growing season starts. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_lslope' },
+    ],
+    description: () =>
+      t`Provides the rate of change in the values of the Plant Phenology Index at the day when the vegetation growing season starts. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_maxd' },
+    ],
+    description: () =>
+      t`Provides the date in the vegetation growing season when the maximum Plant Phenology Index value is reached. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_maxd' },
+    ],
+    description: () =>
+      t`Provides the date in the vegetation growing season when the maximum Plant Phenology Index value is reached. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_maxv' },
+    ],
+    description: () =>
+      t`Provides the maximum (peak) value that the Plant Phenology Index reaches during the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_maxv' },
+    ],
+    description: () =>
+      t`Provides the maximum (peak) value that the Plant Phenology Index reaches during the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_minv' },
+    ],
+    description: () =>
+      t`Provides the average Plant Phenology Index value of the minima before the growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_minv' },
+    ],
+    description: () =>
+      t`Provides the average Plant Phenology Index value of the minima before the growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_qflag' },
+    ],
+    description: () =>
+      t`Indicates the quality of the pan-European Vegetation Phenology and Productivity Parameters, in the form of a confidence level. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_qflag' },
+    ],
+    description: () =>
+      t`Indicates the quality of the pan-European Vegetation Phenology and Productivity Parameters, in the form of a confidence level. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_rslope' },
+    ],
+    description: () =>
+      t`Provides the rate of change in the values of the Plant Phenology Index at the day when the vegetation growing season ends. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_rslope' },
+    ],
+    description: () =>
+      t`Provides the rate of change in the values of the Plant Phenology Index at the day when the vegetation growing season ends. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_sosd' },
+    ],
+    description: () =>
+      t`Marks the date when the vegetation growing season starts in the time profile of the Plant Phenology Index. The start-of-season occurs, by definition, when the Plant Phenology Index value reaches 25% of the season amplitude during the green-up period. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_sosd' },
+    ],
+    description: () =>
+      t`Marks the date when the vegetation growing season starts in the time profile of the Plant Phenology Index. The start-of-season occurs, by definition, when the Plant Phenology Index value reaches 25% of the season amplitude during the green-up period. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_sosv' },
+    ],
+    description: () =>
+      t`Provides the value of the Plant Phenology Index at the start of the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_sosv' },
+    ],
+    description: () =>
+      t`Provides the value of the Plant Phenology Index at the start of the vegetation growing season. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_sprod' },
+    ],
+    description: () =>
+      t`The growing season integral that is computed as the sum of all daily Plant Phenology Index values between the dates of the season start and end, minus their base level value. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_sprod' },
+    ],
+    description: () =>
+      t`The growing season integral that is computed as the sum of all daily Plant Phenology Index values between the dates of the season start and end, minus their base level value. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_1_tprod' },
+    ],
+    description: () =>
+      t`The growing season integral computed as the sum of all daily Plant Phenology Index values between the dates of the season start and end. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
+  },
+  {
+    match: [
+      { datasourceId: COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1, layerId: 'season_2_tprod' },
+    ],
+    description: () =>
+      t`The growing season integral computed as the sum of all daily Plant Phenology Index values between the dates of the season start and end. The data at pan-European level are updated in the first quarter of each year. The data are available at 10 m x 10 m spatial resolution with the temporal extent from 2017 to present.`,
   },
 ];

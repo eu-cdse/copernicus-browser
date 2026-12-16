@@ -66,15 +66,16 @@ export const doesUserHaveAccessToCCMThermalVisualization = (accessToken) => {
   return userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_THERMAL_VISUALIZATION);
 };
 
-// Kuva Space hyperspectral collections (HR Hyperspectral Airborne and Hyperfield) are gated solely
-// by the `kuvaspace-ccm` role, independently of ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION. Also
-// consumed by scripts/sync-private-collection-access.ts (the CCM Hyperspectral ACL-sync group,
-// issue #1339) so the role allowed to see the collections in the browser and the role synced to
-// their private collection ACLs can never drift apart.
-export const ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION = [ACCESS_ROLES.KUVASPACE_CCM];
+// Kuva Space collections (HR Hyperspectral Airborne, HR Hyperspectral Hyperfield and HR Landcover)
+// are gated solely by the `kuvaspace-ccm` role, independently of
+// ROLES_WITH_ACCESS_TO_CCM_VISUALIZATION. Also consumed by scripts/sync-private-collection-access.ts
+// (the CCM Kuva Space ACL-sync group, issues #1339 and #1385) so the role allowed to see the
+// collections in the browser and the role synced to their private collection ACLs can never drift
+// apart.
+export const ROLES_WITH_ACCESS_TO_CCM_KUVASPACE_VISUALIZATION = [ACCESS_ROLES.KUVASPACE_CCM];
 
-export const doesUserHaveAccessToCCMHyperspectralVisualization = (accessToken) =>
-  userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION);
+export const doesUserHaveAccessToCCMKuvaSpaceVisualization = (accessToken) =>
+  userHasAnyRole(accessToken, ROLES_WITH_ACCESS_TO_CCM_KUVASPACE_VISUALIZATION);
 
 // Also consumed by scripts/sync-private-collection-access.ts (the COP DEM 30 ACL-sync group,
 // issue #1251) so the roles allowed to see the COP DEM 30m visualization in the browser and the
@@ -105,6 +106,11 @@ const VHR_COMMON_ACCESS_RIGHTS = {
 
 const VHR_COPERNICUS_SERVICES_ONLY_ACCESS_RIGHTS = {
   DOWNLOAD_PRODUCT_ROLES: [CCM_ROLES.COPERNICUS_SERVICES_CCM],
+};
+
+// VHR AGRI Campaign (DG_AGRI_2026, issue #1376): downloadable by Public Authorities only.
+const PUBLIC_AUTH_ONLY_ACCESS_RIGHTS = {
+  DOWNLOAD_PRODUCT_ROLES: [CCM_ROLES.PUBLIC_AUTH_CCM],
 };
 
 const PARTIAL_2_ACCESS_RIGHTS = {
@@ -412,4 +418,9 @@ export const CCM_PRODUCT_TYPE_ACCESS_RIGHTS = {
   SAR_SM_MGD_6F15: VHR_COMMON_ACCESS_RIGHTS,
   SAR_SM_EEC_6F15: VHR_COMMON_ACCESS_RIGHTS,
   SAR_SC__GR_6F15: VHR_COMMON_ACCESS_RIGHTS,
+
+  // DG_AGRI_2026 -- both product types are exclusive to this dataset (no other datasetFull in the
+  // OData catalogue uses them, verified 2026-12-11), so keying the gate by productType is safe.
+  PN3_MS__2A_E187: PUBLIC_AUTH_ONLY_ACCESS_RIGHTS,
+  WV3_MS4_OR_E187: PUBLIC_AUTH_ONLY_ACCESS_RIGHTS,
 };

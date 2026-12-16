@@ -9,7 +9,7 @@
  * 1. Set up credentials in .env (scripts directory).
  *    Copy scripts/.env.copy-instances.example and fill in the values:
  *
- *      cp scripts/.env.copy-instances.example .env
+ *      cp scripts/.env.copy-instances.example scripts/.env
  *
  * 2. Populate the INSTANCE_IDS array in this file with the instances to copy.
  *    Each entry is an object with a required `id` and an optional `name`:

@@ -5,7 +5,11 @@ import {
   showProductActionError,
 } from './ProductInfo.utils';
 import store, { loginPromptSlice, notificationSlice } from '../../../store';
-import { CCM_PRODUCT_TYPE_ACCESS_RIGHTS } from '../../VisualizationPanel/CollectionSelection/AdvancedSearch/ccmProductTypeAccessRightsConfig';
+import {
+  CCM_PRODUCT_TYPE_ACCESS_RIGHTS,
+  CCM_ROLES,
+} from '../../VisualizationPanel/CollectionSelection/AdvancedSearch/ccmProductTypeAccessRightsConfig';
+import { makeRolesToken } from '../../VisualizationPanel/CollectionSelection/AdvancedSearch/makeRolesToken.testUtils';
 import { LANDSAT_ACCESS_RIGHTS } from '../../VisualizationPanel/CollectionSelection/AdvancedSearch/landsatAccessRightsConfig';
 import { MODIS_ACCESS_RIGHTS } from '../../VisualizationPanel/CollectionSelection/AdvancedSearch/modisAccessRightsConfig';
 
@@ -149,6 +153,35 @@ describe('test functions responsible for validating CCM access', () => {
         'productType',
       ),
     ).toBeFalsy();
+  });
+});
+
+describe('VHR AGRI Campaign (DG_AGRI_2026) download access', () => {
+  const otherCCMRoles = Object.values(CCM_ROLES).filter((role) => role !== CCM_ROLES.PUBLIC_AUTH_CCM);
+
+  describe.each([['PN3_MS__2A_E187'], ['WV3_MS4_OR_E187']])('%s', (productType) => {
+    const product = { productType };
+
+    test('is gated by the CCM access rights config', () => {
+      expect(isProductInConfig(product, CCM_PRODUCT_TYPE_ACCESS_RIGHTS, 'productType')).toBeTruthy();
+    });
+
+    test('is downloadable with public-auth-ccm', () => {
+      expect(
+        shouldShowAccessError(
+          makeRolesToken([CCM_ROLES.PUBLIC_AUTH_CCM]),
+          product,
+          CCM_PRODUCT_TYPE_ACCESS_RIGHTS,
+          'productType',
+        ),
+      ).toBeFalsy();
+    });
+
+    test.each(otherCCMRoles)('is not downloadable with only %s', (role) => {
+      expect(
+        shouldShowAccessError(makeRolesToken([role]), product, CCM_PRODUCT_TYPE_ACCESS_RIGHTS, 'productType'),
+      ).toBeTruthy();
+    });
   });
 });
 

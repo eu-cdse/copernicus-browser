@@ -41,6 +41,12 @@ which comprises the Hyperfield-1A and Hyperfield-1B satellites. The Level-1C and
 GeoTIFF format, with 22 visible and near-infrared bands spanning approximately 496–870 nm at a ground sampling distance of 25 m.
 `;
 
+const getCCMHRLandcoverMarkdown = () => t`
+This collection contains a land cover classification map provided by Kuva Space.
+Each pixel is assigned to one of nine land cover classes: tree cover, shrubland, grassland, cropland, built-up, bare or sparse vegetation,
+snow and ice, permanent water bodies and herbaceous wetland.
+`;
+
 const getCCMVHRImageMosaic2024Markdown = () => t`
 This mosaic dataset, directly processed and delivered by the data provider, comprises one cloud-free Very High Resolution optical coverage of 39 European States (EEA-39) including all islands of those countries plus
 the French Overseas Departments of French Guiana, Martinique, Guadeloupe, Mayotte and Réunion but excluding French Overseas Territories. The area of
@@ -63,4 +69,5 @@ export {
   getCCMMRThermalLSTMarkdown,
   getCCMHRHyperspectralAirborneMarkdown,
   getCCMHRHyperspectralHyperfieldMarkdown,
+  getCCMHRLandcoverMarkdown,
 };

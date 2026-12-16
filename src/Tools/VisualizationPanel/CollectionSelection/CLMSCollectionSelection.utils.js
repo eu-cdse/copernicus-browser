@@ -108,6 +108,21 @@ import {
   COPERNICUS_CLMS_SWI_12_5KM_DAILY_V4,
   COPERNICUS_CLMS_SWI_1KM_DAILY_V2,
   COPERNICUS_CLMS_SWI_1KM_DAILY_V3,
+  COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+  COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1,
   COPERNICUS_CLMS_SWI_12_5KM_10DAILY_V4,
   COPERNICUS_CLMS_BURNT_AREA_DAILY_V4,
   COPERNICUS_CLMS_BURNT_AREA_MONTHLY_V4,
@@ -655,7 +670,16 @@ export const CLMS_OPTIONS = [
               // { label: 'ndvi-lts-1997-2017_global_1km_10daily', id: 'ndvi-lts-1997-2017_global_1km_10daily' },
             ],
           },
-          // { label: 'Vegetation Seasonal Trajectories', id: 'Vegetation Seasonal Trajectories' },
+          {
+            label: 'Vegetation Seasonal Trajectories',
+            id: 'Vegetation Seasonal Trajectories',
+            options: [
+              {
+                label: 'clms_vpp_st-ppi_europe_utm_10m_10daily_v1',
+                id: COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+              },
+            ],
+          },
           {
             label: 'Vegetation Phenology and Productivity Parameters',
             id: 'Vegetation Phenology and Productivity Parameters',
@@ -667,6 +691,62 @@ export const CLMS_OPTIONS = [
               {
                 label: 'lsp_global_300m_yearly_v2',
                 id: COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
+              },
+              {
+                label: 'clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-length_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-minv_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1,
+              },
+              {
+                label: 'clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1',
+                id: COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1,
               },
             ],
           },

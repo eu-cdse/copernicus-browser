@@ -930,6 +930,19 @@ export const collections = [
         supportsCloudCover: true,
       },
       {
+        id: 'VHR_AGRI_CAMPAIGN',
+        label: 'VHR AGRI Campaign',
+        supportsInstrumentName: false,
+        productTypes: [
+          {
+            id: 'DG_AGRI_2026',
+            label: '2026',
+            customFilterQueryByDatasetFull: true,
+          },
+        ],
+        supportsCloudCover: true,
+      },
+      {
         id: 'VHR_URBAN_ATLAS',
         label: ' VHR Urban Atlas',
         supportsInstrumentName: false,
@@ -1143,7 +1156,8 @@ export const collections = [
           },
           {
             // No L1C visualization collection: L1C scenes are visualized from the L2A (Hyperfield)
-            // collection. L2A stays first, so dataset -> product type lookups resolve to it.
+            // collection. L2A stays first, so dataset -> product type lookups resolve to it. Not from
+            // HR Landcover, which only holds land cover maps for a few dates (issue #1385).
             id: 'HSI_SCA_L1',
             name: 'HSI_SCA_L1',
             label: 'L1C',
@@ -2594,6 +2608,29 @@ export const recursiveCollectionCLMS = [
             ],
           },
           {
+            id: 'VEGETATION_SEASONAL_TRAJECTORIES',
+            label: 'Vegetation Seasonal Trajectories',
+            type: 'instrument',
+            supportsCloudCover: false,
+            customFilterExpression: `(${FilterElement.Attribute(
+              ODataAttributes.productType,
+              ODataFilterOperator.eq,
+              'vegetation_seasonal_trajectories',
+            )})`,
+            items: [
+              {
+                id: 'clms_vpp_st-ppi_europe_utm_10m_10daily_v1',
+                label: 'VPP ST-PPI, Europe, 10-daily, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_st-ppi_europe_utm_10m_10daily_v1',
+                )})`,
+              },
+            ],
+          },
+          {
             id: 'VEGETATION_PHENOLOGY_AND_PRODUCTIVITY_PARAMETERS',
             label: 'Vegetation Phenology and Productivity Parameters',
             type: 'instrument',
@@ -2622,6 +2659,146 @@ export const recursiveCollectionCLMS = [
                   ODataAttributes.datasetIdentifier,
                   ODataFilterOperator.eq,
                   'lsp_global_300m_yearly_v2',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1',
+                label: 'VPP AMPL, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1',
+                label: 'VPP EOSD, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1',
+                label: 'VPP EOSV, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-length_europe_utm_10m_yearly_v1',
+                label: 'VPP LENGTH, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-length_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1',
+                label: 'VPP LSLOPE, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1',
+                label: 'VPP MAXD, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1',
+                label: 'VPP MAXV, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-minv_europe_utm_10m_yearly_v1',
+                label: 'VPP MINV, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-minv_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1',
+                label: 'VPP QFLAG, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1',
+                label: 'VPP RSLOPE, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1',
+                label: 'VPP SOSD, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1',
+                label: 'VPP SOSV, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1',
+                label: 'VPP SPROD, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1',
+                )})`,
+              },
+              {
+                id: 'clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1',
+                label: 'VPP TPROD, Europe, Yearly, 10m, (2017–present), V1',
+                type: 'productType',
+                customFilterExpression: `(${FilterElement.Attribute(
+                  ODataAttributes.datasetIdentifier,
+                  ODataFilterOperator.eq,
+                  'clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1',
                 )})`,
               },
             ],
@@ -2732,19 +2909,6 @@ export const recursiveCollectionCLMS = [
               },
             ],
           },
-          // {
-          //   id: 'VEGETATION_SEASONAL_TRAJECTORIES',
-          //   label: 'Vegetation Seasonal Trajectories',
-          //   type: 'instrument',
-          //   supportsInstrumentName: false,
-          //   supportsCloudCover: false,
-          //   customFilterExpression: `(${FilterElement.Attribute(
-          //      ODataAttributes.productType,
-          //      ODataFilterOperator.eq,
-          //      'vegetation_phenology_and_productivity_parameters', // fix this
-          //   )})`,
-          //   items: [],
-          // },
         ],
       },
       {

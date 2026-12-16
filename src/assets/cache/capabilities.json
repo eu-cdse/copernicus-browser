@@ -439,6 +439,26 @@
         ],
         "datasets": []
     },
+    "13fe9f-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_tprod",
+                "name": "Season 1 TPROD",
+                "description": "Season1 Total Productivity integral",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/13fe9f-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_tprod&style=default"
+            },
+            {
+                "id": "season_2_tprod",
+                "name": "Season 2 TPROD",
+                "description": "Season2 Total Productivity integral",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/13fe9f-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_tprod&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "148ba1-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] ndvi-lts_global_1km_10daily_v3",
         "layers": [
@@ -568,6 +588,26 @@
                 "description": "Dry Matter Productivity",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/16134e-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=DMP&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "16211f-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_maxd",
+                "name": "Season 1 MAXD",
+                "description": "Season 1 Maximum Date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/16211f-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_maxd&style=default"
+            },
+            {
+                "id": "season_2_maxd",
+                "name": "Season 2 MAXD",
+                "description": "Season 2 Maximum Date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/16211f-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_maxd&style=default"
             }
         ],
         "datasets": []
@@ -950,6 +990,26 @@
         ],
         "datasets": []
     },
+    "20ae92-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_lslope",
+                "name": "Season 1 LSLOPE",
+                "description": "Season 1 Slope of Green-Up",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/20ae92-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_lslope&style=default"
+            },
+            {
+                "id": "season_2_lslope",
+                "name": "Season 2 LSLOPE",
+                "description": "Season 2 Slope of Green-Up",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/20ae92-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_lslope&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "22a786-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] CLMS | clms_vlcc_secondary-crop-types_europe_10m_yearly_v1",
         "layers": [
@@ -1303,6 +1363,26 @@
                 "description": "Quality layer for the water cover duration (WCD) layer",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/283569-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=wcd_qa&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "2ad9b8-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_eosv",
+                "name": "Season 1 EOSV",
+                "description": "Season 1 end of season value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/2ad9b8-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_eosv&style=default"
+            },
+            {
+                "id": "season_2_eosv",
+                "name": "Season 2 EOSV",
+                "description": "Season 2 end of season value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/2ad9b8-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_eosv&style=default"
             }
         ],
         "datasets": []
@@ -3044,6 +3124,26 @@
         ],
         "datasets": []
     },
+    "49b1ad-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "eosd_season_1",
+                "name": "EOSD Season 1",
+                "description": "Season 1 end of season date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/49b1ad-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=eosd_season_1&style=default"
+            },
+            {
+                "id": "eosd_season_2",
+                "name": "EOSD Season 2",
+                "description": "Season 2 end of season date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/49b1ad-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=eosd_season_2&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "49eaa5-YOUR-INSTANCEID-HERE": {
         "title": "CCM VHR 2024 Mosaic",
         "layers": [
@@ -3283,6 +3383,26 @@
                 ]
             }
         ]
+    },
+    "4efd1d-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-minv_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_minv",
+                "name": "Season 1 MINV",
+                "description": "Season 1 Minimum Value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/4efd1d-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_minv&style=default"
+            },
+            {
+                "id": "season_2_minv",
+                "name": "Season 2 MINV",
+                "description": "Season 2 Minimum Value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/4efd1d-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_minv&style=default"
+            }
+        ],
+        "datasets": []
     },
     "50f2e7-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] lie_northernhemisphere_500m_daily_v1",
@@ -4341,6 +4461,26 @@
         ],
         "datasets": []
     },
+    "76f5ae-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_sosv",
+                "name": "Season 1 SOSV",
+                "description": "Season 1 Start of Season PPI value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/76f5ae-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_sosv&style=default"
+            },
+            {
+                "id": "season_2_sosv",
+                "name": "Season 2 SOSV",
+                "description": "Season 2 Start of Season PPI value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/76f5ae-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_sosv&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "7718e2-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] CLMS | LAI Global 300m 10-Daily V2 RT0",
         "layers": [
@@ -4832,6 +4972,26 @@
             }
         ]
     },
+    "81ad92-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_sosd",
+                "name": "Season 1 SOSD",
+                "description": "Season 1 Start of Season Date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/81ad92-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_sosd&style=default"
+            },
+            {
+                "id": "season_2_sosd",
+                "name": "Season 2 SOSD",
+                "description": "Season 2 Start of Season Date",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/81ad92-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_sosd&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "81ed0b-YOUR-INSTANCEID-HERE": {
         "title": "Copernicus Wildfires (S2L2A) API",
         "layers": [
@@ -5202,6 +5362,26 @@
                 "description": "Confidence of grassland classification",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/8823df-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=Grassland+Confidence+Layer&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "88546d-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_sprod",
+                "name": "Season 1 SPROD",
+                "description": "S1 Seasonal Productivity integral",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/88546d-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_sprod&style=default"
+            },
+            {
+                "id": "season_2_sprod",
+                "name": "Season 2 SPROD",
+                "description": "S2 Seasonal Productivity integral",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/88546d-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_sprod&style=default"
             }
         ],
         "datasets": []
@@ -5714,6 +5894,26 @@
         ],
         "datasets": []
     },
+    "9a9c88-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-length_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_sl",
+                "name": "Season 1 SL",
+                "description": "Season 1 season length",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/9a9c88-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_sl&style=default"
+            },
+            {
+                "id": "season_2_sl",
+                "name": "Season 2 SL",
+                "description": "Season 2 season length",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/9a9c88-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_sl&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "9aaacd-YOUR-INSTANCEID-HERE": {
         "title": "S3 OLCI L2",
         "layers": [
@@ -5814,6 +6014,26 @@
                 "description": "Based on band ADG443_NN",
                 "dataset": "S3OLCIL2",
                 "legendUrl": null
+            }
+        ],
+        "datasets": []
+    },
+    "9accc3-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_rslope",
+                "name": "Season 1 RSLOPE",
+                "description": "Season 1 Slope of Green-Down rate of change",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/9accc3-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_rslope&style=default"
+            },
+            {
+                "id": "season_2_rslope",
+                "name": "Season 2 RSLOPE",
+                "description": "Season 2 Slope of Green-Down rate of change",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/9accc3-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_rslope&style=default"
             }
         ],
         "datasets": []
@@ -6211,6 +6431,26 @@
         ],
         "datasets": []
     },
+    "a714af-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_qflag",
+                "name": "Season 1 QFLAG",
+                "description": "Season 1 phenology quality flag",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/a714af-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_qflag&style=default"
+            },
+            {
+                "id": "season_2_qflag",
+                "name": "Season 2 QFLAG",
+                "description": "Season 2 phenology quality flag",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/a714af-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_qflag&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "a8d372-YOUR-INSTANCEID-HERE": {
         "title": "[NEW] lai_global_1km_10daily_v2_RT2",
         "layers": [
@@ -6406,6 +6646,26 @@
                 "description": "",
                 "dataset": "CUSTOM",
                 "legendUrl": null
+            }
+        ],
+        "datasets": []
+    },
+    "ae47e6-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_ampl",
+                "name": "Season 1 AMPL",
+                "description": "Season 1 seasonal amplitude",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/ae47e6-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_ampl&style=default"
+            },
+            {
+                "id": "season_2_ampl",
+                "name": "Season 2 AMPL",
+                "description": "Season 2 seasonal amplitude",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/ae47e6-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_ampl&style=default"
             }
         ],
         "datasets": []
@@ -6969,6 +7229,26 @@
                 "description": "Dry Matter Productivity",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/ba2928-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=DMP&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "bb16eb-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1",
+        "layers": [
+            {
+                "id": "season_1_maxv",
+                "name": "Season 1 MAXV",
+                "description": "Season 1 Maximum Value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/bb16eb-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_1_maxv&style=default"
+            },
+            {
+                "id": "season_2_maxv",
+                "name": "Season 2 MAXV",
+                "description": "Season 2 Maximum Value",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/bb16eb-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=season_2_maxv&style=default"
             }
         ],
         "datasets": []
@@ -8308,6 +8588,19 @@
             }
         ]
     },
+    "eaf203-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] Kuva Space Landcover",
+        "layers": [
+            {
+                "id": "LAND-COVER",
+                "name": "Land cover",
+                "description": "",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/eaf203-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=LAND-COVER&style=default"
+            }
+        ],
+        "datasets": []
+    },
     "eb4d54-YOUR-INSTANCEID-HERE": {
         "title": "[NEW]  CLMS | FCOVER Global 300m 10-Daily V2 RT6",
         "layers": [
@@ -9033,6 +9326,26 @@
                 "description": "Fraction of Absorbed PAR",
                 "dataset": "CUSTOM",
                 "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/f6ff91-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=FAPAR&style=default"
+            }
+        ],
+        "datasets": []
+    },
+    "fbcdc1-YOUR-INSTANCEID-HERE": {
+        "title": "[NEW] CLMS | clms_vpp_st-ppi_europe_utm_10m_10daily_v1",
+        "layers": [
+            {
+                "id": "ppi_seasonal_trajectories",
+                "name": "PPI Seasonal Trajectories",
+                "description": "10-day plant phenology index timeseries",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/fbcdc1-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=ppi_seasonal_trajectories&style=default"
+            },
+            {
+                "id": "seasonal_trajectories_qflag",
+                "name": "Seasonal Trajectories QFLAG",
+                "description": "Plant phenology quality flag",
+                "dataset": "CUSTOM",
+                "legendUrl": "https://sh.dataspace.copernicus.eu/ogc/wms/fbcdc1-YOUR-INSTANCEID-HERE?request=GetLegendGraphic&service=WMS&layer=seasonal_trajectories_qflag&style=default"
             }
         ],
         "datasets": []

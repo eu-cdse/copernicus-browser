@@ -722,6 +722,167 @@ const getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown
 const getCopernicusClmsSwi1kmDailyV3Markdown = () => t`
   Soil Water Index is provided daily at global scale, at a spatial resolution of ~1 km, with different T-values representing different soil depth integration times. More information [here](https://land.copernicus.eu/en/products/soil-moisture/daily-soil-water-index-global-1km-v3).`;
 
+const getCopernicusClmsVppVppAmplEuropeUtm10mYearlyV1Markdown = () => t`
+  The Season Amplitude (AMPL), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Season Amplitude (AMPL) is the difference between the maximum and minimum Plant Phenology Index (PPI) values reached during the season.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Amplitude is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The AMPL dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-season-amplitude).`;
+
+const getCopernicusClmsVppStPpiEuropeUtm10m10dailyV1Markdown = () => t`
+  The Plant Phenology Index (PPI) Seasonal Trajectories (ST) are a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index for improved monitoring of plant phenology, that is developed from a simplified solution to the radiative transfer equation by Jin and Eklundh (2014) and that has a linear relationship with green leaf area index. The PPI Seasonal Trajectories (ST) product is derived from a TIMESAT-based function fitting of the time series of the PPI vegetation index and thus provides a filtered time series of Plant Phenology Index (PPI), with regular 10-day time step.
+
+  The PPI dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for the period from 2017 until today. It is updated in the first quarter of each year.
+
+  Each file has an associated quality indicator (QFLAG) that provides a confidence level. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-plant-phenology-index-seasonal-trajectories).`;
+
+const getCopernicusClmsVppVppEosdEuropeUtm10mYearlyV1Markdown = () => t`
+  The End-of-Season Date (EOSD), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The End-of-Season Date (EOSD) marks the date when the vegetation growing season ends in the time profile of the Plant Phenology Index (PPI). The end-of-season occurs, by definition, when the PPI value reaches 15% of the season amplitude during the green-down period.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The End-of-Season Date is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The EOSD dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-end-of-season-date).`;
+
+const getCopernicusClmsVppVppEosvEuropeUtm10mYearlyV1Markdown = () => t`
+  The End-of-Season Value (EOSV), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The End-of-Season Value (EOSV) provides the value of the Plant Phenology Index (PPI) at the end of the vegetation growing season.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The End-of-Season Value is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The EOSV dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-end-of-season-value).`;
+
+const getCopernicusClmsVppVppLengthEuropeUtm10mYearlyV1Markdown = () => t`
+  The Season Length (LENGTH), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Season Length is the number of days between the start and end dates of the vegetation growing season in the time profile of the Plant Phenology Index (PPI).
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Season Length is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The LENGTH dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-season-length).`;
+
+const getCopernicusClmsVppVppLslopeEuropeUtm10mYearlyV1Markdown = () => t`
+  The Slope of the green-up period (Left Slope, LSLOPE), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The slope of the green-up period (LSLOPE) expresses the rate of change in the values of the Plant Phenology Index (PPI) at the day when the vegetation growing season starts.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The green-up period slope is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The LSLOPE dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-slope-of-green-up-period).`;
+
+const getCopernicusClmsVppVppMaxdEuropeUtm10mYearlyV1Markdown = () => t`
+  The Season Maximum Date (MAXD), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Season Maximum Date (MAXD) is the date in the vegetation growing season when the maximum Plant Phenology Index (PPI) value is reached.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Season Maximum Date is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The MAXD dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-season-maximum-date).`;
+
+const getCopernicusClmsVppVppMaxvEuropeUtm10mYearlyV1Markdown = () => t`
+  The Season Maximum Value (MAXV), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Season Maximum Value (MAXV) provides the maximum (peak) value that the Plant Phenology Index (PPI) reaches during the vegetation growing season.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Season Maximum Value is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The MAXV dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-season-maximum-value).`;
+
+const getCopernicusClmsVppVppMinvEuropeUtm10mYearlyV1Markdown = () => t`
+  The Minimum Value (MINV), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Minimum Value (MINV) is the average Plant Phenology Index (PPI) value of the minima before the growing season.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Minimum Value is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The MINV dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-season-minimum-value).`;
+
+const getCopernicusClmsVppVppQflagEuropeUtm10mYearlyV1Markdown = () => t`
+  The Quality Flag (QFLAG), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year.
+
+  The Quality Flag (QFLAG) is a quality indicator for the above set of 13 Vegetation Phenology and Productivity (VPP) parameters and provides a confidence level, that is described in table 4 of the same manual.
+
+  The QFLAG dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-vegetation-phenology-parameters-quality-flag).`;
+
+const getCopernicusClmsVppVppRslopeEuropeUtm10mYearlyV1Markdown = () => t`
+  The slope of the green-down or senescent period (Right Slope, RSLOPE), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The slope of the green-down or senescent period (RSLOPE) expresses the rate of change in the values of the Plant Phenology Index (PPI) at the day when the vegetation growing season ends.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The green-down period slope is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The RSLOPE dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-slope-of-green-down-period).`;
+
+const getCopernicusClmsVppVppSosdEuropeUtm10mYearlyV1Markdown = () => t`
+  The Start-of-Season Date (SOSD), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Start-of-Season Date (SOSD) marks the date when the vegetation growing season starts in the time profile of the Plant Phenology Index (PPI). The start-of-season occurs, by definition, when the PPI value reaches 25% of the season amplitude during the green-up period.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Start-of-Season Date is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The SOSD dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-start-of-season-date).`;
+
+const getCopernicusClmsVppVppSosvEuropeUtm10mYearlyV1Markdown = () => t`
+  The Start-of-Season Value (SOSV), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Start-of-Season Value (SOSV) provides the value of the Plant Phenology Index (PPI) at the start of the vegetation growing season.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Start-of-Season Value is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The SOSV dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-start-of-season-value).`;
+
+const getCopernicusClmsVppVppSprodEuropeUtm10mYearlyV1Markdown = () => t`
+  The Seasonal Productivity (SPROD), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Seasonal Productivity (SPROD), or small integral, is the growing season integral that is computed as the sum of all daily Plant Phenology Index (PPI) values between the dates of the season start (SOSD) and end (EOSD), minus their base level value.
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Seasonal Productivity is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The SPROD dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-seasonal-productivity).`;
+
+const getCopernicusClmsVppVppTprodEuropeUtm10mYearlyV1Markdown = () => t`
+  The Total Productivity (TPROD), one of the Vegetation Phenology and Productivity (VPP) parameters, is a product of the pan-European High Resolution Vegetation Phenology and Productivity (HR-VPP) component of the Copernicus Land Monitoring Service (CLMS).
+
+  The Total Productivity (TPROD), or large integral, is the growing season integral computed as the sum of all daily Plant Phenology Index values between the dates of the season start (SOSD) and end (EOSD).
+
+  The Plant Phenology Index (PPI) is a physically based vegetation index, developed for improving the monitoring of the vegetation growth cycle. The PPI index values, with 5-day satellite revisit cycle, are first used in a function fitting to derive the PPI Seasonal Trajectories, which is a filtered time series with regular 10-day time step. From these Seasonal Trajectories, a suite of 13 Vegetation Phenology and Productivity (VPP) parameters are then computed and provided, for up to two seasons each year. The Total Productivity is one of the 13 parameters.
+
+  A complementary quality indicator (QFLAG) provides a confidence level, that is described in table 4 of the same manual.
+
+  The TPROD dataset is made available as raster files with 10 x 10m resolution, in UTM/WGS84 projection corresponding to the Sentinel-2 tiling grid, for those tiles that cover the EEA38 countries and the United Kingdom and for two seasons in each year from 2017 onwards. It is updated in the first quarter of each year. More information [here](https://land.copernicus.eu/en/products/vegetation/high-resolution-total-productivity).`;
+
 export {
   getCLMSCollectionMarkdown,
   getClmsGlobalLcc100mV3YearlyMarkdown,
@@ -903,4 +1064,19 @@ export {
   getCopernicusClmsWsiHighResolutionWaterLayerEuropeLaea10m3yearlyV1Markdown,
   getCopernicusClmsSsm1kmDailyV2Markdown,
   getCopernicusClmsSwi1kmDailyV3Markdown,
+  getCopernicusClmsVppVppAmplEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppStPpiEuropeUtm10m10dailyV1Markdown,
+  getCopernicusClmsVppVppEosdEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppEosvEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppLengthEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppLslopeEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppMaxdEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppMaxvEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppMinvEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppQflagEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppRslopeEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppSosdEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppSosvEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppSprodEuropeUtm10mYearlyV1Markdown,
+  getCopernicusClmsVppVppTprodEuropeUtm10mYearlyV1Markdown,
 };

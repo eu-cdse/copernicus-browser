@@ -135,12 +135,14 @@ const productTypeTooltip = () =>
   t`Applies to all sub-categories. The type of product, identifying the thematic category or processing pipeline.`;
 const snowWaterBodiesAuxDataTooltip = () =>
   t`Only applies to data sources within the Snow, Water Bodies and Auxiliary Data categories.`;
+const projectionResolutionTooltip = () =>
+  t`The UTM 10 m, LAEA 10 m and LAEA 100 m filters apply to the Vegetation Phenology and Productivity Parameters, Snow and Water Bodies categories. All other filters apply only to the Snow, Water Bodies and Auxiliary Data categories.`;
 const countryCodeTooltip = () =>
   t`Only applies to data sources within Urban Atlas. Filters results by the country the data covers. Country codes follow the Eurostat convention, see the full list [here](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary%3ACountry_codes).`;
 
 const CLMS_BIOGEOPHYSICAL_PARAMETERS = {
   [AttributeNames.cloudCover]: snowWaterBodiesAuxDataTooltip,
-  'Projection & Resolution': snowWaterBodiesAuxDataTooltip,
+  'Projection & Resolution': projectionResolutionTooltip,
   [AttributeNames.missionShortName]: () =>
     t`Applies to all sub-categories. Missions whose input data was used to process the product.`,
   [AttributeNames.fileFormat]: fileFormatTooltip,

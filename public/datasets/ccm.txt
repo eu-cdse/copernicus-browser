@@ -10,7 +10,7 @@ Some CLMS products exist in several consolidation stages (_RT0, _RT1, _RT2, ...)
 
 ## Datasets
 
-7 datasets.
+8 datasets.
 
 ### CCM_HR_HYPERSPECTRAL_AIRBORNE
 
@@ -42,6 +42,17 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_HYPERSPECTRAL_HYPERFIELD&layerId=FALSE-COLOR&date=latest
+
+### CCM_HR_LANDCOVER
+
+Name: CCM HR Landcover
+
+Layers:
+- `LAND-COVER`: Land cover
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=CCM_HR_LANDCOVER&layerId=LAND-COVER&date=latest
 
 ### CCM_MR_THERMAL_LST
 

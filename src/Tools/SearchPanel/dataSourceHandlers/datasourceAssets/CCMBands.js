@@ -164,3 +164,14 @@ export const CCM_HR_HYPERSPECTRAL_HYPERFIELD_BANDS = Array.from({ length: 22 }, 
     color: '',
   };
 });
+
+export const CCM_HR_LANDCOVER_BANDS = [
+  {
+    name: 'land_cover',
+    // Stored as float, but it only holds integer class values (10-90, 255 = clouds). Declared as
+    // UINT8 so a raw-band integer TIFF download keeps the class values instead of scaling them.
+    sampleType: 'UINT8',
+    getDescription: () => t`Land cover class`,
+    color: '',
+  },
+];

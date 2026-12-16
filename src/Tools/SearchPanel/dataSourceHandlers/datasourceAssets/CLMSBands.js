@@ -3478,3 +3478,58 @@ export const COPERNICUS_CLMS_SWI_1KM_DAILY_V3_BANDS = [
     getDescription: () => ``,
   },
 ];
+
+// The yearly VPP parameters each have a Season 1 and a Season 2 band; only the sample type differs.
+const vppSeasonBands = (sampleType) => [
+  {
+    name: 'SEASON1',
+    sampleType: sampleType,
+    getDescription: () => ``,
+  },
+  {
+    name: 'SEASON2',
+    sampleType: sampleType,
+    getDescription: () => ``,
+  },
+];
+
+export const COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1_BANDS = [
+  {
+    name: 'PPI',
+    sampleType: 'INT16',
+    getDescription: () => ``,
+  },
+  {
+    name: 'QFLAG',
+    sampleType: 'UINT8',
+    getDescription: () => ``,
+  },
+];
+
+export const COPERNICUS_CLMS_VPP_VPP_EOSD_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_EOSV_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_LENGTH_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_LSLOPE_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_MAXD_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_MAXV_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_MINV_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('UINT8');
+
+export const COPERNICUS_CLMS_VPP_VPP_RSLOPE_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_SOSD_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_SOSV_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('INT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_SPROD_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('UINT16');
+
+export const COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1_BANDS = vppSeasonBands('UINT16');

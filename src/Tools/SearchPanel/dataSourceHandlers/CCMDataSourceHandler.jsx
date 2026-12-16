@@ -2,6 +2,7 @@ import { DATASOURCES } from '../../../const';
 import {
   CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
   CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+  CDSE_CCM_HR_LANDCOVER_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2018_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2021_COLLECTION,
@@ -17,6 +18,7 @@ import {
   getCCMCollectionMarkdown,
   getCCMHRHyperspectralAirborneMarkdown,
   getCCMHRHyperspectralHyperfieldMarkdown,
+  getCCMHRLandcoverMarkdown,
   getCCMMRThermalLSTMarkdown,
   getCCMVHRImage2018Markdown,
   getCCMVHRImage2021Markdown,
@@ -27,6 +29,7 @@ import {
 import {
   CCM_HR_HYPERSPECTRAL_AIRBORNE_BANDS,
   CCM_HR_HYPERSPECTRAL_HYPERFIELD_BANDS,
+  CCM_HR_LANDCOVER_BANDS,
   CCM_MR_THERMAL_LST_BANDS,
   CCM_VHR_IMAGE_2018_BANDS,
   CCM_VHR_IMAGE_2021_BANDS,
@@ -44,6 +47,7 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
     [CDSE_CCM_MR_THERMAL_LST_COLLECTION]: t`MR Thermal LST`,
     [CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION]: t`HR Hyperspectral Airborne`,
     [CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION]: t`HR Hyperspectral Hyperfield`,
+    [CDSE_CCM_HR_LANDCOVER_COLLECTION]: t`HR Landcover`,
   });
 
   urls = {
@@ -54,6 +58,7 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
     [CDSE_CCM_MR_THERMAL_LST_COLLECTION]: [],
     [CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION]: [],
     [CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION]: [],
+    [CDSE_CCM_HR_LANDCOVER_COLLECTION]: [],
   };
   datasets = [];
   allLayers = [];
@@ -89,6 +94,10 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
       min: 8,
       max: 25,
     },
+    [CDSE_CCM_HR_LANDCOVER_COLLECTION]: {
+      min: 8,
+      max: 25,
+    },
   };
 
   KNOWN_COLLECTIONS = CCM_KNOWN_COLLECTIONS;
@@ -101,6 +110,7 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
     [CDSE_CCM_MR_THERMAL_LST_COLLECTION]: LocationIdSHv3.cdse,
     [CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION]: LocationIdSHv3.cdse,
     [CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION]: LocationIdSHv3.cdse,
+    [CDSE_CCM_HR_LANDCOVER_COLLECTION]: LocationIdSHv3.cdse,
   };
 
   MIN_MAX_DATES = {
@@ -128,9 +138,15 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
       minDate: moment.utc('2025-06-01'),
       maxDate: null,
     },
-    // Hyperfield-1 keeps acquiring, so the collection has no end date.
+    // Hyperfield-1 keeps acquiring, so the collection has no end date. Starts on 2025-01-01 so the
+    // earlier L1C/L2A scenes (opened from search results) stay selectable (issue #1385).
     [CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION]: {
-      minDate: moment.utc('2025-06-01'),
+      minDate: moment.utc('2025-01-01'),
+      maxDate: null,
+    },
+    // Earliest known acquisition (2025-04-09); left open-ended in case Kuva Space adds more maps.
+    [CDSE_CCM_HR_LANDCOVER_COLLECTION]: {
+      minDate: moment.utc('2025-04-09'),
       maxDate: null,
     },
   };
@@ -153,6 +169,8 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
         return CCM_HR_HYPERSPECTRAL_AIRBORNE_BANDS;
       case CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION:
         return CCM_HR_HYPERSPECTRAL_HYPERFIELD_BANDS;
+      case CDSE_CCM_HR_LANDCOVER_COLLECTION:
+        return CCM_HR_LANDCOVER_BANDS;
       default:
         return null;
     }
@@ -174,6 +192,8 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
         return getCCMHRHyperspectralAirborneMarkdown();
       case CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION:
         return getCCMHRHyperspectralHyperfieldMarkdown();
+      case CDSE_CCM_HR_LANDCOVER_COLLECTION:
+        return getCCMHRLandcoverMarkdown();
       default:
         return null;
     }
@@ -201,9 +221,21 @@ export default class CCMDataSourceHandler extends AbstractBYOCDataSourceHandler 
     return 1 / 1000;
   }
 
+  // Land cover holds discrete class values, so a band-composite custom script would be meaningless.
+  supportsCustomLayer(datasetId) {
+    if (datasetId === CDSE_CCM_HR_LANDCOVER_COLLECTION) {
+      return false;
+    }
+    return super.supportsCustomLayer(datasetId);
+  }
+
   supportsFindProductsForCurrentView = (datasetId) => {
     switch (datasetId) {
       case CDSE_CCM_VHR_IMAGE_MOSAIC_2024_COLLECTION:
+        return false;
+      // Not linked to search results: HR L1C products are visualized from Hyperfield, because Landcover
+      // only holds land cover maps for a few dates (issue #1385). A search would not be limited to it.
+      case CDSE_CCM_HR_LANDCOVER_COLLECTION:
         return false;
       default:
         return true;

@@ -284,6 +284,12 @@ export const DEFAULT_THEMES = [
         }/ogc/wms/ffcae3-YOUR-INSTANCEID-HERE`,
       },
       {
+        name: 'CCM HR Landcover',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/eaf203-YOUR-INSTANCEID-HERE`,
+      },
+      {
         name: 'CLMS Vegetation indices NDVI',
         url: `${
           global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
@@ -1400,6 +1406,96 @@ export const DEFAULT_THEMES = [
         url: `${
           global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
         }/ogc/wms/dc1d0a-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/ae47e6-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_st-ppi_europe_utm_10m_10daily_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/fbcdc1-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/49b1ad-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/2ad9b8-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-length_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/9a9c88-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/20ae92-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/16211f-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/bb16eb-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-minv_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/4efd1d-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/a714af-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/9accc3-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/81ad92-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/76f5ae-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/88546d-YOUR-INSTANCEID-HERE`,
+      },
+      {
+        name: 'clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1',
+        url: `${
+          global.window ? global.window.API_ENDPOINT_CONFIG.SH_SERVICES_URL : FALLBACK_SH_SERVICES_URL
+        }/ogc/wms/13fe9f-YOUR-INSTANCEID-HERE`,
       },
     ],
   },

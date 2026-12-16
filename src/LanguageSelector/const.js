@@ -27,6 +27,7 @@ export const SUPPORTED_LANGUAGES = [
   { langCode: 'el', text: 'Ελληνικά', flagCode: 'GR' },
   { langCode: 'bg', text: 'Български', flagCode: 'BG' },
   { langCode: 'uk', text: 'Українська', flagCode: 'UA' },
+  { langCode: 'zh', text: '简体中文', flagCode: 'CN' },
 
   /* TO is language that won't be translated in the near future and is used as a pseudo option link for 'More Info' */
   { langCode: null, text: 'More info', flagCode: 'TO' },

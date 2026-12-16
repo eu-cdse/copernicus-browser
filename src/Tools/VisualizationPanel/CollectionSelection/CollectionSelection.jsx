@@ -45,13 +45,13 @@ import CollectionTooltip from './CollectionTooltip/CollectionTooltip';
 import CLMSCollectionSelection from './CLMSCollectionSelection';
 import ExtraCollectionsPanel from '../../../ExternalLayers/ExtraCollectionsPanel';
 import {
-  doesUserHaveAccessToCCMHyperspectralVisualization,
+  doesUserHaveAccessToCCMKuvaSpaceVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
   doesUserHaveAccessToCCMVisualization,
   doesUserHaveAccessToCopDem30Visualization,
 } from './AdvancedSearch/ccmProductTypeAccessRightsConfig';
 import {
-  CCM_HYPERSPECTRAL_COLLECTIONS,
+  CCM_KUVASPACE_COLLECTIONS,
   CCM_THERMAL_COLLECTIONS,
   DEM_COPERNICUS_30_CDAS,
   DEM_COPERNICUS_90_CDAS,
@@ -153,21 +153,21 @@ const renderCollections = (
         );
 
     // CCM group: VHR datasets need a CCM role, thermal datasets (MR Thermal LST) need the
-    // `ororatech-ccm` role and hyperspectral datasets (Kuva Space) need the `kuvaspace-ccm` role.
+    // `ororatech-ccm` role and Kuva Space datasets need the `kuvaspace-ccm` role.
     // The gates are independent, so filter per dataset and drop the group entirely when nothing in
     // it is visible to this user.
     const hasAccessToCCMThermalVisualization = doesUserHaveAccessToCCMThermalVisualization(
       user?.access_token,
     );
-    const hasAccessToCCMHyperspectralVisualization = doesUserHaveAccessToCCMHyperspectralVisualization(
+    const hasAccessToCCMKuvaSpaceVisualization = doesUserHaveAccessToCCMKuvaSpaceVisualization(
       user?.access_token,
     );
     const hasAccessToCCMDataset = (datasetId) => {
       if (CCM_THERMAL_COLLECTIONS.includes(datasetId)) {
         return hasAccessToCCMThermalVisualization;
       }
-      if (CCM_HYPERSPECTRAL_COLLECTIONS.includes(datasetId)) {
-        return hasAccessToCCMHyperspectralVisualization;
+      if (CCM_KUVASPACE_COLLECTIONS.includes(datasetId)) {
+        return hasAccessToCCMKuvaSpaceVisualization;
       }
       return hasAccessToCCMVisualization;
     };

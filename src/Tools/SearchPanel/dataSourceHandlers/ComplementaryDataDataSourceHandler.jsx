@@ -65,7 +65,7 @@ export default class ComplementaryDataDataSourceHandler extends DataSourceHandle
   MIN_MAX_DATES = {
     [CDAS_LANDSAT_MOSAIC]: {
       minDate: moment.utc('1997-01-01'),
-      maxDate: moment.utc('2024-12-31'),
+      maxDate: moment.utc('2025-12-31'),
     },
     [CDAS_L8_L9_LOTL1]: {
       minDate: moment.utc('2015-01-01'),

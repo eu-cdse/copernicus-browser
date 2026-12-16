@@ -1,14 +1,15 @@
 import {
-  doesUserHaveAccessToCCMHyperspectralVisualization,
+  doesUserHaveAccessToCCMKuvaSpaceVisualization,
   doesUserHaveAccessToCCMThermalVisualization,
   userHasAnyRole,
-  ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION,
+  ROLES_WITH_ACCESS_TO_CCM_KUVASPACE_VISUALIZATION,
   doesUserHaveAccessToCopDem30Visualization,
   doesUserHaveAccessToCCMVisualization,
   CCM_ROLES,
   ROLES_WITH_ACCESS_TO_COP_DEM_30_VISUALIZATION,
 } from './ccmProductTypeAccessRightsConfig';
 import { ACCESS_ROLES } from '../../../../api/OData/assets/accessRoles';
+import { makeRolesToken } from './makeRolesToken.testUtils';
 
 // Real tokens copied from ProductInfoUtils.test.js — decoded client-side by jwtDecode.
 // userTokenWithProperAccessRole's realm_access.roles include copernicus-services-ccm and
@@ -19,20 +20,6 @@ const userTokenWithProperAccessRole =
 const userTokenWithOutProperAccessRole =
   'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJYVUh3VWZKaHVDVWo0X3k4ZF8xM0hxWXBYMFdwdDd2anhob2FPLUxzREZFIn0.eyJleHAiOjE3MTIyNDg5NTAsImlhdCI6MTcxMjI0ODA1MCwiYXV0aF90aW1lIjoxNzEyMjM5NTA0LCJqdGkiOiIwZDNlMGFjOC00YjM4LTQ5ZmUtYjhhYy04NTM2M2VjNmEzZmIiLCJpc3MiOiJodHRwczovL2lkZW50aXR5LmRhdGFzcGFjZS5jb3Blcm5pY3VzLmV1L2F1dGgvcmVhbG1zL0NEU0UiLCJhdWQiOlsiQ0xPVURGRVJST19QVUJMSUMiLCJhY2NvdW50Il0sInN1YiI6IjdjNGU3NDZkLTE1OWUtNDIyZi05OTQ4LWViYjQ0NzhjZTA0MiIsInR5cCI6IkJlYXJlciIsImF6cCI6InNoLWQzMWE4ZDk2LWFiMjgtNDI0OS1hMjNhLWFhNGY3NTQ3NTkxNiIsIm5vbmNlIjoiNTk3Nzk3MDg4NDA4OTI3MyIsInNlc3Npb25fc3RhdGUiOiIzOTU5ZmY5My03YTM1LTQ0M2EtOGM3Yy0wMDRhMzdlNTk4YjQiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtY2RhcyIsImNvcGVybmljdXMtZ2VuZXJhbCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiQVVESUVOQ0VfUFVCTElDIGVtYWlsIHByb2ZpbGUgdXNlci1jb250ZXh0Iiwic2lkIjoiMzk1OWZmOTMtN2EzNS00NDNhLThjN2MtMDA0YTM3ZTU5OGI0IiwiZ3JvdXBfbWVtYmVyc2hpcCI6WyIvYWNjZXNzX2dyb3Vwcy91c2VyX3R5cG9sb2d5L2NvcGVybmljdXNfZ2VuZXJhbCIsIi9vcmdhbml6YXRpb25zL2FjYy03YTJlNmQzZS04YjI2LTRiZmMtODg5OC1lYjUzNGY3NjA3OTYvcmVndWxhcl91c2VyIl0sImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJvcmdhbml6YXRpb25zIjpbImFjYy03YTJlNmQzZS04YjI2LTRiZmMtODg5OC1lYjUzNGY3NjA3OTYiXSwibmFtZSI6IlN0ZWxpb3MtRXJ2aXMgUHJpZnRpcyIsInVzZXJfY29udGV4dF9pZCI6IjdhMmU2ZDNlLThiMjYtNGJmYy04ODk4LWViNTM0Zjc2MDc5NiIsImNvbnRleHRfcm9sZXMiOnt9LCJjb250ZXh0X2dyb3VwcyI6WyIvYWNjZXNzX2dyb3Vwcy91c2VyX3R5cG9sb2d5L2NvcGVybmljdXNfZ2VuZXJhbC8iLCIvb3JnYW5pemF0aW9ucy9hY2MtN2EyZTZkM2UtOGIyNi00YmZjLTg4OTgtZWI1MzRmNzYwNzk2L3JlZ3VsYXJfdXNlci8iXSwicHJlZmVycmVkX3VzZXJuYW1lIjoic3RlbGlvcy5wcmlmdGlzQHNpbmVyZ2lzZS5jb20iLCJnaXZlbl9uYW1lIjoiU3RlbGlvcy1FcnZpcyIsInVzZXJfY29udGV4dCI6ImFjYy03YTJlNmQzZS04YjI2LTRiZmMtODg5OC1lYjUzNGY3NjA3OTYiLCJmYW1pbHlfbmFtZSI6IlByaWZ0aXMiLCJlbWFpbCI6InN0ZWxpb3MucHJpZnRpc0BzaW5lcmdpc2UuY29tIn0.GC_CxDLeguOtZRhKTWfVl-PoxbQS35DZSUKslaAIb3MVr5KV1f2HeGaw_HnGATiFAQvLBzch_bAiTut0yOZUL1Rtrhft39LQrkQIvCXRM3E0GR8P9qKMvPtTm7F9NlPtYmkCkDJ_h9xQEzVfs2SIWxdwz7uDiLLwsKTVkUEP9GzpHJaTT6BuFxMWkl_BemWPZY_QZ6GqRddFc72yZJ2JFj8VlqXv61QdK-ezCg5hU_WyfbzQhI6o3ROLJZ_T-GLyGfWyqHVYp9e7VVqRgGM2WRd089aNPc5AMoDQD26OJFRusQcL2GoC_TpXzCioCJd_Pcd2ZZj3S-ak4KM0IW4ZIA';
 
-// Build a decode-only JWT (header.payload.signature) whose realm_access.roles is `roles`.
-// jwtDecode only base64url-decodes the payload segment, so the signature can be a placeholder.
-const makeToken = (roles) => {
-  const base64url = (obj) =>
-    Buffer.from(JSON.stringify(obj))
-      .toString('base64')
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=+$/, '');
-  const header = base64url({ alg: 'none', typ: 'JWT' });
-  const payload = base64url({ realm_access: { roles } });
-  return `${header}.${payload}.signature`;
-};
-
 describe('doesUserHaveAccessToCopDem30Visualization', () => {
   test('returns false for null/undefined token', () => {
     expect(doesUserHaveAccessToCopDem30Visualization(null)).toBe(false);
@@ -42,7 +29,7 @@ describe('doesUserHaveAccessToCopDem30Visualization', () => {
   test('returns false for a token with no CCM roles', () => {
     expect(doesUserHaveAccessToCopDem30Visualization(userTokenWithOutProperAccessRole)).toBe(false);
     expect(
-      doesUserHaveAccessToCopDem30Visualization(makeToken(['copernicus-general', 'offline_access'])),
+      doesUserHaveAccessToCopDem30Visualization(makeRolesToken(['copernicus-general', 'offline_access'])),
     ).toBe(false);
   });
 
@@ -51,7 +38,7 @@ describe('doesUserHaveAccessToCopDem30Visualization', () => {
   });
 
   test.each(Object.values(CCM_ROLES))('returns true for CCM role %s', (role) => {
-    expect(doesUserHaveAccessToCopDem30Visualization(makeToken([role]))).toBe(true);
+    expect(doesUserHaveAccessToCopDem30Visualization(makeRolesToken([role]))).toBe(true);
   });
 
   // The two roles that distinguish this predicate from doesUserHaveAccessToCCMVisualization,
@@ -60,7 +47,7 @@ describe('doesUserHaveAccessToCopDem30Visualization', () => {
   test.each([CCM_ROLES.PUBLIC_CCM, CCM_ROLES.COPERNICUS_OPERATORS_CCM])(
     'grants access for %s where doesUserHaveAccessToCCMVisualization does not',
     (role) => {
-      const token = makeToken([role]);
+      const token = makeRolesToken([role]);
       expect(doesUserHaveAccessToCopDem30Visualization(token)).toBe(true);
       expect(doesUserHaveAccessToCCMVisualization(token)).toBe(false);
     },
@@ -85,11 +72,13 @@ describe('doesUserHaveAccessToCCMVisualization', () => {
   // replaced so a future accidental revert is caught by the test suite.
   test('grants access for the copernicus-service role', () => {
     expect(ACCESS_ROLES.COPERNICUS_SERVICES).toBe('copernicus-service');
-    expect(doesUserHaveAccessToCCMVisualization(makeToken([ACCESS_ROLES.COPERNICUS_SERVICES]))).toBe(true);
+    expect(doesUserHaveAccessToCCMVisualization(makeRolesToken([ACCESS_ROLES.COPERNICUS_SERVICES]))).toBe(
+      true,
+    );
   });
 
   test('does not grant access for the old, incorrect copernicus-services (plural) role', () => {
-    expect(doesUserHaveAccessToCCMVisualization(makeToken(['copernicus-services']))).toBe(false);
+    expect(doesUserHaveAccessToCCMVisualization(makeRolesToken(['copernicus-services']))).toBe(false);
   });
 });
 
@@ -100,17 +89,19 @@ describe('doesUserHaveAccessToCCMThermalVisualization', () => {
   });
 
   test('grants access for the ororatech-ccm role', () => {
-    expect(doesUserHaveAccessToCCMThermalVisualization(makeToken([ACCESS_ROLES.ORORATECH_CCM]))).toBe(true);
-  });
-
-  test('does not grant access to users that only have CCM VHR roles', () => {
-    expect(doesUserHaveAccessToCCMThermalVisualization(makeToken([CCM_ROLES.COPERNICUS_SERVICES_CCM]))).toBe(
-      false,
+    expect(doesUserHaveAccessToCCMThermalVisualization(makeRolesToken([ACCESS_ROLES.ORORATECH_CCM]))).toBe(
+      true,
     );
   });
 
+  test('does not grant access to users that only have CCM VHR roles', () => {
+    expect(
+      doesUserHaveAccessToCCMThermalVisualization(makeRolesToken([CCM_ROLES.COPERNICUS_SERVICES_CCM])),
+    ).toBe(false);
+  });
+
   test('is independent from the CCM VHR gate', () => {
-    const token = makeToken([ACCESS_ROLES.ORORATECH_CCM]);
+    const token = makeRolesToken([ACCESS_ROLES.ORORATECH_CCM]);
     expect(doesUserHaveAccessToCCMThermalVisualization(token)).toBe(true);
     expect(doesUserHaveAccessToCCMVisualization(token)).toBe(false);
   });
@@ -123,16 +114,16 @@ describe('userHasAnyRole', () => {
   });
 
   test('returns false for a token without realm roles', () => {
-    expect(userHasAnyRole(makeToken(undefined), ['a'])).toBe(false);
+    expect(userHasAnyRole(makeRolesToken(undefined), ['a'])).toBe(false);
   });
 
   test('returns true when at least one of the roles matches', () => {
-    expect(userHasAnyRole(makeToken(['x', 'b']), ['a', 'b'])).toBe(true);
+    expect(userHasAnyRole(makeRolesToken(['x', 'b']), ['a', 'b'])).toBe(true);
   });
 
   test('returns false when none of the roles match', () => {
-    expect(userHasAnyRole(makeToken(['x', 'y']), ['a', 'b'])).toBe(false);
-    expect(userHasAnyRole(makeToken([]), ['a'])).toBe(false);
+    expect(userHasAnyRole(makeRolesToken(['x', 'y']), ['a', 'b'])).toBe(false);
+    expect(userHasAnyRole(makeRolesToken([]), ['a'])).toBe(false);
   });
 
   test('returns false and logs instead of throwing for a malformed token', () => {
@@ -152,46 +143,46 @@ describe('userHasAnyRole', () => {
       expect(doesUserHaveAccessToCCMVisualization('not-a-jwt')).toBe(false);
       expect(doesUserHaveAccessToCCMThermalVisualization('not-a-jwt')).toBe(false);
       expect(doesUserHaveAccessToCopDem30Visualization('not-a-jwt')).toBe(false);
-      expect(doesUserHaveAccessToCCMHyperspectralVisualization('not-a-jwt')).toBe(false);
+      expect(doesUserHaveAccessToCCMKuvaSpaceVisualization('not-a-jwt')).toBe(false);
     } finally {
       consoleError.mockRestore();
     }
   });
 });
 
-describe('doesUserHaveAccessToCCMHyperspectralVisualization', () => {
+describe('doesUserHaveAccessToCCMKuvaSpaceVisualization', () => {
   test('is gated solely by the kuvaspace-ccm role', () => {
-    expect(ROLES_WITH_ACCESS_TO_CCM_HYPERSPECTRAL_VISUALIZATION).toEqual(['kuvaspace-ccm']);
+    expect(ROLES_WITH_ACCESS_TO_CCM_KUVASPACE_VISUALIZATION).toEqual(['kuvaspace-ccm']);
   });
 
   test('returns false for null/undefined token', () => {
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(null)).toBe(false);
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(undefined)).toBe(false);
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(null)).toBe(false);
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(undefined)).toBe(false);
   });
 
   test('returns false for a token without realm roles', () => {
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken(undefined))).toBe(false);
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([]))).toBe(false);
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(makeRolesToken(undefined))).toBe(false);
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(makeRolesToken([]))).toBe(false);
   });
 
   test('grants access for the kuvaspace-ccm role', () => {
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([ACCESS_ROLES.KUVASPACE_CCM]))).toBe(
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(makeRolesToken([ACCESS_ROLES.KUVASPACE_CCM]))).toBe(
       true,
     );
   });
 
   test('does not grant access to users with other CCM roles only', () => {
     expect(
-      doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([CCM_ROLES.COPERNICUS_SERVICES_CCM])),
+      doesUserHaveAccessToCCMKuvaSpaceVisualization(makeRolesToken([CCM_ROLES.COPERNICUS_SERVICES_CCM])),
     ).toBe(false);
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(makeToken([ACCESS_ROLES.ORORATECH_CCM]))).toBe(
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(makeRolesToken([ACCESS_ROLES.ORORATECH_CCM]))).toBe(
       false,
     );
   });
 
   test('is independent from the CCM VHR and Thermal gates', () => {
-    const token = makeToken([ACCESS_ROLES.KUVASPACE_CCM]);
-    expect(doesUserHaveAccessToCCMHyperspectralVisualization(token)).toBe(true);
+    const token = makeRolesToken([ACCESS_ROLES.KUVASPACE_CCM]);
+    expect(doesUserHaveAccessToCCMKuvaSpaceVisualization(token)).toBe(true);
     expect(doesUserHaveAccessToCCMVisualization(token)).toBe(false);
     expect(doesUserHaveAccessToCCMThermalVisualization(token)).toBe(false);
   });

@@ -12,6 +12,7 @@ import { getDataSourceHandler } from '../../SearchPanel/dataSourceHandlers/dataS
 import {
   CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
   CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+  CDSE_CCM_HR_LANDCOVER_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   CDSE_CCM_VHR_IMAGE_2024_COLLECTION,
   DEM_COPERNICUS_30_CDAS,
@@ -128,6 +129,12 @@ const mockCcmCollectionGroups = [
       {
         dataset: CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
         title: 'HR Hyperspectral Hyperfield',
+        datasource: DATASOURCES.CCM,
+        getDescription: () => '',
+      },
+      {
+        dataset: CDSE_CCM_HR_LANDCOVER_COLLECTION,
+        title: 'HR Landcover',
         datasource: DATASOURCES.CCM,
         getDescription: () => '',
       },
@@ -444,8 +451,15 @@ describe('CollectionSelection', () => {
 
       expect(screen.getByText('HR Hyperspectral Airborne')).toBeInTheDocument();
       expect(screen.getByText('HR Hyperspectral Hyperfield')).toBeInTheDocument();
+      expect(screen.getByText('HR Landcover')).toBeInTheDocument();
       expect(screen.queryByText('VHR Europe 2024')).not.toBeInTheDocument();
       expect(screen.queryByText('MR Thermal LST')).not.toBeInTheDocument();
+    });
+
+    it('hides HR Landcover from users without the kuvaspace-ccm role', () => {
+      renderExpanded(CCM_VHR_ROLE_ACCESS_TOKEN, CDSE_CCM_VHR_IMAGE_2024_COLLECTION);
+
+      expect(screen.queryByText('HR Landcover')).not.toBeInTheDocument();
     });
 
     it('shows every CCM dataset to a user with all three CCM gates', () => {

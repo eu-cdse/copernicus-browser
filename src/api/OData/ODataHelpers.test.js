@@ -28,6 +28,7 @@ import { ODataCollections } from './ODataTypes';
 import {
   CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION,
   CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION,
+  CDSE_CCM_HR_LANDCOVER_COLLECTION,
   CDSE_CCM_MR_THERMAL_LST_COLLECTION,
   COPERNICUS_CLMS_VLCC_CROP_TYPES_EUROPE_10M_YEARLY_V1,
   COPERNICUS_CLMS_UA_LCU_2018_VECTOR,
@@ -65,6 +66,12 @@ import {
   S3SYNERGY_L2_V10,
   S3SYNERGY_L2_SYN,
   S3SYNERGY_L2_VG1,
+  COPERNICUS_CLMS_LSP_300M_YEARLY_V1,
+  COPERNICUS_CLMS_LSP_300M_YEARLY_V2,
+  COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1,
+  COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1,
+  COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1,
 } from '../../Tools/SearchPanel/dataSourceHandlers/dataSourceConstants';
 import { getSTACConfigForDatasetId } from '../../Tools/VisualizationPanel/CollectionSelection/AdvancedSearch/collectionFormConfig.utils';
 import { recursiveCollections } from '../../Tools/VisualizationPanel/CollectionSelection/AdvancedSearch/collectionFormConfig';
@@ -194,6 +201,14 @@ describe('findInstrumentConfigById', () => {
     expect(instrument.items.length).toBeGreaterThan(0);
   });
 
+  test('VHR AGRI Campaign', () => {
+    const instrument = findInstrumentConfigById('VHR_AGRI_CAMPAIGN');
+    expect(instrument.id).toEqual('VHR_AGRI_CAMPAIGN');
+    expect(instrument.type).toEqual('instrument');
+    expect(instrument.items).toBeDefined();
+    expect(instrument.items.length).toBeGreaterThan(0);
+  });
+
   test('VHR Urban Atlas', () => {
     const instrument = findInstrumentConfigById('VHR_URBAN_ATLAS');
     expect(instrument.id).toEqual('VHR_URBAN_ATLAS');
@@ -301,6 +316,12 @@ describe('findProductTypeConfigById', () => {
   test('VHR_IMAGE_2024', () => {
     const productType = findProductTypeConfigById('VHR_IMAGE_2024');
     expect(productType.id).toEqual('VHR_IMAGE_2024');
+    expect(productType.label).toBeDefined();
+  });
+
+  test('DG_AGRI_2026', () => {
+    const productType = findProductTypeConfigById('DG_AGRI_2026');
+    expect(productType.id).toEqual('DG_AGRI_2026');
     expect(productType.label).toBeDefined();
   });
 
@@ -490,6 +511,7 @@ describe('checkProductsSupport ', () => {
     'VHR_IMAGE_2018',
     'VHR_IMAGE_2021',
     'VHR_IMAGE_2024',
+    'DG_AGRI_2026',
     'DAP_MG2-3_01',
     'DWH_MG2_CORE_01',
     'HR_IMAGE_2015',
@@ -1058,6 +1080,44 @@ describe('createAdvancedSearchQuery for CCM data', () => {
     expect(filter).not.toBeNull();
     expect(filter.value).toEqual(
       `((Collection/Name eq 'CCM' and (Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'datasetFull' and att/OData.CSC.StringAttribute/Value eq 'VHR1-2_Urban_Atlas_2012') and OData.CSC.Intersects(area=geography'SRID=4326;${wellknown.stringify(
+        geometry,
+      )}')) and Online eq true) and ContentDate/Start ge ${fromTime} and ContentDate/Start lt ${toTime})`,
+    );
+  });
+
+  test('VHR AGRI Campaign 2026', () => {
+    const collectionCCM = {
+      id: 'OPTICAL',
+      label: 'CCM Optical',
+      collectionName: 'CCM',
+      instruments: [
+        {
+          id: 'VHR_AGRI_CAMPAIGN',
+          label: 'VHR AGRI Campaign',
+          supportsInstrumentName: false,
+          productTypes: [
+            {
+              id: 'DG_AGRI_2026',
+              label: '2026',
+              customFilterQueryByDatasetFull: true,
+            },
+          ],
+        },
+      ],
+      supportsCloudCover: true,
+    };
+
+    const params = {
+      collections: [collectionCCM],
+      fromTime: moment.utc(fromTime).toDate().toISOString(),
+      toTime: moment.utc(toTime).toDate().toISOString(),
+      geometry: geometry,
+    };
+
+    const oqb = oDataHelpers.createAdvancedSearchQuery(params);
+    const filter = oqb._findOption('filter');
+    expect(filter.value).toEqual(
+      `((Collection/Name eq 'CCM' and (Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'datasetFull' and att/OData.CSC.StringAttribute/Value eq 'DG_AGRI_2026') and OData.CSC.Intersects(area=geography'SRID=4326;${wellknown.stringify(
         geometry,
       )}')) and Online eq true) and ContentDate/Start ge ${fromTime} and ContentDate/Start lt ${toTime})`,
     );
@@ -2766,6 +2826,10 @@ describe('CCM hyperspectral product type <-> dataset mapping', () => {
     ).toBe(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION);
   });
 
+  it('does not link the HR Landcover dataset to search results (issue #1385)', () => {
+    expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_HR_LANDCOVER_COLLECTION, {})).toBeNull();
+  });
+
   it('maps the HR Hyperspectral Hyperfield dataset to the CCM Hyperspectral HR HSI_SCA_L2 search config', () => {
     expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_HYPERFIELD_COLLECTION, {})).toEqual([
       { id: ODataCollections.CCM_HYPERSPECTRAL.id, instrument: 'HR', productType: 'HSI_SCA_L2' },
@@ -2792,5 +2856,66 @@ describe('CCM hyperspectral product type <-> dataset mapping', () => {
     expect(getODataCollectionInfoFromDatasetId(CDSE_CCM_HR_HYPERSPECTRAL_AIRBORNE_COLLECTION, {})).toEqual([
       { id: ODataCollections.CCM_HYPERSPECTRAL.id, instrument: 'VHR', productType: 'HSI_SCA_L2' },
     ]);
+  });
+});
+
+describe('getODataCollectionInfoFromDatasetId — Vegetation Phenology and Productivity Parameters', () => {
+  test.each([
+    [COPERNICUS_CLMS_LSP_300M_YEARLY_V1, 'lsp_global_300m_yearly_v1'],
+    [COPERNICUS_CLMS_LSP_300M_YEARLY_V2, 'lsp_global_300m_yearly_v2'],
+    [COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1, 'clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1'],
+    [COPERNICUS_CLMS_VPP_VPP_QFLAG_EUROPE_UTM_10M_YEARLY_V1, 'clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1'],
+    [COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1, 'clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1'],
+  ])('%s returns a single VPP entry whose productType is its Search item id', (datasetId, productType) => {
+    const result = getODataCollectionInfoFromDatasetId(datasetId, {});
+    expect(result).toEqual([
+      {
+        id: ODataCollections.CLMS_BIOGEOPHYSICAL_PARAMETERS.id,
+        instrument: 'VEGETATION_PHENOLOGY_AND_PRODUCTIVITY_PARAMETERS',
+        productType,
+        selectedFilters: {},
+      },
+    ]);
+  });
+});
+
+describe('getDatasetIdFromProductType — Vegetation Phenology and Productivity Parameters', () => {
+  const makeAttrs = (datasetIdentifier) => [
+    { Name: 'datasetIdentifier', Value: datasetIdentifier },
+    { Name: 'fileFormat', Value: 'cog' },
+  ];
+
+  test.each([
+    ['clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1', COPERNICUS_CLMS_VPP_VPP_AMPL_EUROPE_UTM_10M_YEARLY_V1],
+    ['clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1', COPERNICUS_CLMS_VPP_VPP_TPROD_EUROPE_UTM_10M_YEARLY_V1],
+  ])('maps a %s search result back to its dataset id', (datasetIdentifier, expectedDatasetId) => {
+    const result = getDatasetIdFromProductType(
+      'vegetation_phenology_and_productivity_parameters',
+      makeAttrs(datasetIdentifier),
+    );
+    expect(result).toBe(expectedDatasetId);
+  });
+});
+
+describe('Vegetation Seasonal Trajectories', () => {
+  test('ST-PPI routes to its own Search instrument', () => {
+    expect(
+      getODataCollectionInfoFromDatasetId(COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1, {}),
+    ).toEqual([
+      {
+        id: ODataCollections.CLMS_BIOGEOPHYSICAL_PARAMETERS.id,
+        instrument: 'VEGETATION_SEASONAL_TRAJECTORIES',
+        productType: 'clms_vpp_st-ppi_europe_utm_10m_10daily_v1',
+        selectedFilters: {},
+      },
+    ]);
+  });
+
+  test('maps an ST-PPI search result back to its dataset id', () => {
+    const result = getDatasetIdFromProductType('vegetation_seasonal_trajectories', [
+      { Name: 'datasetIdentifier', Value: 'clms_vpp_st-ppi_europe_utm_10m_10daily_v1' },
+      { Name: 'fileFormat', Value: 'cog' },
+    ]);
+    expect(result).toBe(COPERNICUS_CLMS_VPP_ST_PPI_EUROPE_UTM_10M_10DAILY_V1);
   });
 });

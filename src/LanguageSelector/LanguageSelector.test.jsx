@@ -51,6 +51,7 @@ jest.mock('../const', () => ({
 import { useSelector } from 'react-redux';
 import { changeLanguage } from './langUtils';
 import LanguageSelector from './LanguageSelector';
+import { SUPPORTED_LANGUAGES } from './const';
 
 const setSelectedLanguage = (lang) => {
   useSelector.mockImplementation((selector) => selector({ language: { selectedLanguage: lang } }));
@@ -94,12 +95,13 @@ describe('LanguageSelector', () => {
     expect(document.querySelector('.menu-flags__dropdown')).toBeInTheDocument();
   });
 
-  test('renders all 14 language options in the dropdown', () => {
+  test('renders every supported language option in the dropdown', () => {
     render(<LanguageSelector />);
     fireEvent.click(document.querySelector('button.menu-flags__trigger'));
 
     const options = document.querySelectorAll('[role="option"]');
-    expect(options.length).toBe(27);
+    expect(options.length).toBe(SUPPORTED_LANGUAGES.length);
+    expect(screen.getByText('简体中文')).toBeInTheDocument();
     expect(screen.getByText('English')).toBeInTheDocument();
     expect(screen.getByText('More info')).toBeInTheDocument();
   });

@@ -155,6 +155,7 @@ const CLMS_GROUP_BY_PATH: Record<string, string> = {
     'clms-bio-vegetation-productivity',
   'Bio-geophysical Parameters/Vegetation/Net/Gross Primary Production': 'clms-bio-vegetation-productivity',
   'Bio-geophysical Parameters/Vegetation/Vegetation Indices': 'clms-bio-vegetation-indices',
+  'Bio-geophysical Parameters/Vegetation/Vegetation Seasonal Trajectories': 'clms-bio-vegetation-indices',
   'Bio-geophysical Parameters/Vegetation/Vegetation Phenology and Productivity Parameters':
     'clms-bio-vegetation-indices',
   'Bio-geophysical Parameters/Vegetation/Vegetation Properties': 'clms-bio-vegetation-properties',

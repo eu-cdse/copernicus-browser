@@ -10,7 +10,7 @@ Some CLMS products exist in several consolidation stages (_RT0, _RT1, _RT2, ...)
 
 ## Datasets
 
-11 datasets.
+26 datasets.
 
 ### COPERNICUS_CLMS_BURNT_AREA_DAILY
 
@@ -208,4 +208,199 @@ Layers:
 Example:
 
     https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VEGETATION_INDICES_NDVI_GLOBAL&layerId=NDVI&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VEGETATION_INDICES_NDVI_GLOBAL&clmsSelectedCollection=COPERNICUS_CLMS_VEGETATION_INDICES_NDVI_GLOBAL
+
+### COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1
+
+Name: clms_vpp_st-ppi_europe_utm_10m_10daily_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1`
+
+Layers:
+- `ppi_seasonal_trajectories`: PPI Seasonal Trajectories
+- `seasonal_trajectories_qflag`: Seasonal Trajectories QFLAG
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1&layerId=ppi_seasonal_trajectories&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_ST-PPI_EUROPE_UTM_10M_10DAILY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-ampl_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_ampl`: Season 1 AMPL
+- `season_2_ampl`: Season 2 AMPL
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_ampl&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-AMPL_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-eosd_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `eosd_season_1`: EOSD Season 1
+- `eosd_season_2`: EOSD Season 2
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1&layerId=eosd_season_1&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-EOSD_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-eosv_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_eosv`: Season 1 EOSV
+- `season_2_eosv`: Season 2 EOSV
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_eosv&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-EOSV_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-length_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_sl`: Season 1 SL
+- `season_2_sl`: Season 2 SL
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_sl&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-LENGTH_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-lslope_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_lslope`: Season 1 LSLOPE
+- `season_2_lslope`: Season 2 LSLOPE
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_lslope&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-LSLOPE_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_maxd`: Season 1 MAXD
+- `season_2_maxd`: Season 2 MAXD
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_maxd&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MAXD_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-maxv_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_maxv`: Season 1 MAXV
+- `season_2_maxv`: Season 2 MAXV
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_maxv&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MAXV_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-minv_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_minv`: Season 1 MINV
+- `season_2_minv`: Season 2 MINV
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_minv&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-MINV_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-qflag_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_qflag`: Season 1 QFLAG
+- `season_2_qflag`: Season 2 QFLAG
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_qflag&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-QFLAG_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-rslope_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_rslope`: Season 1 RSLOPE
+- `season_2_rslope`: Season 2 RSLOPE
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_rslope&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-RSLOPE_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-sosd_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_sosd`: Season 1 SOSD
+- `season_2_sosd`: Season 2 SOSD
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_sosd&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SOSD_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-sosv_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_sosv`: Season 1 SOSV
+- `season_2_sosv`: Season 2 SOSV
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_sosv&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SOSV_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-sprod_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_sprod`: Season 1 SPROD
+- `season_2_sprod`: Season 2 SPROD
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_sprod&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-SPROD_EUROPE_UTM_10M_YEARLY_V1
+
+### COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1
+
+Name: clms_vpp_vpp-tprod_europe_utm_10m_yearly_v1
+CLMS: also pass `clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1` and `clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1`
+
+Layers:
+- `season_1_tprod`: Season 1 TPROD
+- `season_2_tprod`: Season 2 TPROD
+
+Example:
+
+    https://browser.dataspace.copernicus.eu/?zoom=11&lat=45.35625&lng=8.45879&themeId=DEFAULT-THEME&datasetId=COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1&layerId=season_1_tprod&date=latest&clmsSelectedPath=COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1&clmsSelectedCollection=COPERNICUS_CLMS_VPP_VPP-TPROD_EUROPE_UTM_10M_YEARLY_V1
 

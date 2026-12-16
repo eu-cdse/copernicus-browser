@@ -2,6 +2,7 @@ import React, { useRef, useState, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 
 import BG from 'country-flag-icons/react/3x2/BG';
+import CN from 'country-flag-icons/react/3x2/CN';
 import CZ from 'country-flag-icons/react/3x2/CZ';
 import DE from 'country-flag-icons/react/3x2/DE';
 import DK from 'country-flag-icons/react/3x2/DK';
@@ -39,6 +40,7 @@ import { SUPPORTED_LANGUAGES } from './const';
 
 const FLAG_COMPONENTS = {
   BG,
+  CN,
   CZ,
   DE,
   DK,

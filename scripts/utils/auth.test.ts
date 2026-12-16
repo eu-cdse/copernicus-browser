@@ -9,8 +9,8 @@ const CLIENT_ID = 'client-id';
 const CLIENT_SECRET = 'client-secret';
 const API_URL = 'https://api.example.com/resource';
 
-// Same unsigned-JWT-builder shape as ccmProductTypeAccessRightsConfig.test.js's makeToken and
-// the inline builder in CollectionSelection.test.jsx (both also use Buffer, not btoa -- only
+// Same unsigned-JWT-builder shape as makeRolesToken (AdvancedSearch/makeRolesToken.testUtils.ts,
+// shared by the CCM access-rights tests) and the inline builder in CollectionSelection.test.jsx (both also use Buffer, not btoa -- only
 // e2e/fixtures/helpers.ts's dismissAnonymousSession needs btoa, since that code is serialized
 // into the page via page.addInitScript). Not extracted into a shared util since each is a
 // three-line fixture with a different claim shape.
